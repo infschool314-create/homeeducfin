@@ -8,12 +8,12 @@
   <title>Семестрова робота з підприємництва та фінансової грамотності — 8 клас</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
 
-      /* Page and surfaces (Handbook) */
+      /* Page and surfaces */
       --background: #ffffff;
       --surface-container-low: #f3f2f1;
       --surface-container: #e8e7e5;
@@ -34,8 +34,19 @@
       --on-primary-container: #0c2d4a;
       --secondary: #4c2c92;
       --tertiary: #1a569e;
-      --error: #d4351c;
+      --error: #b52610;
       --on-error: #ffffff;
+      --error-container: #fceae8;
+
+      /* Semantic */
+      --positive: #00703c;
+      --positive-container: #e6f4ec;
+      --warning: #8a5a00;
+      --warning-container: #fff4d6;
+
+      /* Focus */
+      --focus: #162e51;
+      --focus-yellow: #ffdd00;
 
       /* Data series */
       --data-1: #1a569e;
@@ -44,19 +55,10 @@
       --data-4: #4c2c92;
       --data-context: #b1b4b6;
 
-      /* Semantic */
-      --positive: #00703c;
-      --positive-bg: #e6f2ec;
-      --warning: #b54708;
-      --warning-bg: #fef3c7;
-      --error-bg: #fdeae7;
-      --focus: #ffdd00;
-
       /* Fonts */
-      --font-headline: 'Inter', 'Public Sans', sans-serif;
-      --font-body: 'Inter', 'Public Sans', sans-serif;
-      --font-label: 'Inter', 'Public Sans', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --font-headline: 'Noto Sans', 'Public Sans', sans-serif;
+      --font-body: 'Noto Sans', 'Public Sans', sans-serif;
+      --font-label: 'Noto Sans', 'Public Sans', sans-serif;
 
       /* Shape */
       --rounded: 0;
@@ -67,13 +69,10 @@
       --top-index-rule: 6px solid var(--primary);
       --inset-rule: 5px solid var(--tertiary);
       --inset-rule-error: 5px solid var(--error);
-      --inset-rule-positive: 5px solid var(--positive);
       --inset-rule-warning: 5px solid var(--warning);
-      --button-ledge-primary: #091526;
-      --button-ledge-secondary: #858686;
-      --button-ground: 0 2px 0 var(--button-ledge-primary);
-      --button-ground-secondary: 0 2px 0 var(--button-ledge-secondary);
-      --focus-yellow: #ffdd00;
+      --inset-rule-positive: 5px solid var(--positive);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
       --focus-ring: 3px solid var(--focus-yellow);
       --focus-bar: inset 0 0 0 2px var(--on-surface);
 
@@ -99,6 +98,7 @@
       --dur-short: 220ms;
     }
 
+    /* Base reset */
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       overflow-x: clip;
@@ -111,7 +111,6 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-
     header { position: static !important; }
 
     button, input, select, textarea {
@@ -124,30 +123,13 @@
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-lg);
       padding: var(--space-lg);
-      max-width: 980px;
+      max-width: 1160px;
       margin: 0 auto;
       overflow: hidden;
     }
     .page-grid * { min-width: 0; }
 
-    .hidden { display: none !important; }
-
-    /* Anti-cheat protection during active test */
-    body.exam-locked {
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-    }
-    body.exam-locked input,
-    body.exam-locked textarea {
-      -webkit-user-select: text;
-      -moz-user-select: text;
-      -ms-user-select: text;
-      user-select: text;
-    }
-
-    /* Top index header (Handbook treatment 1) */
+    /* Top index bar */
     .index-header {
       border-top: var(--top-index-rule);
       border-bottom: 1px solid var(--on-surface);
@@ -160,103 +142,223 @@
       font-family: var(--font-label);
       font-weight: 700;
       font-size: var(--label-size);
-      text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--on-surface);
+      text-transform: uppercase;
+    }
+    .index-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
     }
 
-    .index-tag {
-      display: inline-block;
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
       background: var(--primary-container);
       color: var(--on-primary-container);
-      padding: var(--space-xs) var(--space-sm);
       font-weight: 700;
       font-size: var(--label-size);
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      border-radius: var(--rounded);
+    }
+    .status-tag--warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .status-tag--error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--positive);
     }
 
     .title-block {
-      padding: var(--space-md) 0 var(--space-sm);
+      padding-bottom: var(--space-md);
       border-bottom: 1px solid var(--outline-variant);
     }
-
-    h1 {
+    .title-block h1 {
+      margin: 0 0 var(--space-sm) 0;
       font-family: var(--font-headline);
       font-weight: 800;
       font-size: var(--display-size);
       line-height: 1.12;
-      letter-spacing: -0.015em;
-      margin: 0 0 var(--space-sm);
+      letter-spacing: -0.01em;
       color: var(--on-surface);
     }
-
-    h2 {
-      font-family: var(--font-headline);
-      font-weight: 800;
-      font-size: var(--headline-size);
-      line-height: 1.2;
-      margin: 0 0 var(--space-sm);
-      color: var(--on-surface);
-    }
-
-    h3 {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: var(--subhead-size);
-      line-height: 1.3;
-      margin: 0 0 var(--space-sm);
-      color: var(--on-surface);
-    }
-
-    .lede {
-      font-size: var(--subhead-size);
-      color: var(--on-surface-variant);
+    .title-block p {
       margin: 0;
       max-width: 65ch;
+      color: var(--on-surface-variant);
     }
 
-    /* Inset callouts (Handbook treatment 2) */
+    /* Callouts & panels */
     .inset {
       border-left: var(--inset-rule);
       background: var(--surface-container-low);
       padding: var(--space-md) var(--space-lg);
     }
+    .inset--warning {
+      border-left: var(--inset-rule-warning);
+      background: var(--warning-container);
+    }
     .inset--error {
       border-left: var(--inset-rule-error);
-      background: var(--error-bg);
+      background: var(--error-container);
     }
     .inset--positive {
       border-left: var(--inset-rule-positive);
-      background: var(--positive-bg);
-    }
-    .inset--warning {
-      border-left: var(--inset-rule-warning);
-      background: var(--warning-bg);
+      background: var(--positive-container);
     }
 
-    /* Step badges (Handbook treatment 1) */
-    .step-badge {
+    /* Layout inside screens */
+    .intro-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .test-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .panel-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .sidebar-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-top: 4px solid var(--primary);
+      padding: var(--space-md);
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      gap: var(--space-sm);
+    }
+    .metric-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+    .metric-val {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .metric-val--timer-warn { color: var(--warning); }
+    .metric-val--timer-danger { color: var(--error); }
+
+    /* Question nav grid */
+    .q-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .q-nav-btn {
+      min-height: 44px;
+      border: 2px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 30px;
-      height: 30px;
-      padding: 0 var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .q-nav-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .q-nav-btn.is-answered {
       background: var(--primary);
       color: var(--on-primary);
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.875rem;
-      flex-shrink: 0;
+      border-color: var(--primary);
+    }
+    .q-nav-btn:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
     }
 
-    /* Buttons (Handbook treatment 3) */
+    /* Form fields */
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      max-width: 520px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group.has-error {
+      border-left: var(--inset-rule-error);
+      padding-left: var(--space-md);
+    }
+    .field-label {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .field-error {
+      color: var(--error);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .text-input, .text-area {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .text-area {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .text-input:focus-visible, .text-area:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Grounded buttons */
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
     .button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: var(--space-sm);
       min-height: 44px;
       padding: var(--space-sm) var(--space-lg);
       font-family: var(--font-label);
@@ -270,10 +372,9 @@
       box-shadow: var(--button-ground);
       cursor: pointer;
       transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-      text-decoration: none;
     }
     .button:hover:not(:disabled) {
-      background: var(--on-primary-container);
+      background: var(--tertiary);
     }
     .button:active:not(:disabled) {
       transform: translateY(2px);
@@ -283,7 +384,6 @@
       opacity: 0.55;
       cursor: not-allowed;
     }
-
     .button--secondary {
       background: var(--surface-container-low);
       color: var(--on-surface);
@@ -291,328 +391,156 @@
       border: 1px solid var(--outline-variant);
     }
     .button--secondary:hover:not(:disabled) {
-      background: var(--surface-container);
+      background: var(--surface-container-high);
     }
-
-    .button--danger {
-      background: var(--error);
-      color: var(--on-error);
-      box-shadow: var(--button-ground);
-    }
-    .button--danger:hover:not(:disabled) {
-      background: var(--on-surface);
-    }
-
-    /* Yellow focus state (Handbook treatment 4) */
-    .button:focus-visible,
-    input:focus-visible,
-    textarea:focus-visible,
-    .nav-pill:focus-visible {
+    .button:focus-visible {
       outline: var(--focus-ring);
       outline-offset: 0;
       box-shadow: var(--focus-bar);
     }
 
-    /* Form fields */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-      gap: var(--space-lg);
-      align-items: end;
-    }
-
-    .field-group {
+    /* Questions */
+    .questions-list {
       display: flex;
       flex-direction: column;
-      gap: var(--space-xs);
+      gap: var(--space-xl);
     }
-    .field-group.has-error {
-      border-left: var(--inset-rule-error);
-      padding-left: var(--space-md);
-    }
-
-    .field-label {
-      font-weight: 700;
-      font-size: var(--body-size);
-      color: var(--on-surface);
-    }
-
-    .text-input,
-    .text-area {
-      width: 100%;
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--background);
-      color: var(--on-surface);
-      border: 2px solid var(--outline);
-      border-radius: var(--rounded);
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-    .text-area {
-      min-height: 112px;
-      resize: vertical;
-      line-height: 1.5;
-    }
-    .field-error-text {
-      color: var(--error);
-      font-weight: 700;
-      font-size: 0.875rem;
-      margin: 0;
-    }
-
-    /* Rules list on Start Screen */
-    .rules-list {
-      margin: var(--space-sm) 0 0;
-      padding-left: var(--space-lg);
-      display: grid;
-      gap: var(--space-sm);
-    }
-    .rules-list li {
-      max-width: 65ch;
-    }
-
-    .start-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-      gap: var(--space-md);
-    }
-    .meta-tile {
-      border-left: var(--inset-rule);
-      background: var(--surface-container-low);
-      padding: var(--space-sm) var(--space-md);
-    }
-    .meta-tile__label {
-      font-size: var(--label-size);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--on-surface-variant);
-    }
-    .meta-tile__value {
-      font-family: var(--font-headline);
-      font-weight: 800;
-      font-size: var(--headline-size);
-      font-variant-numeric: tabular-nums;
-      color: var(--on-surface);
-    }
-
-    /* Exam control panel (static, high visibility) */
-    .exam-status-bar {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto auto;
-      gap: var(--space-md);
-      align-items: center;
-      background: var(--surface-container-low);
-      border-top: var(--top-index-rule);
-      border-bottom: 2px solid var(--outline);
-      padding: var(--space-md);
-    }
-
-    .status-student {
+    .question-block {
+      padding-top: var(--space-lg);
+      border-top: 2px solid var(--outline-variant);
       display: flex;
       flex-direction: column;
-      gap: var(--space-xs);
+      gap: var(--space-md);
     }
-    .status-student__label {
-      font-size: var(--label-size);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--on-surface-variant);
+    .question-block:first-child {
+      padding-top: 0;
+      border-top: 0;
     }
-    .status-student__name {
-      font-weight: 800;
-      font-size: var(--subhead-size);
-    }
-
-    .status-metric {
-      border-left: 2px solid var(--outline-variant);
-      padding-left: var(--space-md);
-      text-align: right;
-    }
-    .status-metric__label {
-      font-size: var(--label-size);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--on-surface-variant);
-    }
-    .status-metric__val {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 1.375rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--on-surface);
-    }
-    .status-metric__val.is-warning {
-      color: var(--warning);
-    }
-    .status-metric__val.is-danger {
-      color: var(--error);
-    }
-
-    /* Quick question progress map */
-    .question-nav {
+    .question-header {
       display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      align-items: center;
-      padding: var(--space-sm) 0;
-      border-bottom: 1px solid var(--outline-variant);
+      align-items: flex-start;
+      gap: var(--space-md);
     }
-    .question-nav__title {
-      font-size: var(--label-size);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--on-surface-variant);
-      margin-right: var(--space-sm);
-    }
-    .nav-pill {
+    .step-badge {
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0 var(--space-sm);
-      background: var(--background);
-      color: var(--on-surface);
-      border: 2px solid var(--outline-variant);
-      font-family: var(--font-mono);
-      font-weight: 700;
+      width: 30px;
+      height: 30px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
       font-size: 0.875rem;
-      cursor: pointer;
-      text-decoration: none;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
     }
-    .nav-pill.is-answered {
-      background: var(--primary-container);
-      border-color: var(--primary);
-      color: var(--on-primary-container);
-    }
-
-    /* Question blocks */
-    .questions-stack {
-      display: grid;
-      gap: var(--space-xl);
-    }
-
-    .question-card {
-      padding-top: var(--space-lg);
-      border-top: 2px solid var(--outline-variant);
-      display: grid;
-      gap: var(--space-md);
-    }
-    .question-card:first-child {
-      border-top: 0;
-      padding-top: var(--space-sm);
-    }
-
-    .question-head {
+    .question-title-wrap {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: var(--space-md);
-    }
-    .question-head__left {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-md);
+      flex-direction: column;
+      gap: var(--space-xs);
     }
     .question-title {
+      margin: 0;
+      font-family: var(--font-headline);
       font-weight: 700;
       font-size: var(--subhead-size);
-      line-height: 1.4;
-      margin: 0;
-      max-width: 65ch;
-    }
-    .points-badge {
-      flex-shrink: 0;
-      background: var(--surface-container-low);
-      border: 1px solid var(--outline-variant);
-      padding: var(--space-xs) var(--space-sm);
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.8125rem;
+      line-height: 1.35;
       color: var(--on-surface);
-      white-space: nowrap;
+    }
+    .question-points {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--tertiary);
+    }
+
+    /* Protected text against casual copying */
+    .no-copy {
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     /* Choice options */
     .options-list {
-      display: grid;
+      display: flex;
+      flex-direction: column;
       gap: var(--space-sm);
     }
-
-    .choice-row {
+    .option-item {
       display: flex;
       align-items: flex-start;
       gap: var(--space-md);
       min-height: 44px;
       padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container-low);
-      border: 2px solid transparent;
+      border: 2px solid var(--outline-variant);
+      background: var(--background);
       cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
     }
-    .choice-row:hover {
-      background: var(--surface-container);
+    .option-item:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
     }
-    .choice-row.is-selected {
+    .option-item.is-selected {
       background: var(--primary-container);
       border-color: var(--primary);
     }
-    .choice-row input {
+    .option-item input[type="radio"],
+    .option-item input[type="checkbox"] {
       width: 22px;
       height: 22px;
-      margin: 2px 0 0;
-      accent-color: var(--primary);
+      margin: 2px 0 0 0;
       flex-shrink: 0;
+      accent-color: var(--primary);
       cursor: pointer;
     }
-    .choice-letter {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      color: var(--primary);
-      min-width: 20px;
-      margin-top: 1px;
+    .option-item input:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
     }
-    .choice-text {
-      flex: 1;
+    .option-text {
+      line-height: 1.45;
       color: var(--on-surface);
     }
 
-    /* Tables (Q6 & Q10) */
+    /* Tables */
     .table-wrap {
-      width: 100%;
       overflow-x: auto;
+      border-top: 2px solid var(--on-surface);
+      border-bottom: 1px solid var(--on-surface);
     }
-    .handbook-table {
+    table.data-table {
       width: 100%;
       border-collapse: collapse;
       text-align: left;
     }
-    .handbook-table th {
-      padding: var(--space-sm) var(--space-md);
-      border-bottom: 2px solid var(--on-surface);
-      font-weight: 700;
-      font-size: 0.875rem;
-      color: var(--on-surface);
-      background: var(--background);
-    }
-    .handbook-table td {
+    table.data-table th,
+    table.data-table td {
       padding: var(--space-sm) var(--space-md);
       border-bottom: 1px solid var(--outline-variant);
       vertical-align: middle;
     }
-    .handbook-table .num-col {
+    table.data-table th {
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+      border-bottom: 2px solid var(--on-surface);
+      background: var(--surface-container-low);
+    }
+    table.data-table td.num,
+    table.data-table th.num {
       text-align: right;
-      font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
-    .handbook-table .radio-col {
+    table.data-table td.center,
+    table.data-table th.center {
       text-align: center;
-      width: 130px;
+      width: 120px;
     }
     .table-radio-label {
       display: inline-flex;
@@ -622,124 +550,89 @@
       min-height: 44px;
       cursor: pointer;
     }
-    .table-radio-label input {
+    .table-radio-label input[type="radio"] {
       width: 22px;
       height: 22px;
       accent-color: var(--primary);
       cursor: pointer;
     }
-
-    /* Sub-questions inside Q7 and Q10 */
-    .sub-block {
-      display: grid;
-      gap: var(--space-sm);
-      padding-top: var(--space-sm);
+    .table-radio-label input[type="radio"]:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
     }
-    .case-box {
+
+    /* Results figures grid */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
       border-left: var(--inset-rule);
       background: var(--surface-container-low);
-      padding: var(--space-md) var(--space-lg);
-      font-style: normal;
-      max-width: 68ch;
-    }
-
-    /* Submit bar */
-    .submit-panel {
-      display: grid;
-      gap: var(--space-md);
-      padding: var(--space-lg);
-      background: var(--surface-container-low);
-      border-top: var(--top-index-rule);
-    }
-    .submit-actions {
+      padding: var(--space-md);
       display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-      align-items: center;
+      flex-direction: column;
+      gap: var(--space-xs);
     }
-
-    /* Results view */
-    .results-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-      gap: var(--space-md);
-    }
-    .score-card {
-      border-left: var(--inset-rule);
-      background: var(--surface-container-low);
-      padding: var(--space-md) var(--space-lg);
-    }
-    .score-card--primary {
-      border-left: 5px solid var(--primary);
-    }
-    .score-card__label {
+    .figure-card-label {
       font-size: var(--label-size);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--on-surface-variant);
     }
-    .score-card__value {
+    .figure-card-val {
       font-family: var(--font-headline);
       font-weight: 800;
-      font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+      font-size: var(--headline-size);
       font-variant-numeric: tabular-nums;
-      line-height: 1.15;
-      margin: var(--space-xs) 0;
+      color: var(--on-surface);
     }
-    .score-card__sub {
+    .figure-card-sub {
       font-size: 0.875rem;
       color: var(--on-surface-variant);
     }
 
-    .review-card {
-      border-top: 1px solid var(--outline-variant);
-      padding-top: var(--space-lg);
-      display: grid;
+    /* Review cards */
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .review-item {
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-left: 5px solid var(--outline-variant);
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
       gap: var(--space-sm);
     }
-    .review-header {
+    .review-item.is-correct { border-left-color: var(--positive); }
+    .review-item.is-partial { border-left-color: var(--warning); }
+    .review-item.is-wrong { border-left-color: var(--error); }
+
+    .review-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: var(--space-sm);
     }
-    .review-status {
-      display: inline-block;
-      padding: var(--space-xs) var(--space-sm);
-      font-size: var(--label-size);
+    .review-q-title {
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      color: var(--on-surface);
     }
-    .review-status--ok {
-      background: var(--positive-bg);
-      color: var(--positive);
-    }
-    .review-status--partial {
-      background: var(--warning-bg);
-      color: var(--warning);
-    }
-    .review-status--bad {
-      background: var(--error-bg);
-      color: var(--error);
-    }
-
-    .comparison-grid {
+    .review-detail-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
       gap: var(--space-md);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
     }
-    .answer-box {
-      padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container-low);
-      border-left: 3px solid var(--outline-variant);
-    }
-    .answer-box--correct {
-      border-left-color: var(--positive);
-    }
-    .answer-box__label {
+    .review-col-label {
       font-size: var(--label-size);
       font-weight: 700;
       text-transform: uppercase;
@@ -748,11 +641,16 @@
       margin-bottom: var(--space-xs);
     }
 
-    .export-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-      align-items: center;
+    .hidden { display: none !important; }
+
+    @media (max-width: 860px) {
+      .intro-layout,
+      .test-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sidebar-panel {
+        order: -1;
+      }
     }
 
     @media (max-width: 640px) {
@@ -760,18 +658,13 @@
         padding: var(--space-md);
         gap: var(--space-md);
       }
-      .exam-status-bar {
-        grid-template-columns: 1fr;
+      table.data-table th,
+      table.data-table td {
+        padding: var(--space-xs) var(--space-sm);
       }
-      .status-metric {
-        border-left: 0;
-        border-top: 1px solid var(--outline-variant);
-        padding-left: 0;
-        padding-top: var(--space-sm);
-        text-align: left;
-      }
-      .handbook-table .radio-col {
-        width: auto;
+      table.data-table td.center,
+      table.data-table th.center {
+        width: 84px;
       }
     }
 
@@ -785,287 +678,340 @@
   </style>
 </head>
 <body>
-  <main class="page-grid">
-    <!-- Top index rule -->
-    <div class="index-header">
-      <span>Підприємництво та фінансова грамотність · 8 клас</span>
-      <span class="index-tag">Семестрова робота · 12 балів</span>
+  <div class="page-grid">
+    <header class="index-header">
+      <span>8 КЛАС · ПІДПРИЄМНИЦТВО ТА ФІНАНСОВА ГРАМОТНІСТЬ</span>
+      <div class="index-meta">
+        <span id="header-status-tag" class="status-tag">Підготовка</span>
+        <span id="header-timer-badge" class="status-tag hidden">Час: 45:00</span>
+        <span id="header-violations-badge" class="status-tag hidden">Порушення: 0/2</span>
+      </div>
+    </header>
+
+    <div class="title-block">
+      <h1>Семестрова робота з підприємництва та фінансової грамотності</h1>
+      <p>Підсумкове оцінювання знань за 12-бальною шкалою. Уважно прочитайте інструкцію перед початком виконання роботи.</p>
     </div>
 
-    <!-- SCREEN 1: START SCREEN -->
-    <section id="screen-start">
-      <div class="title-block">
-        <h1>Семестрова робота з підприємництва та фінансової грамотності</h1>
-        <p class="lede">Автономне інтерактивне тестування з автоматичним оцінюванням за 12-бальною шкалою та контролем академічної доброчесності.</p>
-      </div>
+    <!-- SCREEN 1: INTRO -->
+    <section id="screen-intro" aria-labelledby="intro-heading">
+      <div class="intro-layout">
+        <div class="panel-column">
+          <h2 id="intro-heading" style="margin: 0; font-size: var(--headline-size); font-weight: 800;">Інструкція та реєстрація учня</h2>
 
-      <div class="start-meta-grid" style="margin-top: var(--space-lg);">
-        <div class="meta-tile">
-          <div class="meta-tile__label">Тривалість</div>
-          <div class="meta-tile__value">45:00 хв</div>
-        </div>
-        <div class="meta-tile">
-          <div class="meta-tile__label">Завдань</div>
-          <div class="meta-tile__value">10</div>
-        </div>
-        <div class="meta-tile">
-          <div class="meta-tile__label">Максимум</div>
-          <div class="meta-tile__value">12 балів</div>
-        </div>
-        <div class="meta-tile">
-          <div class="meta-tile__label">Спроб</div>
-          <div class="meta-tile__value">1 спроба</div>
-        </div>
-      </div>
-
-      <div class="inset" style="margin-top: var(--space-lg);">
-        <h2>Інструкція та правила проходження</h2>
-        <ol class="rules-list">
-          <li><strong>Одноразове проходження:</strong> тест можна пройти лише <strong>один раз</strong>. Після завершення результат фіксується, а повторне складання блокується.</li>
-          <li><strong>Таймер на 45 хвилин:</strong> відлік часу починається одразу після натискання кнопки «Розпочати тестування». Коли час вичерпається, робота завершиться автоматично з підрахунком поточних балів.</li>
-          <li><strong>Антишпор-система:</strong> під час виконання тесту заблоковано виділення тексту завдань, копіювання, вставляння та контекстне меню.</li>
-          <li><strong>Контроль вкладок і вікон:</strong> система відстежує перемикання на інші вкладки чи сторонні вікна. Перше перемикання фіксується як попередження; <strong>на 2-му порушенні тест автоматично зупиняється</strong> і фіксує поточний результат.</li>
-          <li><strong>Оцінювання:</strong> біля кожного завдання вказано його максимальний бал. Варіанти відповідей у тестових питаннях перемішуються автоматично.</li>
-        </ol>
-      </div>
-
-      <form id="start-form" onsubmit="handleStartSubmit(event)" novalidate style="margin-top: var(--space-lg); display: grid; gap: var(--space-lg);">
-        <div class="form-grid">
-          <div class="field-group" id="group-last-name">
-            <label class="field-label" for="input-last-name">Прізвище учня / учениці</label>
-            <input class="text-input" id="input-last-name" name="lastName" type="text" autocomplete="family-name" required>
-            <p class="field-error-text hidden" id="error-last-name"></p>
+          <div class="inset">
+            <strong style="display: block; margin-bottom: var(--space-xs);">Умови виконання семестрової роботи:</strong>
+            <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+              <li>Робота містить <strong>10 завдань</strong> (тестові, табличні та розгорнуті відкриті завдання) загальною вагою <strong>12 балів</strong>.</li>
+              <li>На виконання відведено <strong>45 хвилин</strong>. Після завершення часу роботу буде зупинено та надіслано автоматично.</li>
+              <li>Тест є <strong>одноразовим</strong> — після завершення або повторного відкриття сторінки повторне проходження недоступне.</li>
+              <li><strong>Контроль доброчесності:</strong> заборонено копіювати текст завдань, перемикати вкладки браузера або виходити з вікна тесту. За <strong>2 зафіксовані порушення</strong> тест автоматично завершиться та надішле результати вчителю.</li>
+            </ul>
           </div>
-          <div class="field-group" id="group-first-name">
-            <label class="field-label" for="input-first-name">Ім’я учня / учениці</label>
-            <input class="text-input" id="input-first-name" name="firstName" type="text" autocomplete="given-name" required>
-            <p class="field-error-text hidden" id="error-first-name"></p>
+
+          <div class="form-stack">
+            <div class="field-group" id="group-last-name">
+              <label class="field-label" for="student-last-name">Прізвище учня (обов’язково)</label>
+              <input class="text-input" type="text" id="student-last-name" autocomplete="family-name" required>
+            </div>
+            <div class="field-group" id="group-first-name">
+              <label class="field-label" for="student-first-name">Ім’я учня (обов’язково)</label>
+              <input class="text-input" type="text" id="student-first-name" autocomplete="given-name" required>
+            </div>
+            <div id="intro-error" class="inset inset--error hidden" role="alert"></div>
+            <div class="button-row">
+              <button type="button" class="button" id="btn-start-test" onclick="handleStartTest()">Розпочати тестування</button>
+            </div>
           </div>
         </div>
 
-        <div id="start-form-alert" class="inset inset--error hidden" role="alert"></div>
-
-        <div>
-          <button type="submit" class="button" id="btn-start-exam">Розпочати тестування</button>
-        </div>
-      </form>
+        <aside class="sidebar-panel" aria-label="Структура оцінювання">
+          <strong style="font-size: var(--subhead-size);">Розподіл балів</strong>
+          <div class="metric-row">
+            <span class="metric-label">Завдання 1–4</span>
+            <span class="metric-val">по 0,5 бала</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Завдання 5–8</span>
+            <span class="metric-val">по 1,5 бала</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Завдання 9–10</span>
+            <span class="metric-val">по 2,0 бала</span>
+          </div>
+          <div class="metric-row" style="border-bottom: 0;">
+            <span class="metric-label">Максимум</span>
+            <span class="metric-val">12,0 балів</span>
+          </div>
+        </aside>
+      </div>
     </section>
 
-    <!-- SCREEN 2: ACTIVE EXAM -->
-    <section id="screen-quiz" class="hidden">
-      <div class="exam-status-bar">
-        <div class="status-student">
-          <span class="status-student__label">Учень / Учениця</span>
-          <span class="status-student__name" id="quiz-student-name">—</span>
-        </div>
-        <div class="status-metric">
-          <div class="status-metric__label">Порушення</div>
-          <div class="status-metric__val" id="quiz-violations">0 / 2</div>
-        </div>
-        <div class="status-metric">
-          <div class="status-metric__label">Залишилось часу</div>
-          <div class="status-metric__val" id="quiz-timer">45:00</div>
-        </div>
-      </div>
+    <!-- SCREEN 2: ACTIVE TEST -->
+    <section id="screen-test" class="hidden" aria-label="Виконання семестрової роботи">
+      <div id="violation-banner" class="inset inset--error hidden" role="alert" style="margin-bottom: var(--space-lg);"></div>
 
-      <div id="violation-banner" class="inset inset--error hidden" role="alert" style="margin-top: var(--space-md);">
-        <strong>Увага! Зафіксовано порушення (1 з 2).</strong>
-        <p style="margin: var(--space-xs) 0 0;">Ви покинули вікно або вкладку тестування. Наступне перемикання автоматично зупинить тест та зафіксує поточні бали.</p>
-      </div>
+      <div class="test-layout">
+        <div class="panel-column">
+          <div id="questions-container" class="questions-list no-copy"></div>
 
-      <div class="question-nav" id="question-nav" aria-label="Навігація по завданнях" style="margin-top: var(--space-md);"></div>
-
-      <div class="questions-stack" id="questions-container" style="margin-top: var(--space-md);"></div>
-
-      <div class="submit-panel" style="margin-top: var(--space-xl);">
-        <div id="submit-status-note" class="inset hidden"></div>
-        <div class="submit-actions">
-          <button type="button" class="button" id="btn-finish-exam" onclick="handleFinishClick(this)">Завершити тест і зафіксувати результат</button>
-          <button type="button" class="button button--secondary hidden" id="btn-cancel-finish" onclick="cancelFinishConfirmation()">Продовжити виконання</button>
+          <div style="padding-top: var(--space-lg); border-top: 2px solid var(--on-surface); display: flex; flex-direction: column; gap: var(--space-md);">
+            <div id="finish-initial-row" class="button-row">
+              <button type="button" class="button" id="btn-request-finish" onclick="armFinishTest()">Завершити тест та надіслати результати</button>
+            </div>
+            <div id="finish-confirm-box" class="inset inset--warning hidden">
+              <p style="margin: 0 0 var(--space-sm) 0; font-weight: 700;">Підтвердьте завершення роботи. Після надсилання змінити відповіді буде неможливо.</p>
+              <div id="finish-unanswered-note" style="margin: 0 0 var(--space-md) 0; font-size: 0.9375rem;"></div>
+              <div class="button-row">
+                <button type="button" class="button" onclick="confirmAndFinishTest()">Підтвердити та надіслати</button>
+                <button type="button" class="button button--secondary" onclick="cancelFinishTest()">Повернутися до завдань</button>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <aside class="sidebar-panel" aria-label="Панель стану тесту">
+          <strong style="font-size: var(--subhead-size);">Стан виконання</strong>
+          <div class="metric-row">
+            <span class="metric-label">Учень</span>
+            <span class="metric-val" id="sidebar-student-name" style="font-size: 1rem; text-align: right;">—</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Залишилось часу</span>
+            <span class="metric-val" id="sidebar-timer">45:00</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Порушення</span>
+            <span class="metric-val" id="sidebar-violations">0 / 2</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Виконано завдань</span>
+            <span class="metric-val" id="sidebar-progress">0 / 10</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-xs); padding-top: var(--space-xs);">
+            <span class="metric-label">Навігація за завданнями</span>
+            <div class="q-nav-grid" id="q-nav-grid"></div>
+          </div>
+        </aside>
       </div>
     </section>
 
     <!-- SCREEN 3: RESULTS -->
-    <section id="screen-results" class="hidden">
-      <div class="title-block">
-        <h1 id="results-heading">Результати семестрової роботи</h1>
-        <p class="lede" id="results-subtitle"></p>
-      </div>
-
-      <div id="submission-status-banner" class="inset" style="margin-top: var(--space-lg);" role="status">
-        <strong id="submission-status-title">Фіксація результатів...</strong>
-        <p id="submission-status-detail" style="margin: var(--space-xs) 0 0;"></p>
-      </div>
-
-      <div class="results-summary-grid" style="margin-top: var(--space-lg);">
-        <div class="score-card score-card--primary">
-          <div class="score-card__label">Оцінка (12-бальна шкала)</div>
-          <div class="score-card__value" id="res-grade-12">—</div>
-          <div class="score-card__sub" id="res-exact-points">—</div>
+    <section id="screen-results" class="hidden" aria-labelledby="results-heading">
+      <div class="panel-column" style="gap: var(--space-lg);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <h2 id="results-heading" style="margin: 0; font-size: var(--headline-size); font-weight: 800;">Результати семестрової роботи</h2>
+          <span id="results-student-badge" class="status-tag">—</span>
         </div>
-        <div class="score-card">
-          <div class="score-card__label">Успішність</div>
-          <div class="score-card__value" id="res-percent">—</div>
-          <div class="score-card__sub" id="res-finish-reason">—</div>
-        </div>
-        <div class="score-card">
-          <div class="score-card__label">Час і дисципліна</div>
-          <div class="score-card__value" id="res-time-spent">—</div>
-          <div class="score-card__sub" id="res-violations-count">—</div>
-        </div>
-      </div>
 
-      <div class="export-row" style="margin-top: var(--space-lg);">
-        <button type="button" class="button" id="btn-download-report" onclick="downloadReportFile()">Завантажити звіт для вчителя (.txt)</button>
-        <button type="button" class="button button--secondary" id="btn-copy-report" onclick="copyReportText(this)">Скопіювати текст звіту</button>
-        <span id="copy-feedback" class="field-error-text hidden" style="color: var(--positive);"></span>
-      </div>
+        <div class="figures-grid">
+          <div class="figure-card">
+            <span class="figure-card-label">Підсумкова оцінка (12-бальна)</span>
+            <span class="figure-card-val" id="res-grade-12">—</span>
+            <span class="figure-card-sub">оцінка за шкалою 1–12</span>
+          </div>
+          <div class="figure-card">
+            <span class="figure-card-label">Набрано балів</span>
+            <span class="figure-card-val" id="res-points">—</span>
+            <span class="figure-card-sub">з 12,00 можливих балів</span>
+          </div>
+          <div class="figure-card">
+            <span class="figure-card-label">Зафіксовані порушення</span>
+            <span class="figure-card-val" id="res-violations-count">0 / 2</span>
+            <span class="figure-card-sub" id="res-finish-reason">—</span>
+          </div>
+        </div>
 
-      <div style="margin-top: var(--space-xl);">
-        <h2>Детальний розбір відповідей</h2>
-        <div id="results-breakdown" style="display: grid; gap: var(--space-lg); margin-top: var(--space-md);"></div>
+        <div id="web3forms-status-box" class="inset">
+          <strong id="web3forms-status-title" style="display: block; margin-bottom: var(--space-xs);">Надсилання результатів учителю…</strong>
+          <p id="web3forms-status-desc" style="margin: 0;"></p>
+          <div class="button-row" style="margin-top: var(--space-sm);">
+            <button type="button" class="button button--secondary hidden" id="btn-retry-web3forms" onclick="submitToWeb3Forms()">Повторити надсилання на Web3Forms</button>
+            <button type="button" class="button button--secondary" id="btn-download-report" onclick="downloadResultsReport()">Завантажити звіт (.txt)</button>
+          </div>
+        </div>
+
+        <div id="res-violations-detail" class="inset inset--warning hidden"></div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <h3 style="margin: 0; font-size: var(--headline-size); font-weight: 800;">Детальний розбір відповідей</h3>
+          <div id="review-container" class="review-list"></div>
+        </div>
       </div>
     </section>
-  </main>
+
+    <!-- Explicit Web3Forms HTML Form with visible access_key -->
+    <form id="web3forms-submit-form" action="https://api.web3forms.com/submit" method="POST" hidden>
+      <input type="hidden" name="access_key" value="d74c19a8-ad5d-445c-8428-9a4c29ccdaaa">
+      <input type="hidden" name="subject" id="wf-subject" value="">
+      <input type="hidden" name="student_name" id="wf-student-name" value="">
+      <input type="hidden" name="final_grade_12" id="wf-final-grade" value="">
+      <input type="hidden" name="earned_points" id="wf-earned-points" value="">
+      <input type="hidden" name="answers_report" id="wf-answers-report" value="">
+      <input type="hidden" name="violations_log" id="wf-violations-log" value="">
+    </form>
+  </div>
 
   <api-shim></api-shim>
 
   <script>
-    const EXAM_DURATION_SEC = 45 * 60;
+    const TOTAL_SECONDS = 45 * 60;
     const MAX_VIOLATIONS = 2;
-    const UKR_LETTERS = [`А`, `Б`, `В`, `Г`];
+    const WEB3FORMS_ENDPOINT = `https://api.web3forms.com/submit`;
+    const WEB3FORMS_ACCESS_KEY = `d74c19a8-ad5d-445c-8428-9a4c29ccdaaa`;
 
-    const SOURCE_QUESTIONS = {
+    const QUESTIONS_DATA = {
       q1: {
+        id: `q1`,
         num: 1,
         points: 0.5,
+        type: `single`,
         prompt: `Продовжте речення: Сімейний бюджет – це:`,
         options: [
-          { id: `q1_a`, text: `план доходів на рік`, correct: false },
-          { id: `q1_b`, text: `сукупність всіх витрат сім’ї за період`, correct: false },
-          { id: `q1_c`, text: `сукупність усіх доходів сім’ї`, correct: false },
-          { id: `q1_d`, text: `сукупний план доходів та витрат сім’ї`, correct: true }
+          { key: `a`, text: `план доходів на рік`, correct: false },
+          { key: `b`, text: `сукупність всіх витрат сім’ї за період`, correct: false },
+          { key: `c`, text: `сукупність усіх доходів сім’ї`, correct: false },
+          { key: `d`, text: `сукупний план доходів та витрат сім’ї`, correct: true }
         ]
       },
       q2: {
+        id: `q2`,
         num: 2,
         points: 0.5,
+        type: `single`,
         prompt: `Продовжте речення: Дефіцит бюджету – це ситуація, коли:`,
         options: [
-          { id: `q2_a`, text: `витрати перевищують доходи`, correct: true },
-          { id: `q2_b`, text: `витрати менші за доходи`, correct: false },
-          { id: `q2_c`, text: `доходи дорівнюють витратам`, correct: false },
-          { id: `q2_d`, text: `відсутні витрати в бюджеті`, correct: false }
+          { key: `a`, text: `витрати перевищують доходи`, correct: true },
+          { key: `b`, text: `витрати менші за доходи`, correct: false },
+          { key: `c`, text: `доходи дорівнюють витратам`, correct: false },
+          { key: `d`, text: `відсутні витрати в бюджеті`, correct: false }
         ]
       },
       q3: {
+        id: `q3`,
         num: 3,
         points: 0.5,
+        type: `single`,
         prompt: `Позначте правильне визначення поняття «внутрішні ресурси».`,
         options: [
-          { id: `q3_a`, text: `корисні зв’язки, комунікації, інформаційний обмін, соціальні ролі`, correct: false },
-          { id: `q3_b`, text: `потенціал особистості та її особливості`, correct: true },
-          { id: `q3_c`, text: `знання, уміння, навички, родичі, зв’язки, хобі, улюблена робота`, correct: false },
-          { id: `q3_d`, text: `джерела, запаси, гроші, передумови, час – усе те, що використовується для досягнення певної мети`, correct: false }
+          { key: `a`, text: `корисні зв’язки, комунікації, інформаційний обмін, соціальні ролі`, correct: false },
+          { key: `b`, text: `потенціал особистості та її особливості`, correct: true },
+          { key: `c`, text: `знання, уміння, навички, родичі, зв’язки, хобі, улюблена робота`, correct: false },
+          { key: `d`, text: `джерела, запаси, гроші, передумови, час – усе те, що використовується для досягнення певної мети`, correct: false }
         ]
       },
       q4: {
+        id: `q4`,
         num: 4,
         points: 0.5,
+        type: `single`,
         prompt: `Оберіть взаємозалежність у рівні фінансової грамотності між жителями сіл та міст:`,
         options: [
-          { id: `q4_a`, text: `жителі сіл і міст мають низький рівень фінансової грамотності`, correct: false },
-          { id: `q4_b`, text: `рівень фінансової грамотності жителів міст та сіл однаковий`, correct: false },
-          { id: `q4_c`, text: `жителі міст мають вищий рівень фінансової грамотності`, correct: true },
-          { id: `q4_d`, text: `жителі сіл мають вищий рівень фінансової грамотності`, correct: false }
+          { key: `a`, text: `жителі сіл і міст мають низький рівень фінансової грамотності`, correct: false },
+          { key: `b`, text: `рівень фінансової грамотності жителів міст та сіл однаковий`, correct: false },
+          { key: `c`, text: `жителі міст мають вищий рівень фінансової грамотності`, correct: true },
+          { key: `d`, text: `жителі сіл мають вищий рівень фінансової грамотності`, correct: false }
         ]
       },
       q5: {
+        id: `q5`,
         num: 5,
         points: 1.5,
+        type: `multi`,
         prompt: `Позначте галочкою всі приклади фінансово грамотної поведінки (5 правильних відповідей):`,
-        options: [
-          { id: `q5_1`, text: `жити за принципом «витрачати менше, ніж заробляєш»`, correct: true },
-          { id: `q5_2`, text: `регулярно відкладати частину доходу на заощадження та інвестиції`, correct: true },
-          { id: `q5_3`, text: `брати кредити для покупки предметів розкоші`, correct: false },
-          { id: `q5_4`, text: `порівнювати ціни та умови перед здійсненням великих покупок`, correct: true },
-          { id: `q5_5`, text: `вкладати всі свої заощадження в один вид інвестицій`, correct: false },
-          { id: `q5_6`, text: `диверсифікувати свої інвестиції для зменшення ризиків`, correct: true },
-          { id: `q5_7`, text: `ігнорувати важливість пенсійних накопичень`, correct: false },
-          { id: `q5_8`, text: `вчасно сплачувати всі рахунки та кредити`, correct: true },
-          { id: `q5_9`, text: `не читати умови договорів перед їх підписанням`, correct: false },
-          { id: `q5_10`, text: `регулярно грати в азартні ігри або лотереї, сподіваючись на легкий заробіток`, correct: false }
+        items: [
+          { key: `i1`, text: `жити за принципом «витрачати менше, ніж заробляєш»`, correct: true },
+          { key: `i2`, text: `регулярно відкладати частину доходу на заощадження та інвестиції`, correct: true },
+          { key: `i3`, text: `брати кредити для покупки предметів розкоші`, correct: false },
+          { key: `i4`, text: `порівнювати ціни та умови перед здійсненням великих покупок`, correct: true },
+          { key: `i5`, text: `вкладати всі свої заощадження в один вид інвестицій`, correct: false },
+          { key: `i6`, text: `диверсифікувати свої інвестиції для зменшення ризиків`, correct: true },
+          { key: `i7`, text: `ігнорувати важливість пенсійних накопичень`, correct: false },
+          { key: `i8`, text: `вчасно сплачувати всі рахунки та кредити`, correct: true },
+          { key: `i9`, text: `не читати умови договорів перед їх підписанням`, correct: false },
+          { key: `i10`, text: `регулярно грати в азартні ігри або лотереї, сподіваючись на легкий заробіток`, correct: false }
         ]
       },
       q6: {
+        id: `q6`,
         num: 6,
         points: 1.5,
-        prompt: `Визначте, потребі чи бажанню відповідають ці судження. Позначте відповідний стовпчик.`,
+        type: `matrix`,
+        prompt: `Визначте, потребі чи бажанню відповідають ці судження. Зробіть позначку у відповідному стовпчику.`,
+        colA: `Потреба`,
+        colB: `Бажання`,
         rows: [
-          { id: `q6_1`, text: `Замовити доставку їжі з ресторану`, correct: `want` },
-          { id: `q6_2`, text: `Оплатити проїзд у громадському транспорті`, correct: `need` },
-          { id: `q6_3`, text: `Купити абонемент у тренажерний зал`, correct: `want` },
-          { id: `q6_4`, text: `Придбати ліки за рецептом лікаря`, correct: `need` },
-          { id: `q6_5`, text: `Поїхати у відпустку на екзотичний острів`, correct: `want` },
-          { id: `q6_6`, text: `Купити продукти харчування на тиждень`, correct: `need` },
-          { id: `q6_7`, text: `Придбати новий смартфон останньої моделі`, correct: `want` },
-          { id: `q6_8`, text: `Оплатити рахунок за комунальні послуги`, correct: `need` },
-          { id: `q6_9`, text: `Відвідати концерт улюбленого виконавця`, correct: `want` },
-          { id: `q6_10`, text: `Купити теплий одяг на зиму`, correct: `need` }
+          { key: `r1`, text: `Замовити доставку їжі з ресторану`, correct: `B` },
+          { key: `r2`, text: `Оплатити проїзд у громадському транспорті`, correct: `A` },
+          { key: `r3`, text: `Купити абонемент у тренажерний зал`, correct: `B` },
+          { key: `r4`, text: `Придбати ліки за рецептом лікаря`, correct: `A` },
+          { key: `r5`, text: `Поїхати у відпустку на екзотичний острів`, correct: `B` },
+          { key: `r6`, text: `Купити продукти харчування на тиждень`, correct: `A` },
+          { key: `r7`, text: `Придбати новий смартфон останньої моделі`, correct: `B` },
+          { key: `r8`, text: `Оплатити рахунок за комунальні послуги`, correct: `A` },
+          { key: `r9`, text: `Відвідати концерт улюбленого виконавця`, correct: `B` },
+          { key: `r10`, text: `Купити теплий одяг на зиму`, correct: `A` }
         ]
       },
       q7: {
+        id: `q7`,
         num: 7,
         points: 1.5,
-        prompt: `Позначте правильне визначення поняття «людський капітал».`,
-        subPrompt: `Запишіть 2–3 приклади свого власного капіталу, який ви плануєте розвивати.`,
+        type: `human_capital`,
+        prompt: `Позначте правильне визначення поняття «людський капітал» та запишіть 2–3 приклади свого власного капіталу, який ви плануєте розвивати.`,
         options: [
-          { id: `q7_a`, text: `усі таланти та здібності, уміння та знання, здоров’я, навички, у які люди вкладають кошти та які можуть бути з користю застосовані роботодавцем і за які людина має право вимагати оплату`, correct: true },
-          { id: `q7_b`, text: `вкладення людини в нерухомість`, correct: false },
-          { id: `q7_c`, text: `будівлі, обладнання, споруди, які людина використовує у своїй перетворювальній діяльності`, correct: false },
-          { id: `q7_d`, text: `фізичні здібності та можливості людини, даровані природою та розвинені тренуваннями`, correct: false }
+          { key: `a`, text: `усі таланти та здібності, уміння та знання, здоров’я, навички, у які люди вкладають кошти та які можуть бути з користю застосовані роботодавцем і за які людина має право вимагати оплату`, correct: true },
+          { key: `b`, text: `вкладення людини в нерухомість`, correct: false },
+          { key: `c`, text: `будівлі, обладнання, споруди, які людина використовує у своїй перетворювальній діяльності`, correct: false },
+          { key: `d`, text: `фізичні здібності та можливості людини, даровані природою та розвинені тренуваннями`, correct: false }
         ]
       },
       q8: {
+        id: `q8`,
         num: 8,
         points: 1.5,
+        type: `open`,
         prompt: `Напишіть, які основні кроки можна здійснити, щоб перейти від фінансової залежності до фінансової незалежності.`
       },
       q9: {
+        id: `q9`,
         num: 9,
         points: 2.0,
+        type: `open_case`,
         prompt: `Прочитайте уявну ситуацію та напишіть коротко, до яких негативних наслідків вона може призвести та які стратегії ви пропонуєте, щоб уникнути їх.`,
-        caseText: `Андрій, студент університету, вирішив купити новий ноутбук за 20 000 грн для навчання. Він не має заощаджень, тому бере кредит у банку на цю суму під 25 % річних на 12 місяців. Андрій підробляє у вільний від навчання час і заробляє 6000 грн на місяць. Його щомісячні витрати на проживання та харчування становлять 5000 грн.`
+        scenario: `Андрій, студент університету, вирішив купити новий ноутбук за 20 000 грн для навчання. Він не має заощаджень, тому бере кредит у банку на цю суму під 25 % річних на 12 місяців. Андрій підробляє у вільний від навчання час і заробляє 6000 грн на місяць. Його щомісячні витрати на проживання та харчування становлять 5000 грн.`
       },
       q10: {
+        id: `q10`,
         num: 10,
         points: 2.0,
-        prompt: `Уявіть, що витрати сім’ї Ткаченко складаються з таких статей. Визначте, яка сума щомісячних витрат у сім’ї? Який мінімальний дохід має бути у сім’ї Ткаченко на місяць, щоб при цих витратах ще відкладати 10 % суми доходу? Позначте в таблиці регулярні та нерегулярні витрати.`,
+        type: `budget_case`,
+        prompt: `Уявіть, що витрати сім’ї Ткаченко складаються з таких статей. Визначте, яка сума щомісячних витрат у сім’ї, який мінімальний дохід має бути у сім’ї Ткаченко на місяць, щоб при цих витратах ще відкладати 10 % суми доходу, та позначте в таблиці регулярні й нерегулярні витрати.`,
+        colA: `Регулярні витрати`,
+        colB: `Нерегулярні витрати`,
         rows: [
-          { id: `q10_1`, name: `Комунальні платежі`, amount: 3500, amountLabel: `3 500 грн`, correct: `regular` },
-          { id: `q10_2`, name: `Продукти харчування`, amount: 8000, amountLabel: `8 000 грн`, correct: `regular` },
-          { id: `q10_3`, name: `Побутова хімія`, amount: 1500, amountLabel: `1 500 грн`, correct: `regular` },
-          { id: `q10_4`, name: `Одяг і взуття`, amount: 12000, amountLabel: `12 000 грн`, correct: `irregular` },
-          { id: `q10_5`, name: `Плата кредиту на покупку пральної машини`, amount: 9000, amountLabel: `9 000 грн`, correct: `regular` },
-          { id: `q10_6`, name: `Освіта (гуртки)`, amount: 2000, amountLabel: `2 000 грн`, correct: `regular` },
-          { id: `q10_7`, name: `Пальне для автомобіля`, amount: 8000, amountLabel: `8 000 грн`, correct: `regular` },
-          { id: `q10_8`, name: `Накопичення на літній відпочинок`, amount: 4000, amountLabel: `4 000 грн`, correct: `regular` },
-          { id: `q10_9`, name: `Ліки`, amount: 1200, amountLabel: `1 200 грн`, correct: `irregular` },
-          { id: `q10_10`, name: `Інші платежі`, amount: 2800, amountLabel: `2 800 грн`, correct: `irregular` }
+          { key: `t1`, text: `Комунальні платежі`, amount: `3 500 грн`, correct: `A` },
+          { key: `t2`, text: `Продукти харчування`, amount: `8 000 грн`, correct: `A` },
+          { key: `t3`, text: `Побутова хімія`, amount: `1 500 грн`, correct: `A` },
+          { key: `t4`, text: `Одяг і взуття`, amount: `12 000 грн`, correct: `B` },
+          { key: `t5`, text: `Плата кредиту на покупку пральної машини`, amount: `9 000 грн`, correct: `A` },
+          { key: `t6`, text: `Освіта (гуртки)`, amount: `2 000 грн`, correct: `A` },
+          { key: `t7`, text: `Пальне для автомобіля`, amount: `8 000 грн`, correct: `A` },
+          { key: `t8`, text: `Накопичення на літній відпочинок`, amount: `4 000 грн`, correct: `A` },
+          { key: `t9`, text: `Ліки`, amount: `1 200 грн`, correct: `B` },
+          { key: `t10`, text: `Інші платежі`, amount: `2 800 грн`, correct: `B` }
         ]
       }
     };
 
     let appState = {
-      phase: `start`,
+      status: `intro`,
       lastName: ``,
       firstName: ``,
-      startedAt: null,
-      endTime: null,
-      finishedAt: null,
-      finishReason: null,
-      violations: 0,
+      startedAtMs: null,
+      lastSavedAtMs: null,
+      remainingSec: TOTAL_SECONDS,
       orders: null,
       answers: {
         q1: ``,
@@ -1074,784 +1020,188 @@
         q4: ``,
         q5: [],
         q6: {},
-        q7Choice: ``,
-        q7Text: ``,
-        q8Text: ``,
-        q9Text: ``,
-        q10Table: {},
-        q10Total: ``,
-        q10Income: ``
+        q7_choice: ``,
+        q7_text: ``,
+        q8_text: ``,
+        q9_text: ``,
+        q10_rows: {},
+        q10_expenses: ``,
+        q10_income: ``
       },
-      evaluation: null
+      violations: [],
+      finishReason: ``,
+      evaluation: null,
+      web3formsSent: false
     };
 
-    let timerIntervalId = null;
+    let timerInterval = null;
     let lastViolationTimestamp = 0;
-    let isSavingState = false;
-    let antiCheatAttached = false;
 
-    function shuffleArray(list) {
-      const copy = list.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
+    function shuffleKeys(keys) {
+      const arr = keys.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        const tmp = copy[i];
-        copy[i] = copy[j];
-        copy[j] = tmp;
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
       }
-      return copy;
+      return arr;
     }
 
-    function createInitialOrders() {
+    function createShuffledOrders() {
       return {
-        q1: shuffleArray(SOURCE_QUESTIONS.q1.options.map(o => o.id)),
-        q2: shuffleArray(SOURCE_QUESTIONS.q2.options.map(o => o.id)),
-        q3: shuffleArray(SOURCE_QUESTIONS.q3.options.map(o => o.id)),
-        q4: shuffleArray(SOURCE_QUESTIONS.q4.options.map(o => o.id)),
-        q5: shuffleArray(SOURCE_QUESTIONS.q5.options.map(o => o.id)),
-        q6: shuffleArray(SOURCE_QUESTIONS.q6.rows.map(r => r.id)),
-        q7: shuffleArray(SOURCE_QUESTIONS.q7.options.map(o => o.id))
+        q1: shuffleKeys(QUESTIONS_DATA.q1.options.map(function (o) { return o.key; })),
+        q2: shuffleKeys(QUESTIONS_DATA.q2.options.map(function (o) { return o.key; })),
+        q3: shuffleKeys(QUESTIONS_DATA.q3.options.map(function (o) { return o.key; })),
+        q4: shuffleKeys(QUESTIONS_DATA.q4.options.map(function (o) { return o.key; })),
+        q5: shuffleKeys(QUESTIONS_DATA.q5.items.map(function (o) { return o.key; })),
+        q6: shuffleKeys(QUESTIONS_DATA.q6.rows.map(function (o) { return o.key; })),
+        q7: shuffleKeys(QUESTIONS_DATA.q7.options.map(function (o) { return o.key; })),
+        q10: QUESTIONS_DATA.q10.rows.map(function (o) { return o.key; })
       };
     }
 
     async function persistState() {
-      if (isSavingState) return;
-      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
-      isSavingState = true;
-      try {
-        await window.notebookAppApi.setAppState(appState);
-      } catch (err) {
-        // Ignore persistence error silently to avoid blocking student
-      } finally {
-        isSavingState = false;
+      appState.lastSavedAtMs = Date.now();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore storage quota or transient host errors
+        }
       }
     }
 
-    function escapeHtml(str) {
-      return String(str || ``)
-        .replace(/&/g, `&amp;`)
-        .replace(/</g, `&lt;`)
-        .replace(/>/g, `&gt;`)
-        .replace(/"/g, `&quot;`)
-        .replace(/'/g, `&#39;`);
+    async function loadPersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object` && saved.status) {
+            appState = saved;
+            if (appState.status === `in_progress` && appState.lastSavedAtMs) {
+              const elapsedSec = Math.floor((Date.now() - appState.lastSavedAtMs) / 1000);
+              if (elapsedSec > 0) {
+                appState.remainingSec = Math.max(0, (appState.remainingSec || TOTAL_SECONDS) - elapsedSec);
+              }
+            }
+          }
+        } catch (err) {
+          // Proceed with fresh state
+        }
+      }
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mm = Math.floor(s / 60);
+      const ss = s % 60;
+      return `${String(mm).padStart(2, `0`)}:${String(ss).padStart(2, `0`)}`;
     }
 
     function formatPoints(val) {
-      const rounded = Math.round(val * 100) / 100;
-      return rounded.toString().replace(`.`, `,`);
+      return Number(val).toFixed(2).replace(`.`, `,`);
     }
 
-    function formatClock(sec) {
-      const safe = Math.max(0, Math.floor(sec));
-      const m = Math.floor(safe / 60);
-      const s = safe % 60;
-      return `${String(m).padStart(2, `0`)}:${String(s).padStart(2, `0`)}`;
-    }
+    function updateHeaderAndSidebar() {
+      const statusTag = document.getElementById(`header-status-tag`);
+      const timerBadge = document.getElementById(`header-timer-badge`);
+      const violBadge = document.getElementById(`header-violations-badge`);
+      const sidebarName = document.getElementById(`sidebar-student-name`);
+      const sidebarTimer = document.getElementById(`sidebar-timer`);
+      const sidebarViol = document.getElementById(`sidebar-violations`);
+      const sidebarProg = document.getElementById(`sidebar-progress`);
 
-    function normalizeText(raw) {
-      return String(raw || ``)
-        .toLowerCase()
-        .replace(/[`'’ʼ"]/g, `'`)
-        .replace(/[.,!?;:()\[\]{}«»—–\-/\\]+/g, ` `)
-        .replace(/\s+/g, ` `)
-        .trim();
-    }
-
-    function extractRealWords(raw) {
-      const norm = normalizeText(raw);
-      if (!norm) return [];
-      return norm.split(` `).filter(w => w.length >= 2 && !/(.)\1{3,}/.test(w));
-    }
-
-    function countMatchedClusters(normText, clusters) {
-      let matched = 0;
-      const matchedNames = [];
-      for (const cluster of clusters) {
-        const hit = cluster.stems.some(stem => normText.includes(stem));
-        if (hit) {
-          matched++;
-          matchedNames.push(cluster.label);
+      if (appState.status === `intro`) {
+        if (statusTag) {
+          statusTag.textContent = `Очікує початку`;
+          statusTag.className = `status-tag`;
         }
-      }
-      return { matched, matchedNames };
-    }
-
-    function parseNumericAnswer(raw) {
-      if (!raw) return null;
-      let cleaned = String(raw)
-        .toLowerCase()
-        .replace(/грн\.?|uah|₴/g, ``)
-        .replace(/\s+/g, ``)
-        .replace(/,/g, `.`);
-      cleaned = cleaned.replace(/[^0-9.]/g, ``);
-      if (!cleaned) return null;
-      const num = Number(cleaned);
-      return Number.isFinite(num) ? num : null;
-    }
-
-    function evaluateQ7Text(raw) {
-      const words = extractRealWords(raw);
-      if (words.length < 3 || normalizeText(raw).length < 12) {
-        return { score: 0, note: `Відповідь відсутня або занадто коротка.` };
-      }
-      const norm = normalizeText(raw);
-      const clusters = [
-        { label: `знання та освіта`, stems: [`знан`, `освіт`, `навч`, `курси`, `мов`, `англій`, `матем`, `фінанс`, `програм`, `інформат`, `іт`, `чита`, `книг`, `фах`, `спеціал`, `університ`, `економ`] },
-        { label: `навички та уміння`, stems: [`навич`, `умін`, `вмін`, `здібн`, `компетен`, `комуніка`, `спілкув`, `лідер`, `команд`, `тайм`, `критич`, `аналіт`, `креатив`, `творч`, `переговор`, `презентац`, `продаж`, `підприєм`, `бізнес`, `дизайн`] },
-        { label: `здоров’я та особисті якості`, stems: [`здоров`, `спорт`, `фіз`, `дисциплін`, `відповідал`, `саморозвит`, `досвід`, `талант`, `витривал`, `емоційн`, `стрес`, `енерг`, `режим`] }
-      ];
-      const { matched, matchedNames } = countMatchedClusters(norm, clusters);
-      const listSeparators = (raw.match(/[,;\n•\-]/g) || []).length;
-      const hasMultipleItems = listSeparators >= 1 || words.length >= 6 || norm.includes(` та `) || norm.includes(` і `) || norm.includes(` також `);
-
-      if (matched >= 2 && hasMultipleItems) {
-        return { score: 0.75, note: `Наведено релевантні приклади власного людського капіталу (${matchedNames.join(`, `)}).` };
-      }
-      if (matched >= 1 && (hasMultipleItems || words.length >= 5)) {
-        return { score: 0.5, note: `Виявлено приклад людського капіталу (${matchedNames.join(`, `)}), варто вказати 2–3 різнопланові напрями.` };
-      }
-      return { score: 0.25, note: `Відповідь зараховано частково як початкову спробу.` };
-    }
-
-    function evaluateQ8Text(raw) {
-      const words = extractRealWords(raw);
-      if (words.length < 4 || normalizeText(raw).length < 15) {
-        return { score: 0, note: `Відповідь відсутня або недостатньо розгорнута.` };
-      }
-      const norm = normalizeText(raw);
-      const clusters = [
-        { label: `облік і бюджетування`, stems: [`бюджет`, `облік`, `доход`, `витрат`, `менше ніж заробля`, `контрол`, `план`, `фіксув`] },
-        { label: `заощадження та резервний фонд`, stems: [`заощадж`, `подушк`, `резерв`, `відклада`, `накопич`, `депозит`, `фінансов безпек`] },
-        { label: `позбавлення боргів`, stems: [`борг`, `кредит`, `позик`, `без борг`, `погаси`] },
-        { label: `інвестування та пасивний дохід`, stems: [`інвест`, `пасивн`, `актив`, `дивіденд`, `акці`, `облігац`, `диверсифік`, `бізнес`, `підприєм`, `нерухом`, `додатков дох`, `джерел доход`] },
-        { label: `освіта та зростання доходу`, stems: [`грамотн`, `освіт`, `кваліфікац`, `навички`, `кар’єр`, `карєр`, `заробіт`, `саморозвит`, `підвищ`] }
-      ];
-      const { matched, matchedNames } = countMatchedClusters(norm, clusters);
-
-      if (matched >= 4 || (matched >= 3 && words.length >= 14)) {
-        return { score: 1.5, note: `Повна стратегія переходу до фінансової незалежності (${matchedNames.join(`, `)}).` };
-      }
-      if (matched === 3) {
-        return { score: 1.25, note: `Вказано три ключові напрями (${matchedNames.join(`, `)}).` };
-      }
-      if (matched === 2) {
-        return { score: 1.0, note: `Вказано два основні кроки (${matchedNames.join(`, `)}).` };
-      }
-      if (matched === 1) {
-        return { score: 0.5, note: `Вказано один аспект (${matchedNames.join(`, `)}).` };
-      }
-      return { score: 0.25, note: `Зараховано частково за загальну відповідь.` };
-    }
-
-    function evaluateQ9Text(raw) {
-      const words = extractRealWords(raw);
-      if (words.length < 5 || normalizeText(raw).length < 20) {
-        return { score: 0, note: `Аналіз ситуації відсутній або занадто короткий.` };
-      }
-      const norm = normalizeText(raw);
-      const consequenceClusters = [
-        { label: `дефіцит бюджету / нестача коштів`, stems: [`дефіцит`, `не вистач`, `нестач`, `перевищ`, `залиш`, `1000`, `1 000`, `платіж`, `платоспромож`, `не зможе`, `не покри`, `неспромож`] },
-        { label: `переплата за відсотками`, stems: [`переплат`, `відсотк`, `дорожч`, `25`, `ставка`, `відсотків`] },
-        { label: `борги, штрафи та кредитна історія`, stems: [`борг`, `штраф`, `пен`, `просроч`, `історі`, `колектор`, `дефолт`, `яма`, `заборгова`] },
-        { label: `погіршення рівня життя / ризики`, stems: [`харчув`, `прожив`, `форс-мажор`, `непередбач`, `ризик`, `стрес`, `бідн`, `економ на необхідн`] }
-      ];
-      const strategyClusters = [
-        { label: `попереднє накопичення`, stems: [`накопич`, `заощад`, `відклада`, `зібрати`, `без кредит`] },
-        { label: `дешевша альтернатива`, stems: [`дешев`, `вживан`, `б/у`, `б у`, `інш`, `модел`, `знижк`, `простіш`] },
-        { label: `збільшення доходів`, stems: [`підробіт`, `більше заробля`, `додатков`, `збільш дох`, `стипенд`, `фріланс`, `робот`] },
-        { label: `скорочення витрат`, stems: [`зменш витрат`, `оптиміз`, `скорот`, `переглян витрат`, `бюджет`] },
-        { label: `альтернативне фінансування / умови`, stems: [`розстрочк`, `0%`, `без відсот`, `більш термін`, `довш строк`, `батьк`, `допомог`, `позич у знайом`, `комп’ютерн клас`, `бібліотек`, `грант`] }
-      ];
-
-      const cons = countMatchedClusters(norm, consequenceClusters);
-      const strat = countMatchedClusters(norm, strategyClusters);
-
-      let consScore = 0;
-      if (cons.matched >= 2) consScore = 1.0;
-      else if (cons.matched === 1) consScore = 0.5;
-
-      let stratScore = 0;
-      if (strat.matched >= 2) stratScore = 1.0;
-      else if (strat.matched === 1) stratScore = 0.5;
-
-      let total = consScore + stratScore;
-      if (total === 0 && words.length >= 8) {
-        total = 0.25;
-      }
-
-      const parts = [];
-      if (cons.matchedNames.length) parts.push(`Наслідки: ${cons.matchedNames.join(`, `)}`);
-      if (strat.matchedNames.length) parts.push(`Стратегії: ${strat.matchedNames.join(`, `)}`);
-      const note = parts.length ? parts.join(`; `) + `.` : `Зараховано базову спробу відповіді.`;
-
-      return { score: total, note };
-    }
-
-    function evaluateAllAnswers() {
-      const details = [];
-      let totalScore = 0;
-
-      // Q1 - Q4 single choice
-      [`q1`, `q2`, `q3`, `q4`].forEach(key => {
-        const q = SOURCE_QUESTIONS[key];
-        const selectedId = appState.answers[key];
-        const selectedOpt = q.options.find(o => o.id === selectedId);
-        const correctOpt = q.options.find(o => o.correct);
-        const earned = selectedOpt && selectedOpt.correct ? q.points : 0;
-        totalScore += earned;
-        details.push({
-          num: q.num,
-          prompt: q.prompt,
-          earned,
-          max: q.points,
-          studentAnswer: selectedOpt ? selectedOpt.text : `Не обрано`,
-          correctAnswer: correctOpt ? correctOpt.text : ``,
-          note: ``
-        });
-      });
-
-      // Q5 multiple choice (5 correct)
-      const q5 = SOURCE_QUESTIONS.q5;
-      const q5Selected = Array.isArray(appState.answers.q5) ? appState.answers.q5 : [];
-      let q5CorrectPicked = 0;
-      let q5WrongPicked = 0;
-      const q5StudentTexts = [];
-      q5Selected.forEach(id => {
-        const opt = q5.options.find(o => o.id === id);
-        if (opt) {
-          q5StudentTexts.push(opt.text);
-          if (opt.correct) q5CorrectPicked++;
-          else q5WrongPicked++;
-        }
-      });
-      const q5Earned = Math.max(0, Math.min(q5.points, Math.round((q5CorrectPicked * 0.3 - q5WrongPicked * 0.3) * 100) / 100));
-      totalScore += q5Earned;
-      details.push({
-        num: 5,
-        prompt: q5.prompt,
-        earned: q5Earned,
-        max: q5.points,
-        studentAnswer: q5StudentTexts.length ? q5StudentTexts.join(`; `) : `Не обрано`,
-        correctAnswer: q5.options.filter(o => o.correct).map(o => o.text).join(`; `),
-        note: `Правильно обрано: ${q5CorrectPicked} з 5; помилкових: ${q5WrongPicked}.`
-      });
-
-      // Q6 table
-      const q6 = SOURCE_QUESTIONS.q6;
-      const q6Ans = appState.answers.q6 || {};
-      let q6Hits = 0;
-      const q6StudentList = [];
-      const q6CorrectList = [];
-      q6.rows.forEach(row => {
-        const picked = q6Ans[row.id];
-        const pickedLabel = picked === `need` ? `Потреба` : picked === `want` ? `Бажання` : `—`;
-        const correctLabel = row.correct === `need` ? `Потреба` : `Бажання`;
-        if (picked === row.correct) q6Hits++;
-        q6StudentList.push(`${row.text}: ${pickedLabel}`);
-        q6CorrectList.push(`${row.text}: ${correctLabel}`);
-      });
-      const q6Earned = Math.round(q6Hits * 0.15 * 100) / 100;
-      totalScore += q6Earned;
-      details.push({
-        num: 6,
-        prompt: q6.prompt,
-        earned: q6Earned,
-        max: q6.points,
-        studentAnswer: `${q6Hits} з 10 правильних позначок (${q6StudentList.slice(0, 3).join(`; `)}...)`,
-        correctAnswer: q6CorrectList.join(`; `),
-        note: `Вірно класифіковано ${q6Hits} з 10 позицій.`,
-        q6Rows: q6.rows.map(row => ({
-          text: row.text,
-          student: q6Ans[row.id] === `need` ? `Потреба` : q6Ans[row.id] === `want` ? `Бажання` : `Не обрано`,
-          correct: row.correct === `need` ? `Потреба` : `Бажання`,
-          ok: q6Ans[row.id] === row.correct
-        }))
-      });
-
-      // Q7 definition + examples
-      const q7 = SOURCE_QUESTIONS.q7;
-      const q7Opt = q7.options.find(o => o.id === appState.answers.q7Choice);
-      const q7CorrectOpt = q7.options.find(o => o.correct);
-      const q7PartA = q7Opt && q7Opt.correct ? 0.75 : 0;
-      const q7PartBRes = evaluateQ7Text(appState.answers.q7Text);
-      const q7Earned = Math.round((q7PartA + q7PartBRes.score) * 100) / 100;
-      totalScore += q7Earned;
-      details.push({
-        num: 7,
-        prompt: `${q7.prompt} ${q7.subPrompt}`,
-        earned: q7Earned,
-        max: q7.points,
-        studentAnswer: `Визначення: ${q7Opt ? q7Opt.text : `Не обрано`}\nВласний капітал: ${appState.answers.q7Text.trim() || `Не заповнено`}`,
-        correctAnswer: `${q7CorrectOpt.text}\nПриклади (орієнтир): іноземні мови, програмування, комунікабельність, фізичне здоров’я, фінансова грамотність.`,
-        note: `Визначення: ${formatPoints(q7PartA)} / 0,75; власні приклади: ${formatPoints(q7PartBRes.score)} / 0,75. ${q7PartBRes.note}`
-      });
-
-      // Q8 open
-      const q8Res = evaluateQ8Text(appState.answers.q8Text);
-      totalScore += q8Res.score;
-      details.push({
-        num: 8,
-        prompt: SOURCE_QUESTIONS.q8.prompt,
-        earned: q8Res.score,
-        max: SOURCE_QUESTIONS.q8.points,
-        studentAnswer: appState.answers.q8Text.trim() || `Не заповнено`,
-        correctAnswer: `Ключові кроки: ведення бюджету та контроль витрат, життя за доходами, створення фінансової подушки безпеки, закриття боргів, навчання та підвищення доходу, інвестування для пасивного доходу.`,
-        note: q8Res.note
-      });
-
-      // Q9 open
-      const q9Res = evaluateQ9Text(appState.answers.q9Text);
-      totalScore += q9Res.score;
-      details.push({
-        num: 9,
-        prompt: SOURCE_QUESTIONS.q9.prompt,
-        earned: q9Res.score,
-        max: SOURCE_QUESTIONS.q9.points,
-        studentAnswer: appState.answers.q9Text.trim() || `Не заповнено`,
-        correctAnswer: `Наслідки: вільний залишок лише 1 000 грн/міс не покриває щомісячний платіж за кредитом (~1 900–2 083 грн/міс), що призведе до дефіциту бюджету, значної переплати (25% річних), штрафів і погіршення кредитної історії. Стратегії: накопичити кошти, обрати дешевший/вживаний ноутбук, знайти додатковий підробіток або оптимізувати витрати, розглянути безвідсоткову розстрочку.`,
-        note: q9Res.note
-      });
-
-      // Q10 table + 2 numbers
-      const q10 = SOURCE_QUESTIONS.q10;
-      const q10Tab = appState.answers.q10Table || {};
-      let q10TableHits = 0;
-      q10.rows.forEach(row => {
-        if (q10Tab[row.id] === row.correct) q10TableHits++;
-      });
-      const q10TableScore = Math.round(q10TableHits * 0.1 * 100) / 100;
-
-      const parsedTotal = parseNumericAnswer(appState.answers.q10Total);
-      const q10TotalOk = parsedTotal !== null && Math.abs(parsedTotal - 52000) <= 1;
-      const q10TotalScore = q10TotalOk ? 0.5 : 0;
-
-      const parsedIncome = parseNumericAnswer(appState.answers.q10Income);
-      const q10IncomeOk = parsedIncome !== null && (
-        Math.abs(parsedIncome - 57777.78) <= 1.5 ||
-        Math.abs(parsedIncome - 57200) <= 1.5 ||
-        Math.abs(parsedIncome - 55600) <= 1.5
-      );
-      const q10IncomeScore = q10IncomeOk ? 0.5 : 0;
-
-      const q10Earned = Math.round((q10TableScore + q10TotalScore + q10IncomeScore) * 100) / 100;
-      totalScore += q10Earned;
-
-      details.push({
-        num: 10,
-        prompt: q10.prompt,
-        earned: q10Earned,
-        max: q10.points,
-        studentAnswer: `Таблиця: ${q10TableHits} з 10 вірно; Сума витрат: ${appState.answers.q10Total.trim() || `Не вказано`}; Мінімальний дохід: ${appState.answers.q10Income.trim() || `Не вказано`}`,
-        correctAnswer: `Регулярні (36 000 грн): комунальні платежі, продукти, побутова хімія, плата кредиту, освіта, пальне, накопичення на відпочинок. Нерегулярні (16 000 грн): одяг і взуття, ліки, інші платежі. Сума витрат: 52 000 грн. Мінімальний дохід (всі 3 варіанти вірні): 57 777,78 грн (52000 / 0,9), або 57 200,00 грн (52000 + 5200), або 55 600,00 грн (52000 + 3600).`,
-        note: `Таблиця: ${formatPoints(q10TableScore)} / 1; сума витрат: ${formatPoints(q10TotalScore)} / 0,5; мін. дохід: ${formatPoints(q10IncomeScore)} / 0,5.`,
-        q10Rows: q10.rows.map(row => ({
-          name: row.name,
-          amountLabel: row.amountLabel,
-          student: q10Tab[row.id] === `regular` ? `Регулярні` : q10Tab[row.id] === `irregular` ? `Нерегулярні` : `Не обрано`,
-          correct: row.correct === `regular` ? `Регулярні` : `Нерегулярні`,
-          ok: q10Tab[row.id] === row.correct
-        }))
-      });
-
-      const finalExact = Math.max(0, Math.min(12, Math.round(totalScore * 100) / 100));
-      const finalGrade12 = Math.max(1, Math.min(12, Math.round(finalExact)));
-      const percent = Math.round((finalExact / 12) * 100);
-
-      return {
-        exactScore: finalExact,
-        grade12: finalExact === 0 ? 0 : finalGrade12,
-        percent,
-        details
-      };
-    }
-
-    function buildTeacherReportText() {
-      if (!appState.evaluation) return ``;
-      const ev = appState.evaluation;
-      const fullName = `${appState.lastName} ${appState.firstName}`.trim();
-      const reasonMap = {
-        submitted: `Завершено учнем`,
-        timeout: `Вичерпано час (45 хв)`,
-        violations: `Автоматично зупинено (2 порушення)`
-      };
-      const reasonText = reasonMap[appState.finishReason] || `Завершено`;
-      const spentSec = appState.startedAt && appState.finishedAt
-        ? Math.min(EXAM_DURATION_SEC, Math.max(0, Math.round((appState.finishedAt - appState.startedAt) / 1000)))
-        : 0;
-
-      const lines = [
-        `РЕЗУЛЬТАТИ СЕМЕСТРОВОЇ РОБОТИ З ПІДПРИЄМНИЦТВА ТА ФІНАНСОВОЇ ГРАМОТНОСТІ (8 КЛАС)`,
-        `Учень / Учениця: ${fullName}`,
-        `Оцінка (12-бальна шкала): ${ev.grade12} балів (точний бал: ${formatPoints(ev.exactScore)} / 12, ${ev.percent}%)`,
-        `Статус завершення: ${reasonText}`,
-        `Витрачений час: ${formatClock(spentSec)}`,
-        `Зафіксовано порушень: ${appState.violations} з ${MAX_VIOLATIONS}`,
-        `------------------------------------------------------------`
-      ];
-
-      ev.details.forEach(item => {
-        lines.push(`Завдання ${item.num} (${formatPoints(item.earned)} / ${formatPoints(item.max)} балів):`);
-        lines.push(`  Відповідь учня: ${item.studentAnswer.replace(/\n/g, ` | `)}`);
-        if (item.note) lines.push(`  Коментар перевірки: ${item.note}`);
-      });
-
-      return lines.join(`\n`);
-    }
-
-    function showScreen(screenId) {
-      [`screen-start`, `screen-quiz`, `screen-results`].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle(`hidden`, id !== screenId);
-      });
-      if (screenId === `screen-quiz`) {
-        document.body.classList.add(`exam-locked`);
-      } else {
-        document.body.classList.remove(`exam-locked`);
-      }
-    }
-
-    function handleStartSubmit(event) {
-      if (event) event.preventDefault();
-      if (appState.phase === `results`) return;
-
-      const lastInput = document.getElementById(`input-last-name`);
-      const firstInput = document.getElementById(`input-first-name`);
-      const groupLast = document.getElementById(`group-last-name`);
-      const groupFirst = document.getElementById(`group-first-name`);
-      const errLast = document.getElementById(`error-last-name`);
-      const errFirst = document.getElementById(`error-first-name`);
-      const formAlert = document.getElementById(`start-form-alert`);
-
-      const lastName = lastInput ? lastInput.value.trim() : ``;
-      const firstName = firstInput ? firstInput.value.trim() : ``;
-
-      let valid = true;
-      if (lastName.length < 2) {
-        valid = false;
-        if (groupLast) groupLast.classList.add(`has-error`);
-        if (errLast) {
-          errLast.textContent = `Введіть коректне прізвище (щонайменше 2 символи).`;
-          errLast.classList.remove(`hidden`);
-        }
-      } else {
-        if (groupLast) groupLast.classList.remove(`has-error`);
-        if (errLast) errLast.classList.add(`hidden`);
-      }
-
-      if (firstName.length < 2) {
-        valid = false;
-        if (groupFirst) groupFirst.classList.add(`has-error`);
-        if (errFirst) {
-          errFirst.textContent = `Введіть коректне ім’я (щонайменше 2 символи).`;
-          errFirst.classList.remove(`hidden`);
-        }
-      } else {
-        if (groupFirst) groupFirst.classList.remove(`has-error`);
-        if (errFirst) errFirst.classList.add(`hidden`);
-      }
-
-      if (!valid) {
-        if (formAlert) {
-          formAlert.textContent = `Заповніть обидва обов’язкові поля перед початком тестування.`;
-          formAlert.classList.remove(`hidden`);
-        }
+        if (timerBadge) timerBadge.classList.add(`hidden`);
+        if (violBadge) violBadge.classList.add(`hidden`);
         return;
       }
 
-      if (formAlert) formAlert.classList.add(`hidden`);
+      if (appState.status === `in_progress`) {
+        const timeStr = formatTime(appState.remainingSec);
+        const violCount = appState.violations.length;
 
-      const now = Date.now();
-      appState.phase = `quiz`;
-      appState.lastName = lastName;
-      appState.firstName = firstName;
-      appState.startedAt = now;
-      appState.endTime = now + EXAM_DURATION_SEC * 1000;
-      appState.violations = 0;
-      appState.orders = createInitialOrders();
+        if (statusTag) {
+          statusTag.textContent = `Виконання тесту`;
+          statusTag.className = `status-tag`;
+        }
+        if (timerBadge) {
+          timerBadge.classList.remove(`hidden`);
+          timerBadge.textContent = `Час: ${timeStr}`;
+          timerBadge.className = appState.remainingSec <= 60
+            ? `status-tag status-tag--error`
+            : (appState.remainingSec <= 300 ? `status-tag status-tag--warning` : `status-tag`);
+        }
+        if (violBadge) {
+          violBadge.classList.remove(`hidden`);
+          violBadge.textContent = `Порушення: ${violCount}/${MAX_VIOLATIONS}`;
+          violBadge.className = violCount > 0 ? `status-tag status-tag--error` : `status-tag`;
+        }
+        if (sidebarName) sidebarName.textContent = `${appState.lastName} ${appState.firstName}`;
+        if (sidebarTimer) {
+          sidebarTimer.textContent = timeStr;
+          sidebarTimer.className = appState.remainingSec <= 60
+            ? `metric-val metric-val--timer-danger`
+            : (appState.remainingSec <= 300 ? `metric-val metric-val--timer-warn` : `metric-val`);
+        }
+        if (sidebarViol) {
+          sidebarViol.textContent = `${violCount} / ${MAX_VIOLATIONS}`;
+          sidebarViol.style.color = violCount > 0 ? `var(--error)` : `var(--on-surface)`;
+        }
+        const answeredCount = countAnsweredQuestions();
+        if (sidebarProg) sidebarProg.textContent = `${answeredCount} / 10`;
+        updateNavBadges();
+      }
 
-      persistState();
-      enterQuizMode();
-    }
-
-    function enterQuizMode() {
-      showScreen(`screen-quiz`);
-      const nameEl = document.getElementById(`quiz-student-name`);
-      if (nameEl) nameEl.textContent = `${appState.lastName} ${appState.firstName}`;
-
-      renderQuestions();
-      updateQuizIndicators();
-      attachAntiCheat();
-      startExamTimer();
-      window.scrollTo({ top: 0, behavior: `auto` });
-    }
-
-    function renderSingleChoiceBlock(qKey, orderIds) {
-      const q = SOURCE_QUESTIONS[qKey];
-      const currentAns = appState.answers[qKey];
-      const itemsHtml = orderIds.map((optId, idx) => {
-        const opt = q.options.find(o => o.id === optId);
-        if (!opt) return ``;
-        const checked = currentAns === opt.id;
-        return `
-          <label class="choice-row ${checked ? `is-selected` : ``}">
-            <input type="radio" name="ans-${qKey}" value="${escapeHtml(opt.id)}" ${checked ? `checked` : ``} onchange="setSingleAnswer('${qKey}', '${opt.id}')">
-            <span class="choice-letter">${UKR_LETTERS[idx]}</span>
-            <span class="choice-text">${escapeHtml(opt.text)}</span>
-          </label>
-        `;
-      }).join(``);
-
-      return `
-        <article class="question-card" id="question-card-${q.num}">
-          <div class="question-head">
-            <div class="question-head__left">
-              <span class="step-badge">${q.num}</span>
-              <h3 class="question-title">${escapeHtml(q.prompt)}</h3>
-            </div>
-            <span class="points-badge">${formatPoints(q.points)} бали</span>
-          </div>
-          <div class="options-list">${itemsHtml}</div>
-        </article>
-      `;
-    }
-
-    function renderQuestions() {
-      const container = document.getElementById(`questions-container`);
-      if (!container) return;
-      const ord = appState.orders || createInitialOrders();
-
-      let html = ``;
-      html += renderSingleChoiceBlock(`q1`, ord.q1);
-      html += renderSingleChoiceBlock(`q2`, ord.q2);
-      html += renderSingleChoiceBlock(`q3`, ord.q3);
-      html += renderSingleChoiceBlock(`q4`, ord.q4);
-
-      // Q5: 5 checkboxes
-      const q5 = SOURCE_QUESTIONS.q5;
-      const q5Ans = Array.isArray(appState.answers.q5) ? appState.answers.q5 : [];
-      const q5Html = ord.q5.map(optId => {
-        const opt = q5.options.find(o => o.id === optId);
-        if (!opt) return ``;
-        const checked = q5Ans.includes(opt.id);
-        return `
-          <label class="choice-row ${checked ? `is-selected` : ``}">
-            <input type="checkbox" value="${escapeHtml(opt.id)}" ${checked ? `checked` : ``} onchange="toggleQ5Option('${opt.id}', this.checked)">
-            <span class="choice-text">${escapeHtml(opt.text)}</span>
-          </label>
-        `;
-      }).join(``);
-
-      html += `
-        <article class="question-card" id="question-card-5">
-          <div class="question-head">
-            <div class="question-head__left">
-              <span class="step-badge">5</span>
-              <h3 class="question-title">${escapeHtml(q5.prompt)}</h3>
-            </div>
-            <span class="points-badge">${formatPoints(q5.points)} бали</span>
-          </div>
-          <div class="options-list">${q5Html}</div>
-        </article>
-      `;
-
-      // Q6: Need vs Want table
-      const q6 = SOURCE_QUESTIONS.q6;
-      const q6Ans = appState.answers.q6 || {};
-      const q6RowsHtml = ord.q6.map(rowId => {
-        const row = q6.rows.find(r => r.id === rowId);
-        if (!row) return ``;
-        const val = q6Ans[row.id] || ``;
-        return `
-          <tr>
-            <td>${escapeHtml(row.text)}</td>
-            <td class="radio-col">
-              <label class="table-radio-label" aria-label="${escapeHtml(row.text)} — Потреба">
-                <input type="radio" name="q6-${row.id}" value="need" ${val === `need` ? `checked` : ``} onchange="setQ6Answer('${row.id}', 'need')">
-              </label>
-            </td>
-            <td class="radio-col">
-              <label class="table-radio-label" aria-label="${escapeHtml(row.text)} — Бажання">
-                <input type="radio" name="q6-${row.id}" value="want" ${val === `want` ? `checked` : ``} onchange="setQ6Answer('${row.id}', 'want')">
-              </label>
-            </td>
-          </tr>
-        `;
-      }).join(``);
-
-      html += `
-        <article class="question-card" id="question-card-6">
-          <div class="question-head">
-            <div class="question-head__left">
-              <span class="step-badge">6</span>
-              <h3 class="question-title">${escapeHtml(q6.prompt)}</h3>
-            </div>
-            <span class="points-badge">${formatPoints(q6.points)} бали</span>
-          </div>
-          <div class="table-wrap">
-            <table class="handbook-table">
-              <thead>
-                <tr>
-                  <th>Дія</th>
-                  <th class="radio-col">Потреба</th>
-                  <th class="radio-col">Бажання</th>
-                </tr>
-              </thead>
-              <tbody>${q6RowsHtml}</tbody>
-            </table>
-          </div>
-        </article>
-      `;
-
-      // Q7: Definition + open textarea
-      const q7 = SOURCE_QUESTIONS.q7;
-      const q7Choice = appState.answers.q7Choice || ``;
-      const q7OptsHtml = ord.q7.map((optId, idx) => {
-        const opt = q7.options.find(o => o.id === optId);
-        if (!opt) return ``;
-        const checked = q7Choice === opt.id;
-        return `
-          <label class="choice-row ${checked ? `is-selected` : ``}">
-            <input type="radio" name="ans-q7" value="${escapeHtml(opt.id)}" ${checked ? `checked` : ``} onchange="setQ7Choice('${opt.id}')">
-            <span class="choice-letter">${UKR_LETTERS[idx]}</span>
-            <span class="choice-text">${escapeHtml(opt.text)}</span>
-          </label>
-        `;
-      }).join(``);
-
-      html += `
-        <article class="question-card" id="question-card-7">
-          <div class="question-head">
-            <div class="question-head__left">
-              <span class="step-badge">7</span>
-              <h3 class="question-title">${escapeHtml(q7.prompt)}</h3>
-            </div>
-            <span class="points-badge">${formatPoints(q7.points)} бали</span>
-          </div>
-          <div class="options-list">${q7OptsHtml}</div>
-          <div class="sub-block">
-            <label class="field-label" for="input-q7-text">${escapeHtml(q7.subPrompt)}</label>
-            <textarea class="text-area" id="input-q7-text" oninput="setTextAnswer('q7Text', this.value)">${escapeHtml(appState.answers.q7Text)}</textarea>
-          </div>
-        </article>
-      `;
-
-      // Q8: Open textarea
-      const q8 = SOURCE_QUESTIONS.q8;
-      html += `
-        <article class="question-card" id="question-card-8">
-          <div class="question-head">
-            <div class="question-head__left">
-              <span class="step-badge">8</span>
-              <h3 class="question-title"><label for="input-q8-text">${escapeHtml(q8.prompt)}</label></h3>
-            </div>
-            <span class="points-badge">${formatPoints(q8.points)} бали</span>
-          </div>
-          <textarea class="text-area" id="input-q8-text" oninput="setTextAnswer('q8Text', this.value)">${escapeHtml(appState.answers.q8Text)}</textarea>
-        </article>
-      `;
-
-      // Q9: Case study + open textarea
-      const q9 = SOURCE_QUESTIONS.q9;
-      html += `
-        <article class="question-card" id="question-card-9">
-          <div class="question-head">
-            <div class="question-head__left">
-              <span class="step-badge">9</span>
-              <h3 class="question-title"><label for="input-q9-text">${escapeHtml(q9.prompt)}</label></h3>
-            </div>
-            <span class="points-badge">${formatPoints(q9.points)} бали</span>
-          </div>
-          <div class="case-box">${escapeHtml(q9.caseText)}</div>
-          <textarea class="text-area" id="input-q9-text" oninput="setTextAnswer('q9Text', this.value)">${escapeHtml(appState.answers.q9Text)}</textarea>
-        </article>
-      `;
-
-      // Q10: Table + 2 numeric inputs
-      const q10 = SOURCE_QUESTIONS.q10;
-      const q10Tab = appState.answers.q10Table || {};
-      const q10RowsHtml = q10.rows.map(row => {
-        const val = q10Tab[row.id] || ``;
-        return `
-          <tr>
-            <td>${escapeHtml(row.name)}</td>
-            <td class="num-col">${escapeHtml(row.amountLabel)}</td>
-            <td class="radio-col">
-              <label class="table-radio-label" aria-label="${escapeHtml(row.name)} — Регулярні витрати">
-                <input type="radio" name="q10-${row.id}" value="regular" ${val === `regular` ? `checked` : ``} onchange="setQ10Table('${row.id}', 'regular')">
-              </label>
-            </td>
-            <td class="radio-col">
-              <label class="table-radio-label" aria-label="${escapeHtml(row.name)} — Нерегулярні витрати">
-                <input type="radio" name="q10-${row.id}" value="irregular" ${val === `irregular` ? `checked` : ``} onchange="setQ10Table('${row.id}', 'irregular')">
-              </label>
-            </td>
-          </tr>
-        `;
-      }).join(``);
-
-      html += `
-        <article class="question-card" id="question-card-10">
-          <div class="question-head">
-            <div class="question-head__left">
-              <span class="step-badge">10</span>
-              <h3 class="question-title">${escapeHtml(q10.prompt)}</h3>
-            </div>
-            <span class="points-badge">${formatPoints(q10.points)} бали</span>
-          </div>
-          <div class="table-wrap">
-            <table class="handbook-table">
-              <thead>
-                <tr>
-                  <th>Статті витрат</th>
-                  <th class="num-col">Сума витрат</th>
-                  <th class="radio-col">Регулярні витрати</th>
-                  <th class="radio-col">Нерегулярні витрати</th>
-                </tr>
-              </thead>
-              <tbody>${q10RowsHtml}</tbody>
-            </table>
-          </div>
-          <div class="form-grid" style="margin-top: var(--space-sm);">
-            <div class="field-group">
-              <label class="field-label" for="input-q10-total">Сума щомісячних витрат сім’ї (грн)</label>
-              <input class="text-input" id="input-q10-total" type="text" inputmode="decimal" value="${escapeHtml(appState.answers.q10Total)}" oninput="setTextAnswer('q10Total', this.value)">
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="input-q10-income">Мінімальний місячний дохід для заощадження 10 % (грн)</label>
-              <input class="text-input" id="input-q10-income" type="text" inputmode="decimal" value="${escapeHtml(appState.answers.q10Income)}" oninput="setTextAnswer('q10Income', this.value)">
-            </div>
-          </div>
-        </article>
-      `;
-
-      container.innerHTML = html;
-      renderQuestionNav();
+      if (appState.status === `finished`) {
+        if (statusTag) {
+          statusTag.textContent = `Роботу завершено`;
+          statusTag.className = `status-tag status-tag--positive`;
+        }
+        if (timerBadge) timerBadge.classList.add(`hidden`);
+        if (violBadge) violBadge.classList.add(`hidden`);
+      }
     }
 
     function isQuestionAnswered(num) {
       const a = appState.answers;
-      if (num >= 1 && num <= 4) return Boolean(a[`q${num}`]);
+      if (num === 1) return Boolean(a.q1);
+      if (num === 2) return Boolean(a.q2);
+      if (num === 3) return Boolean(a.q3);
+      if (num === 4) return Boolean(a.q4);
       if (num === 5) return Array.isArray(a.q5) && a.q5.length > 0;
-      if (num === 6) return Object.keys(a.q6 || {}).length === SOURCE_QUESTIONS.q6.rows.length;
-      if (num === 7) return Boolean(a.q7Choice) && Boolean((a.q7Text || ``).trim());
-      if (num === 8) return Boolean((a.q8Text || ``).trim());
-      if (num === 9) return Boolean((a.q9Text || ``).trim());
+      if (num === 6) return Object.keys(a.q6 || {}).length === 10;
+      if (num === 7) return Boolean(a.q7_choice) && (a.q7_text || ``).trim().length > 0;
+      if (num === 8) return (a.q8_text || ``).trim().length > 0;
+      if (num === 9) return (a.q9_text || ``).trim().length > 0;
       if (num === 10) {
-        return Object.keys(a.q10Table || {}).length === SOURCE_QUESTIONS.q10.rows.length &&
-          Boolean((a.q10Total || ``).trim()) &&
-          Boolean((a.q10Income || ``).trim());
+        return Object.keys(a.q10_rows || {}).length === 10 &&
+          (a.q10_expenses || ``).trim().length > 0 &&
+          (a.q10_income || ``).trim().length > 0;
       }
       return false;
     }
 
-    function renderQuestionNav() {
-      const nav = document.getElementById(`question-nav`);
-      if (!nav) return;
-      let pills = `<span class="question-nav__title">Завдання:</span>`;
+    function countAnsweredQuestions() {
+      let c = 0;
       for (let i = 1; i <= 10; i++) {
-        const done = isQuestionAnswered(i);
-        pills += `<button type="button" class="nav-pill ${done ? `is-answered` : ``}" onclick="scrollToQuestion(${i})">${i}</button>`;
+        if (isQuestionAnswered(i)) c++;
       }
-      nav.innerHTML = pills;
+      return c;
+    }
+
+    function updateNavBadges() {
+      for (let i = 1; i <= 10; i++) {
+        const btn = document.getElementById(`nav-q-${i}`);
+        if (btn) {
+          if (isQuestionAnswered(i)) btn.classList.add(`is-answered`);
+          else btn.classList.remove(`is-answered`);
+        }
+      }
     }
 
     function scrollToQuestion(num) {
@@ -1859,437 +1209,1135 @@
       if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
     }
 
-    function setSingleAnswer(qKey, optId) {
-      appState.answers[qKey] = optId;
-      const num = SOURCE_QUESTIONS[qKey].num;
-      const card = document.getElementById(`question-card-${num}`);
-      if (card) {
-        card.querySelectorAll(`.choice-row`).forEach(row => {
-          const inp = row.querySelector(`input`);
-          row.classList.toggle(`is-selected`, Boolean(inp && inp.checked));
+    function renderNavGrid() {
+      const grid = document.getElementById(`q-nav-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+      for (let i = 1; i <= 10; i++) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.id = `nav-q-${i}`;
+        btn.className = `q-nav-btn`;
+        btn.textContent = String(i);
+        btn.setAttribute(`aria-label`, `Перейти до завдання ${i}`);
+        btn.onclick = (function (idx) {
+          return function () { scrollToQuestion(idx); };
+        })(i);
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderSingleQuestion(q, order) {
+      const wrap = document.createElement(`article`);
+      wrap.className = `question-block`;
+      wrap.id = `question-card-${q.num}`;
+
+      const header = document.createElement(`div`);
+      header.className = `question-header`;
+      header.innerHTML = `<span class="step-badge">${q.num}</span><div class="question-title-wrap"><h3 class="question-title">${q.prompt}</h3><span class="question-points">${formatPoints(q.points)} бала</span></div>`;
+      wrap.appendChild(header);
+
+      const list = document.createElement(`div`);
+      list.className = `options-list`;
+      const letters = [`А`, `Б`, `В`, `Г`];
+      order.forEach(function (optKey, idx) {
+        const opt = q.options.find(function (o) { return o.key === optKey; });
+        if (!opt) return;
+        const label = document.createElement(`label`);
+        label.className = `option-item` + (appState.answers[q.id] === opt.key ? ` is-selected` : ``);
+
+        const radio = document.createElement(`input`);
+        radio.type = `radio`;
+        radio.name = `radio_${q.id}`;
+        radio.value = opt.key;
+        radio.checked = appState.answers[q.id] === opt.key;
+        radio.onchange = function () {
+          appState.answers[q.id] = opt.key;
+          const allLabels = list.querySelectorAll(`.option-item`);
+          allLabels.forEach(function (l) { l.classList.remove(`is-selected`); });
+          label.classList.add(`is-selected`);
+          updateHeaderAndSidebar();
+          persistState();
+        };
+
+        const span = document.createElement(`span`);
+        span.className = `option-text`;
+        span.innerHTML = `<strong>${letters[idx]}.</strong> ${opt.text}`;
+
+        label.appendChild(radio);
+        label.appendChild(span);
+        list.appendChild(label);
+      });
+      wrap.appendChild(list);
+      return wrap;
+    }
+
+    function renderQ5(q, order) {
+      const wrap = document.createElement(`article`);
+      wrap.className = `question-block`;
+      wrap.id = `question-card-${q.num}`;
+
+      const header = document.createElement(`div`);
+      header.className = `question-header`;
+      header.innerHTML = `<span class="step-badge">${q.num}</span><div class="question-title-wrap"><h3 class="question-title">${q.prompt}</h3><span class="question-points">${formatPoints(q.points)} бала · <span id="q5-counter">Обрано: ${(appState.answers.q5 || []).length}</span></span></div>`;
+      wrap.appendChild(header);
+
+      const list = document.createElement(`div`);
+      list.className = `options-list`;
+      order.forEach(function (itemKey) {
+        const item = q.items.find(function (it) { return it.key === itemKey; });
+        if (!item) return;
+        const selected = (appState.answers.q5 || []).indexOf(item.key) !== -1;
+
+        const label = document.createElement(`label`);
+        label.className = `option-item` + (selected ? ` is-selected` : ``);
+
+        const cb = document.createElement(`input`);
+        cb.type = `checkbox`;
+        cb.value = item.key;
+        cb.checked = selected;
+        cb.onchange = function () {
+          const arr = Array.isArray(appState.answers.q5) ? appState.answers.q5.slice() : [];
+          const pos = arr.indexOf(item.key);
+          if (cb.checked && pos === -1) arr.push(item.key);
+          else if (!cb.checked && pos !== -1) arr.splice(pos, 1);
+          appState.answers.q5 = arr;
+          if (cb.checked) label.classList.add(`is-selected`);
+          else label.classList.remove(`is-selected`);
+          const counter = document.getElementById(`q5-counter`);
+          if (counter) counter.textContent = `Обрано: ${arr.length}`;
+          updateHeaderAndSidebar();
+          persistState();
+        };
+
+        const span = document.createElement(`span`);
+        span.className = `option-text`;
+        span.textContent = item.text;
+
+        label.appendChild(cb);
+        label.appendChild(span);
+        list.appendChild(label);
+      });
+      wrap.appendChild(list);
+      return wrap;
+    }
+
+    function renderQ6(q, order) {
+      const wrap = document.createElement(`article`);
+      wrap.className = `question-block`;
+      wrap.id = `question-card-${q.num}`;
+
+      const header = document.createElement(`div`);
+      header.className = `question-header`;
+      header.innerHTML = `<span class="step-badge">${q.num}</span><div class="question-title-wrap"><h3 class="question-title">${q.prompt}</h3><span class="question-points">${formatPoints(q.points)} бала</span></div>`;
+      wrap.appendChild(header);
+
+      const tableWrap = document.createElement(`div`);
+      tableWrap.className = `table-wrap`;
+      const table = document.createElement(`table`);
+      table.className = `data-table`;
+      table.innerHTML = `<thead><tr><th>Дія</th><th class="center">${q.colA}</th><th class="center">${q.colB}</th></tr></thead>`;
+      const tbody = document.createElement(`tbody`);
+
+      order.forEach(function (rowKey) {
+        const row = q.rows.find(function (r) { return r.key === rowKey; });
+        if (!row) return;
+        const tr = document.createElement(`tr`);
+        const cur = (appState.answers.q6 || {})[row.key] || ``;
+
+        const tdText = document.createElement(`td`);
+        tdText.textContent = row.text;
+
+        const tdA = document.createElement(`td`);
+        tdA.className = `center`;
+        const lblA = document.createElement(`label`);
+        lblA.className = `table-radio-label`;
+        const radA = document.createElement(`input`);
+        radA.type = `radio`;
+        radA.name = `q6_${row.key}`;
+        radA.value = `A`;
+        radA.checked = cur === `A`;
+        radA.setAttribute(`aria-label`, `${row.text}: ${q.colA}`);
+        radA.onchange = function () {
+          appState.answers.q6[row.key] = `A`;
+          updateHeaderAndSidebar();
+          persistState();
+        };
+        lblA.appendChild(radA);
+        tdA.appendChild(lblA);
+
+        const tdB = document.createElement(`td`);
+        tdB.className = `center`;
+        const lblB = document.createElement(`label`);
+        lblB.className = `table-radio-label`;
+        const radB = document.createElement(`input`);
+        radB.type = `radio`;
+        radB.name = `q6_${row.key}`;
+        radB.value = `B`;
+        radB.checked = cur === `B`;
+        radB.setAttribute(`aria-label`, `${row.text}: ${q.colB}`);
+        radB.onchange = function () {
+          appState.answers.q6[row.key] = `B`;
+          updateHeaderAndSidebar();
+          persistState();
+        };
+        lblB.appendChild(radB);
+        tdB.appendChild(lblB);
+
+        tr.appendChild(tdText);
+        tr.appendChild(tdA);
+        tr.appendChild(tdB);
+        tbody.appendChild(tr);
+      });
+
+      table.appendChild(tbody);
+      tableWrap.appendChild(table);
+      wrap.appendChild(tableWrap);
+      return wrap;
+    }
+
+    function renderQ7(q, order) {
+      const wrap = document.createElement(`article`);
+      wrap.className = `question-block`;
+      wrap.id = `question-card-${q.num}`;
+
+      const header = document.createElement(`div`);
+      header.className = `question-header`;
+      header.innerHTML = `<span class="step-badge">${q.num}</span><div class="question-title-wrap"><h3 class="question-title">${q.prompt}</h3><span class="question-points">${formatPoints(q.points)} бала</span></div>`;
+      wrap.appendChild(header);
+
+      const list = document.createElement(`div`);
+      list.className = `options-list`;
+      order.forEach(function (optKey) {
+        const opt = q.options.find(function (o) { return o.key === optKey; });
+        if (!opt) return;
+        const label = document.createElement(`label`);
+        label.className = `option-item` + (appState.answers.q7_choice === opt.key ? ` is-selected` : ``);
+
+        const radio = document.createElement(`input`);
+        radio.type = `radio`;
+        radio.name = `radio_q7`;
+        radio.value = opt.key;
+        radio.checked = appState.answers.q7_choice === opt.key;
+        radio.onchange = function () {
+          appState.answers.q7_choice = opt.key;
+          list.querySelectorAll(`.option-item`).forEach(function (l) { l.classList.remove(`is-selected`); });
+          label.classList.add(`is-selected`);
+          updateHeaderAndSidebar();
+          persistState();
+        };
+
+        const span = document.createElement(`span`);
+        span.className = `option-text`;
+        span.textContent = opt.text;
+
+        label.appendChild(radio);
+        label.appendChild(span);
+        list.appendChild(label);
+      });
+      wrap.appendChild(list);
+
+      const fg = document.createElement(`div`);
+      fg.className = `field-group`;
+      const lbl = document.createElement(`label`);
+      lbl.className = `field-label`;
+      lbl.setAttribute(`for`, `input-q7-text`);
+      lbl.textContent = `Запишіть 2–3 приклади свого власного капіталу, який ви плануєте розвивати:`;
+      const ta = document.createElement(`textarea`);
+      ta.className = `text-area`;
+      ta.id = `input-q7-text`;
+      ta.value = appState.answers.q7_text || ``;
+      ta.oninput = function () {
+        appState.answers.q7_text = ta.value;
+        updateHeaderAndSidebar();
+        persistState();
+      };
+      fg.appendChild(lbl);
+      fg.appendChild(ta);
+      wrap.appendChild(fg);
+
+      return wrap;
+    }
+
+    function renderOpenQuestion(q, answerField, labelText) {
+      const wrap = document.createElement(`article`);
+      wrap.className = `question-block`;
+      wrap.id = `question-card-${q.num}`;
+
+      const header = document.createElement(`div`);
+      header.className = `question-header`;
+      header.innerHTML = `<span class="step-badge">${q.num}</span><div class="question-title-wrap"><h3 class="question-title">${q.prompt}</h3><span class="question-points">${formatPoints(q.points)} бала</span></div>`;
+      wrap.appendChild(header);
+
+      if (q.scenario) {
+        const sc = document.createElement(`div`);
+        sc.className = `inset`;
+        sc.style.fontStyle = `italic`;
+        sc.textContent = q.scenario;
+        wrap.appendChild(sc);
+      }
+
+      const fg = document.createElement(`div`);
+      fg.className = `field-group`;
+      const lbl = document.createElement(`label`);
+      lbl.className = `field-label`;
+      lbl.setAttribute(`for`, `input-${q.id}-text`);
+      lbl.textContent = labelText;
+      const ta = document.createElement(`textarea`);
+      ta.className = `text-area`;
+      ta.id = `input-${q.id}-text`;
+      ta.value = appState.answers[answerField] || ``;
+      ta.oninput = function () {
+        appState.answers[answerField] = ta.value;
+        updateHeaderAndSidebar();
+        persistState();
+      };
+      fg.appendChild(lbl);
+      fg.appendChild(ta);
+      wrap.appendChild(fg);
+
+      return wrap;
+    }
+
+    function renderQ10(q) {
+      const wrap = document.createElement(`article`);
+      wrap.className = `question-block`;
+      wrap.id = `question-card-${q.num}`;
+
+      const header = document.createElement(`div`);
+      header.className = `question-header`;
+      header.innerHTML = `<span class="step-badge">${q.num}</span><div class="question-title-wrap"><h3 class="question-title">${q.prompt}</h3><span class="question-points">${formatPoints(q.points)} бала</span></div>`;
+      wrap.appendChild(header);
+
+      const tableWrap = document.createElement(`div`);
+      tableWrap.className = `table-wrap`;
+      const table = document.createElement(`table`);
+      table.className = `data-table`;
+      table.innerHTML = `<thead><tr><th>Статті витрат</th><th class="num">Сума витрат</th><th class="center">${q.colA}</th><th class="center">${q.colB}</th></tr></thead>`;
+      const tbody = document.createElement(`tbody`);
+
+      q.rows.forEach(function (row) {
+        const tr = document.createElement(`tr`);
+        const cur = (appState.answers.q10_rows || {})[row.key] || ``;
+
+        const tdName = document.createElement(`td`);
+        tdName.textContent = row.text;
+
+        const tdAmt = document.createElement(`td`);
+        tdAmt.className = `num`;
+        tdAmt.textContent = row.amount;
+
+        const tdA = document.createElement(`td`);
+        tdA.className = `center`;
+        const lblA = document.createElement(`label`);
+        lblA.className = `table-radio-label`;
+        const radA = document.createElement(`input`);
+        radA.type = `radio`;
+        radA.name = `q10_${row.key}`;
+        radA.value = `A`;
+        radA.checked = cur === `A`;
+        radA.setAttribute(`aria-label`, `${row.text}: ${q.colA}`);
+        radA.onchange = function () {
+          appState.answers.q10_rows[row.key] = `A`;
+          updateHeaderAndSidebar();
+          persistState();
+        };
+        lblA.appendChild(radA);
+        tdA.appendChild(lblA);
+
+        const tdB = document.createElement(`td`);
+        tdB.className = `center`;
+        const lblB = document.createElement(`label`);
+        lblB.className = `table-radio-label`;
+        const radB = document.createElement(`input`);
+        radB.type = `radio`;
+        radB.name = `q10_${row.key}`;
+        radB.value = `B`;
+        radB.checked = cur === `B`;
+        radB.setAttribute(`aria-label`, `${row.text}: ${q.colB}`);
+        radB.onchange = function () {
+          appState.answers.q10_rows[row.key] = `B`;
+          updateHeaderAndSidebar();
+          persistState();
+        };
+        lblB.appendChild(radB);
+        tdB.appendChild(lblB);
+
+        tr.appendChild(tdName);
+        tr.appendChild(tdAmt);
+        tr.appendChild(tdA);
+        tr.appendChild(tdB);
+        tbody.appendChild(tr);
+      });
+
+      table.appendChild(tbody);
+      tableWrap.appendChild(table);
+      wrap.appendChild(tableWrap);
+
+      const calcGrid = document.createElement(`div`);
+      calcGrid.style.display = `grid`;
+      calcGrid.style.gridTemplateColumns = `repeat(auto-fit, minmax(min(260px, 100%), 1fr))`;
+      calcGrid.style.gap = `var(--space-md)`;
+
+      const fgExp = document.createElement(`div`);
+      fgExp.className = `field-group`;
+      const lblExp = document.createElement(`label`);
+      lblExp.className = `field-label`;
+      lblExp.setAttribute(`for`, `input-q10-expenses`);
+      lblExp.textContent = `Сума щомісячних витрат сім’ї (грн):`;
+      const inpExp = document.createElement(`input`);
+      inpExp.type = `text`;
+      inpExp.inputMode = `decimal`;
+      inpExp.className = `text-input`;
+      inpExp.id = `input-q10-expenses`;
+      inpExp.value = appState.answers.q10_expenses || ``;
+      inpExp.oninput = function () {
+        appState.answers.q10_expenses = inpExp.value;
+        updateHeaderAndSidebar();
+        persistState();
+      };
+      fgExp.appendChild(lblExp);
+      fgExp.appendChild(inpExp);
+
+      const fgInc = document.createElement(`div`);
+      fgInc.className = `field-group`;
+      const lblInc = document.createElement(`label`);
+      lblInc.className = `field-label`;
+      lblInc.setAttribute(`for`, `input-q10-income`);
+      lblInc.textContent = `Мінімальний місячний дохід для заощадження 10 % доходу (грн):`;
+      const inpInc = document.createElement(`input`);
+      inpInc.type = `text`;
+      inpInc.inputMode = `decimal`;
+      inpInc.className = `text-input`;
+      inpInc.id = `input-q10-income`;
+      inpInc.value = appState.answers.q10_income || ``;
+      inpInc.oninput = function () {
+        appState.answers.q10_income = inpInc.value;
+        updateHeaderAndSidebar();
+        persistState();
+      };
+      fgInc.appendChild(lblInc);
+      fgInc.appendChild(inpInc);
+
+      calcGrid.appendChild(fgExp);
+      calcGrid.appendChild(fgInc);
+      wrap.appendChild(calcGrid);
+
+      return wrap;
+    }
+
+    function renderAllQuestions() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+      if (!appState.orders) appState.orders = createShuffledOrders();
+
+      container.appendChild(renderSingleQuestion(QUESTIONS_DATA.q1, appState.orders.q1));
+      container.appendChild(renderSingleQuestion(QUESTIONS_DATA.q2, appState.orders.q2));
+      container.appendChild(renderSingleQuestion(QUESTIONS_DATA.q3, appState.orders.q3));
+      container.appendChild(renderSingleQuestion(QUESTIONS_DATA.q4, appState.orders.q4));
+      container.appendChild(renderQ5(QUESTIONS_DATA.q5, appState.orders.q5));
+      container.appendChild(renderQ6(QUESTIONS_DATA.q6, appState.orders.q6));
+      container.appendChild(renderQ7(QUESTIONS_DATA.q7, appState.orders.q7));
+      container.appendChild(renderOpenQuestion(QUESTIONS_DATA.q8, `q8_text`, `Ваша відповідь:`));
+      container.appendChild(renderOpenQuestion(QUESTIONS_DATA.q9, `q9_text`, `Негативні наслідки та стратегії їх уникнення:`));
+      container.appendChild(renderQ10(QUESTIONS_DATA.q10));
+    }
+
+    // Intelligent NLP / heuristic evaluation for Ukrainian open-ended answers
+    function isMeaningfulText(raw) {
+      const s = (raw || ``).trim().toLowerCase();
+      if (s.length < 8) return false;
+      if (/^(.)\1{4,}$/.test(s.replace(/\s+/g, ``))) return false;
+      const words = s.match(/[а-яіїєґa-z]{2,}/gi) || [];
+      return words.length >= 2;
+    }
+
+    function countMatchedPillars(text, pillars) {
+      const norm = (text || ``).toLowerCase().replace(/['’`]/g, ``);
+      let hits = 0;
+      pillars.forEach(function (rx) {
+        if (rx.test(norm)) hits++;
+      });
+      return hits;
+    }
+
+    function evaluateQ7Open(raw) {
+      const s = (raw || ``).trim();
+      if (!isMeaningfulText(s)) return { score: 0, note: `Приклади власного людського капіталу не надано або відповідь занадто коротка.` };
+
+      const capitalDomains = [
+        /знанн|освіт|навч|вивч|університ|курс|шкіл|математ|істор|фізик|економ/,
+        /мов|англій|інозем|німець|польськ|українськ|переклад/,
+        /програм|комп|іт|it|цифр|код|дизайн|технолог|алгоритм|сайт/,
+        /здоров|спорт|фізич|витривал|харчуван|режим|загартов/,
+        /комунікац|спілкув|оратор|переговор|команд|лідер|емпаті|презентац/,
+        /навич|умінн|вмінн|компетен|майстерн|професі|фах|досвід|практик|творч|музик|малюв|креатив/,
+        /фінанс|грамотн|тайм|планув|саморозвит|дисциплін|логік|критичн|памят|читан/
+      ];
+      const domainHits = countMatchedPillars(s, capitalDomains);
+      const chunks = s.split(/[,;\n•\-]+|\s+(?:і|та|й)\s+/i).filter(function (part) {
+        return part.trim().length >= 4;
+      });
+
+      if (domainHits >= 2 && chunks.length >= 2) {
+        return { score: 0.75, note: `Наведено кілька доречних прикладів розвитку власного людського капіталу.` };
+      }
+      if (domainHits >= 1 || chunks.length >= 2) {
+        return { score: 0.45, note: `Наведено частковий перелік прикладів (бажано вказати 2–3 конкретні складові).` };
+      }
+      return { score: 0.2, note: `Відповідь надто загальна або не містить чітких прикладів людського капіталу.` };
+    }
+
+    function evaluateQ8Open(raw) {
+      const s = (raw || ``).trim();
+      if (!isMeaningfulText(s) || s.length < 15) {
+        return { score: 0, note: `Відповідь відсутня або занадто коротка.` };
+      }
+      const words = s.match(/[а-яіїєґa-z]{2,}/gi) || [];
+      if (words.length < 3) {
+        return { score: 0.15, note: `Відповідь недостатньо розкриває кроки.` };
+      }
+
+      const pillars = [
+        /бюджет|планув|облік|контрол|витрат|менше.*заробл|оптиміз|скоротит/,
+        /заощадж|відклад|подушк|резерв|накопич|депозит|відсотк|10\s*%/,
+        /дохід|доход|заробіт|підвищ|освіт|навч|навич|карєр|робот|бізнес|підприєм|підробіт|додатков/,
+        /інвест|пасивн|актив|акці|облігац|диверсифік|нерухом|капітал|гроші.*прац/,
+        /борг|кредит|позик|погас|сплат|без борг/,
+        /грамотн|фінансов.*ціл|мет|стратег|страхув|ризик/
+      ];
+      const hits = countMatchedPillars(s, pillars);
+
+      if (hits >= 4 || (hits >= 3 && s.length >= 85)) {
+        return { score: 1.5, note: `Комплексно описано ключові кроки до фінансової незалежності.` };
+      }
+      if (hits === 3) {
+        return { score: 1.2, note: `Добре визначено основні кроки (охоплено 3 ключові напрями).` };
+      }
+      if (hits === 2) {
+        return { score: 0.85, note: `Наведено 2 важливі кроки; варто доповнити інвестуванням чи управлінням бюджетом.` };
+      }
+      if (hits === 1) {
+        return { score: 0.45, note: `Окреслено лише один напрям переходу до фінансової незалежності.` };
+      }
+      return { score: 0.2, note: `Відповідь не містить конкретних фінансових кроків.` };
+    }
+
+    function evaluateQ9Open(raw) {
+      const s = (raw || ``).trim();
+      if (!isMeaningfulText(s) || s.length < 15) {
+        return { score: 0, note: `Відповідь відсутня або занадто коротка.` };
+      }
+
+      const consequencePillars = [
+        /дефіцит|не вистач|не змож|брак|недостат|перевищ|1000\s*грн|залишається.*1000|менше.*плат|неспромож|касов.*розрив/,
+        /борг|заборгов|штраф|пен|простроч|кредитн.*істор|колектор|боргов.*ям|переплат|25\s*%|відсотк|стрес|голод|навчання/
+      ];
+      const strategyPillars = [
+        /накопич|заощад|відклад|почекат|без кредит|свої кошт|власн.*кошт/,
+        /дешев|вживан|б\/у|б\/в|бюджетн|інш.*модел|знижк|простіш/,
+        /зароб|додатков.*дохід|підробіт|збільшит.*дохід|стипенд|фріланс|робот/,
+        /скоротит.*витрат|зменшит.*витрат|оптимізув|економ/,
+        /термін|строк|розстроч|0\s*%|безвідсотк|нижч.*відсот|батьк|допомог|позич.*без/
+      ];
+
+      const cHits = countMatchedPillars(s, consequencePillars);
+      const sHits = countMatchedPillars(s, strategyPillars);
+
+      const cScore = cHits >= 2 ? 1.0 : (cHits === 1 ? 0.6 : 0);
+      const sScore = sHits >= 2 ? 1.0 : (sHits === 1 ? 0.6 : 0);
+      const total = Number((cScore + sScore).toFixed(2));
+
+      let note = ``;
+      if (total >= 1.8) note = `Чітко проаналізовано фінансові ризики ситуації та запропоновано дієві стратегії.`;
+      else if (total >= 1.0) note = `Визначено частину наслідків або стратегій уникнення боргового навантаження.`;
+      else if (total > 0) note = `Аналіз неповний: варто поєднати оцінку бюджетного дефіциту з конкретними способами вирішення.`;
+      else note = `Не виявлено аналізу фінансових наслідків і стратегій уникнення.`;
+
+      return { score: total, note: note };
+    }
+
+    function parseNumericAnswer(raw) {
+      if (!raw) return NaN;
+      const cleaned = String(raw)
+        .toLowerCase()
+        .replace(/грн|uah|₴/g, ``)
+        .replace(/[\s\u00A0]+/g, ``)
+        .replace(/,/g, `.`)
+        .replace(/[^\d.]/g, ``);
+      if (!cleaned) return NaN;
+      const num = parseFloat(cleaned);
+      return isFinite(num) ? num : NaN;
+    }
+
+    function evaluateAllAnswers() {
+      const a = appState.answers;
+      const details = [];
+      let totalPoints = 0;
+
+      // Q1 - Q4
+      [QUESTIONS_DATA.q1, QUESTIONS_DATA.q2, QUESTIONS_DATA.q3, QUESTIONS_DATA.q4].forEach(function (q) {
+        const chosenKey = a[q.id] || ``;
+        const chosenOpt = q.options.find(function (o) { return o.key === chosenKey; });
+        const correctOpt = q.options.find(function (o) { return o.correct; });
+        const earned = chosenOpt && chosenOpt.correct ? q.points : 0;
+        totalPoints += earned;
+        details.push({
+          num: q.num,
+          prompt: q.prompt,
+          maxPoints: q.points,
+          earnedPoints: earned,
+          studentText: chosenOpt ? chosenOpt.text : `Не обрано`,
+          correctText: correctOpt ? correctOpt.text : ``
+        });
+      });
+
+      // Q5 (1.5 pts, 5 correct)
+      const q5Sel = Array.isArray(a.q5) ? a.q5 : [];
+      let q5CorrectSel = 0;
+      let q5WrongSel = 0;
+      const q5StudentTexts = [];
+      const q5CorrectTexts = [];
+      QUESTIONS_DATA.q5.items.forEach(function (item) {
+        if (item.correct) q5CorrectTexts.push(item.text);
+        if (q5Sel.indexOf(item.key) !== -1) {
+          q5StudentTexts.push(item.text);
+          if (item.correct) q5CorrectSel++;
+          else q5WrongSel++;
+        }
+      });
+      const q5Net = Math.max(0, q5CorrectSel - q5WrongSel);
+      const q5Earned = Number(((q5Net / 5) * QUESTIONS_DATA.q5.points).toFixed(2));
+      totalPoints += q5Earned;
+      details.push({
+        num: 5,
+        prompt: QUESTIONS_DATA.q5.prompt,
+        maxPoints: QUESTIONS_DATA.q5.points,
+        earnedPoints: q5Earned,
+        studentText: q5StudentTexts.length ? q5StudentTexts.join(`; `) : `Нічого не обрано`,
+        correctText: q5CorrectTexts.join(`; `)
+      });
+
+      // Q6 (1.5 pts, 10 rows)
+      const q6Ans = a.q6 || {};
+      let q6CorrectCount = 0;
+      const q6StudentParts = [];
+      const q6CorrectParts = [];
+      QUESTIONS_DATA.q6.rows.forEach(function (row) {
+        const stVal = q6Ans[row.key] || ``;
+        const stLabel = stVal === `A` ? `Потреба` : (stVal === `B` ? `Бажання` : `—`);
+        const corLabel = row.correct === `A` ? `Потреба` : `Бажання`;
+        if (stVal === row.correct) q6CorrectCount++;
+        q6StudentParts.push(`${row.text}: ${stLabel}`);
+        q6CorrectParts.push(`${row.text}: ${corLabel}`);
+      });
+      const q6Earned = Number(((q6CorrectCount / 10) * QUESTIONS_DATA.q6.points).toFixed(2));
+      totalPoints += q6Earned;
+      details.push({
+        num: 6,
+        prompt: QUESTIONS_DATA.q6.prompt,
+        maxPoints: QUESTIONS_DATA.q6.points,
+        earnedPoints: q6Earned,
+        studentText: `Правильно визначено ${q6CorrectCount} з 10 (${q6StudentParts.join(`; `)})`,
+        correctText: q6CorrectParts.join(`; `)
+      });
+
+      // Q7 (0.75 definition + 0.75 open examples)
+      const q7Chosen = QUESTIONS_DATA.q7.options.find(function (o) { return o.key === a.q7_choice; });
+      const q7Correct = QUESTIONS_DATA.q7.options.find(function (o) { return o.correct; });
+      const q7DefScore = q7Chosen && q7Chosen.correct ? 0.75 : 0;
+      const q7OpenEval = evaluateQ7Open(a.q7_text);
+      const q7Earned = Number((q7DefScore + q7OpenEval.score).toFixed(2));
+      totalPoints += q7Earned;
+      details.push({
+        num: 7,
+        prompt: QUESTIONS_DATA.q7.prompt,
+        maxPoints: QUESTIONS_DATA.q7.points,
+        earnedPoints: q7Earned,
+        studentText: `Визначення: ${q7Chosen ? q7Chosen.text : `Не обрано`}. Приклади учня: ${(a.q7_text || ``).trim() || `Не вказано`}. (${q7OpenEval.note})`,
+        correctText: `Визначення: ${q7Correct.text}. Приклади: 2–3 конкретні складові (освіта, іноземні мови, цифрові навички, здоров’я, комунікація тощо).`
+      });
+
+      // Q8 (1.5 open)
+      const q8Eval = evaluateQ8Open(a.q8_text);
+      totalPoints += q8Eval.score;
+      details.push({
+        num: 8,
+        prompt: QUESTIONS_DATA.q8.prompt,
+        maxPoints: QUESTIONS_DATA.q8.points,
+        earnedPoints: q8Eval.score,
+        studentText: `${(a.q8_text || ``).trim() || `Не вказано`} (${q8Eval.note})`,
+        correctText: `Ведення обліку доходів і витрат, створення фінансової подушки безпеки, погашення боргів, розвиток навичок і збільшення доходів, регулярне інвестування та формування пасивного доходу.`
+      });
+
+      // Q9 (2.0 open case)
+      const q9Eval = evaluateQ9Open(a.q9_text);
+      totalPoints += q9Eval.score;
+      details.push({
+        num: 9,
+        prompt: QUESTIONS_DATA.q9.prompt,
+        maxPoints: QUESTIONS_DATA.q9.points,
+        earnedPoints: q9Eval.score,
+        studentText: `${(a.q9_text || ``).trim() || `Не вказано`} (${q9Eval.note})`,
+        correctText: `Наслідки: вільних коштів лише 1 000 грн/міс (6 000 − 5 000), що менше за щомісячний платіж за кредитом (~1 900–2 083 грн) — виникне дефіцит бюджету, ризик прострочення, штрафів, переплати та погіршення кредитної історії. Стратегії: накопичити кошти перед покупкою, обрати дешевший/вживаний ноутбук, збільшити дохід або скоротити витрати, розглянути безвідсоткову розстрочку.`
+      });
+
+      // Q10 (1.0 table + 0.5 expenses + 0.5 income)
+      const q10Ans = a.q10_rows || {};
+      let q10TableCorrect = 0;
+      const q10StudentRows = [];
+      const q10CorrectRows = [];
+      QUESTIONS_DATA.q10.rows.forEach(function (row) {
+        const stVal = q10Ans[row.key] || ``;
+        const stLbl = stVal === `A` ? `Регулярні` : (stVal === `B` ? `Нерегулярні` : `—`);
+        const corLbl = row.correct === `A` ? `Регулярні` : `Нерегулярні`;
+        if (stVal === row.correct) q10TableCorrect++;
+        q10StudentRows.push(`${row.text}: ${stLbl}`);
+        q10CorrectRows.push(`${row.text}: ${corLbl}`);
+      });
+      const q10TableScore = Number(((q10TableCorrect / 10) * 1.0).toFixed(2));
+
+      const parsedExp = parseNumericAnswer(a.q10_expenses);
+      const expOk = isFinite(parsedExp) && Math.abs(parsedExp - 52000) <= 1;
+      const q10ExpScore = expOk ? 0.5 : 0;
+
+      const parsedInc = parseNumericAnswer(a.q10_income);
+      const incVariant1 = isFinite(parsedInc) && parsedInc >= 57777 && parsedInc <= 57778.5;
+      const incVariant2 = isFinite(parsedInc) && Math.abs(parsedInc - 57200) <= 1;
+      const incVariant3 = isFinite(parsedInc) && Math.abs(parsedInc - 55600) <= 1;
+      const incOk = incVariant1 || incVariant2 || incVariant3;
+      const q10IncScore = incOk ? 0.5 : 0;
+
+      const q10Earned = Number((q10TableScore + q10ExpScore + q10IncScore).toFixed(2));
+      totalPoints += q10Earned;
+      details.push({
+        num: 10,
+        prompt: QUESTIONS_DATA.q10.prompt,
+        maxPoints: QUESTIONS_DATA.q10.points,
+        earnedPoints: q10Earned,
+        studentText: `Таблиця: ${q10TableCorrect}/10 (${q10StudentRows.join(`; `)}). Витрати: ${(a.q10_expenses || ``).trim() || `—`}. Дохід: ${(a.q10_income || ``).trim() || `—`}.`,
+        correctText: `Витрати: 52 000 грн. Мінімальний дохід: 57 777,78 грн (52 000 / 0,9), або 57 200,00 грн (52 000 + 5 200), або 55 600,00 грн (52 000 + 3 600). Класифікація: ${q10CorrectRows.join(`; `)}.`
+      });
+
+      const finalPoints = Number(Math.min(12, Math.max(0, totalPoints)).toFixed(2));
+      let grade12 = Math.round(finalPoints);
+      if (finalPoints > 0 && grade12 < 1) grade12 = 1;
+
+      return {
+        totalPoints: finalPoints,
+        grade12: grade12,
+        details: details
+      };
+    }
+
+    function buildAnswersReportText(ev) {
+      const lines = [
+        `Учень: ${appState.lastName} ${appState.firstName}`,
+        `Підсумкова оцінка (12-бальна шкала): ${ev.grade12}`,
+        `Кількість набраних балів: ${formatPoints(ev.totalPoints)} / 12,00`,
+        `Причина завершення: ${getFinishReasonLabel(appState.finishReason)}`,
+        ``
+      ];
+      ev.details.forEach(function (d) {
+        lines.push(`--- Завдання ${d.num} (${formatPoints(d.earnedPoints)} / ${formatPoints(d.maxPoints)} б.) ---`);
+        lines.push(`Відповідь учня: ${d.studentText}`);
+        lines.push(`Правильна відповідь: ${d.correctText}`);
+        lines.push(``);
+      });
+      return lines.join(`\n`);
+    }
+
+    function buildViolationsLogText() {
+      if (!appState.violations || appState.violations.length === 0) {
+        return `Порушень не зафіксовано (0 / ${MAX_VIOLATIONS}).`;
+      }
+      return appState.violations.map(function (v, idx) {
+        return `${idx + 1}. [${v.time}] ${v.reason}`;
+      }).join(`\n`);
+    }
+
+    function getFinishReasonLabel(reason) {
+      if (reason === `violations`) return `Автозавершення через 2 порушення`;
+      if (reason === `timeout`) return `Вичерпано час (45 хв)`;
+      return `Завершено учнем`;
+    }
+
+    async function submitToWeb3Forms() {
+      if (!appState.evaluation) return;
+      const statusBox = document.getElementById(`web3forms-status-box`);
+      const statusTitle = document.getElementById(`web3forms-status-title`);
+      const statusDesc = document.getElementById(`web3forms-status-desc`);
+      const retryBtn = document.getElementById(`btn-retry-web3forms`);
+
+      const ev = appState.evaluation;
+      const fullName = `${appState.lastName} ${appState.firstName}`;
+      const answersReport = buildAnswersReportText(ev);
+      const violationsText = buildViolationsLogText();
+
+      // Sync explicit HTML form inputs
+      const wfSubject = document.getElementById(`wf-subject`);
+      const wfName = document.getElementById(`wf-student-name`);
+      const wfGrade = document.getElementById(`wf-final-grade`);
+      const wfPoints = document.getElementById(`wf-earned-points`);
+      const wfAnswers = document.getElementById(`wf-answers-report`);
+      const wfViolations = document.getElementById(`wf-violations-log`);
+
+      if (wfSubject) wfSubject.value = `Семестрова робота (8 кл.): ${fullName} — ${ev.grade12}/12`;
+      if (wfName) wfName.value = fullName;
+      if (wfGrade) wfGrade.value = `${ev.grade12} з 12`;
+      if (wfPoints) wfPoints.value = `${formatPoints(ev.totalPoints)} / 12,00`;
+      if (wfAnswers) wfAnswers.value = answersReport;
+      if (wfViolations) wfViolations.value = violationsText;
+
+      if (statusBox) statusBox.className = `inset`;
+      if (statusTitle) statusTitle.textContent = `Надсилання результатів на Web3Forms…`;
+      if (statusDesc) statusDesc.textContent = `Зачекайте, триває передача звіту вчителю.`;
+      if (retryBtn) retryBtn.classList.add(`hidden`);
+
+      const payload = {
+        access_key: "d74c19a8-ad5d-445c-8428-9a4c29ccdaaa",
+        subject: `Семестрова робота (8 кл.): ${fullName} — ${ev.grade12}/12`,
+        from_name: fullName,
+        student_name: fullName,
+        final_grade_12: `${ev.grade12} з 12`,
+        earned_points: `${formatPoints(ev.totalPoints)} / 12,00`,
+        finish_reason: getFinishReasonLabel(appState.finishReason),
+        violations_count: `${appState.violations.length} / ${MAX_VIOLATIONS}`,
+        violations_log: violationsText,
+        answers_report: answersReport
+      };
+
+      try {
+        const response = await fetch(WEB3FORMS_ENDPOINT, {
+          method: `POST`,
+          headers: {
+            "Content-Type": `application/json`,
+            "Accept": `application/json`
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+        if (response.ok && data && data.success) {
+          appState.web3formsSent = true;
+          await persistState();
+          if (statusBox) statusBox.className = `inset inset--positive`;
+          if (statusTitle) statusTitle.textContent = `Результати успішно надіслано вчителю`;
+          if (statusDesc) statusDesc.textContent = `Звіт доставлено через Web3Forms (${fullName}, оцінка: ${ev.grade12} з 12).`;
+        } else {
+          throw new Error((data && data.message) || `Помилка сервера Web3Forms`);
+        }
+      } catch (err) {
+        if (statusBox) statusBox.className = `inset inset--warning`;
+        if (statusTitle) statusTitle.textContent = `Не вдалося автоматично надіслати звіт через мережу`;
+        if (statusDesc) statusDesc.textContent = `Якщо ви працюєте в ізольованому переглядачі без інтернету, завантажте текстовий звіт або спробуйте надіслати повторно.`;
+        if (retryBtn) retryBtn.classList.remove(`hidden`);
+      }
+    }
+
+    function downloadResultsReport() {
+      if (!appState.evaluation) return;
+      const content = buildAnswersReportText(appState.evaluation) + `\nПорушення:\n` + buildViolationsLogText();
+      const filename = `resultat_${appState.lastName}_${appState.firstName}.txt`.replace(/\s+/g, `_`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        return;
+      }
+      const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function renderResultsScreen() {
+      const intro = document.getElementById(`screen-intro`);
+      const test = document.getElementById(`screen-test`);
+      const results = document.getElementById(`screen-results`);
+      if (intro) intro.classList.add(`hidden`);
+      if (test) test.classList.add(`hidden`);
+      if (results) results.classList.remove(`hidden`);
+
+      const ev = appState.evaluation;
+      if (!ev) return;
+
+      const badge = document.getElementById(`results-student-badge`);
+      if (badge) badge.textContent = `${appState.lastName} ${appState.firstName}`;
+
+      const gEl = document.getElementById(`res-grade-12`);
+      const pEl = document.getElementById(`res-points`);
+      const vEl = document.getElementById(`res-violations-count`);
+      const rEl = document.getElementById(`res-finish-reason`);
+      if (gEl) gEl.textContent = `${ev.grade12} / 12`;
+      if (pEl) pEl.textContent = formatPoints(ev.totalPoints);
+      if (vEl) vEl.textContent = `${appState.violations.length} / ${MAX_VIOLATIONS}`;
+      if (rEl) rEl.textContent = getFinishReasonLabel(appState.finishReason);
+
+      const vDetail = document.getElementById(`res-violations-detail`);
+      if (vDetail) {
+        if (appState.violations.length > 0) {
+          vDetail.classList.remove(`hidden`);
+          vDetail.innerHTML = `<strong style="display:block; margin-bottom: var(--space-xs);">Журнал зафіксованих порушень:</strong>` +
+            appState.violations.map(function (v, idx) {
+              return `<div>${idx + 1}. [${v.time}] ${v.reason}</div>`;
+            }).join(``);
+        } else {
+          vDetail.classList.add(`hidden`);
+        }
+      }
+
+      const rev = document.getElementById(`review-container`);
+      if (rev) {
+        rev.innerHTML = ``;
+        ev.details.forEach(function (d) {
+          const item = document.createElement(`div`);
+          const cls = d.earnedPoints >= d.maxPoints
+            ? `is-correct`
+            : (d.earnedPoints > 0 ? `is-partial` : `is-wrong`);
+          const tagCls = d.earnedPoints >= d.maxPoints
+            ? `status-tag status-tag--positive`
+            : (d.earnedPoints > 0 ? `status-tag status-tag--warning` : `status-tag status-tag--error`);
+
+          item.className = `review-item ${cls}`;
+          item.innerHTML = `<div class="review-top"><span class="review-q-title">Завдання ${d.num}. ${d.prompt}</span><span class="${tagCls}">${formatPoints(d.earnedPoints)} / ${formatPoints(d.maxPoints)} б.</span></div>` +
+            `<div class="review-detail-grid">` +
+            `<div><div class="review-col-label">Ваша відповідь</div><div>${escapeHtml(d.studentText)}</div></div>` +
+            `<div><div class="review-col-label">Правильна відповідь</div><div>${escapeHtml(d.correctText)}</div></div>` +
+            `</div>`;
+          rev.appendChild(item);
         });
       }
-      cancelFinishConfirmation();
-      renderQuestionNav();
-      persistState();
-    }
 
-    function toggleQ5Option(optId, checked) {
-      const list = Array.isArray(appState.answers.q5) ? appState.answers.q5.slice() : [];
-      const idx = list.indexOf(optId);
-      if (checked && idx === -1) list.push(optId);
-      if (!checked && idx !== -1) list.splice(idx, 1);
-      appState.answers.q5 = list;
-
-      const card = document.getElementById(`question-card-5`);
-      if (card) {
-        card.querySelectorAll(`.choice-row`).forEach(row => {
-          const inp = row.querySelector(`input`);
-          row.classList.toggle(`is-selected`, Boolean(inp && inp.checked));
-        });
+      if (appState.web3formsSent) {
+        const statusBox = document.getElementById(`web3forms-status-box`);
+        const statusTitle = document.getElementById(`web3forms-status-title`);
+        const statusDesc = document.getElementById(`web3forms-status-desc`);
+        if (statusBox) statusBox.className = `inset inset--positive`;
+        if (statusTitle) statusTitle.textContent = `Результати вже надіслано вчителю`;
+        if (statusDesc) statusDesc.textContent = `Тест пройдено одноразово. Повторне проходження заблоковано.`;
       }
-      cancelFinishConfirmation();
-      renderQuestionNav();
-      persistState();
+
+      updateHeaderAndSidebar();
     }
 
-    function setQ6Answer(rowId, val) {
-      if (!appState.answers.q6) appState.answers.q6 = {};
-      appState.answers.q6[rowId] = val;
-      cancelFinishConfirmation();
-      renderQuestionNav();
-      persistState();
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
     }
 
-    function setQ7Choice(optId) {
-      appState.answers.q7Choice = optId;
-      const card = document.getElementById(`question-card-7`);
-      if (card) {
-        card.querySelectorAll(`.choice-row`).forEach(row => {
-          const inp = row.querySelector(`input`);
-          row.classList.toggle(`is-selected`, Boolean(inp && inp.checked));
-        });
+    async function finalizeTest(reason) {
+      if (appState.status === `finished`) return;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
       }
-      cancelFinishConfirmation();
-      renderQuestionNav();
-      persistState();
+      appState.status = `finished`;
+      appState.finishReason = reason;
+      appState.evaluation = evaluateAllAnswers();
+      await persistState();
+      renderResultsScreen();
+      await submitToWeb3Forms();
     }
 
-    function setQ10Table(rowId, val) {
-      if (!appState.answers.q10Table) appState.answers.q10Table = {};
-      appState.answers.q10Table[rowId] = val;
-      cancelFinishConfirmation();
-      renderQuestionNav();
-      persistState();
-    }
-
-    function setTextAnswer(field, val) {
-      appState.answers[field] = val;
-      cancelFinishConfirmation();
-      renderQuestionNav();
-      persistState();
-    }
-
-    function updateQuizIndicators() {
-      const violEl = document.getElementById(`quiz-violations`);
-      if (violEl) {
-        violEl.textContent = `${appState.violations} / ${MAX_VIOLATIONS}`;
-        violEl.classList.toggle(`is-danger`, appState.violations >= 1);
-      }
-      const banner = document.getElementById(`violation-banner`);
-      if (banner) {
-        banner.classList.toggle(`hidden`, appState.violations < 1 || appState.phase !== `quiz`);
-      }
-    }
-
-    function startExamTimer() {
-      if (timerIntervalId) clearInterval(timerIntervalId);
-      const tick = () => {
-        if (appState.phase !== `quiz`) {
-          clearInterval(timerIntervalId);
+    function startCountdownTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(function () {
+        if (appState.status !== `in_progress`) {
+          clearInterval(timerInterval);
+          timerInterval = null;
           return;
         }
-        const remMs = (appState.endTime || Date.now()) - Date.now();
-        const remSec = Math.max(0, Math.ceil(remMs / 1000));
-        const timerEl = document.getElementById(`quiz-timer`);
-        if (timerEl) {
-          timerEl.textContent = formatClock(remSec);
-          timerEl.classList.toggle(`is-warning`, remSec <= 300 && remSec > 60);
-          timerEl.classList.toggle(`is-danger`, remSec <= 60);
+        appState.remainingSec = Math.max(0, appState.remainingSec - 1);
+        updateHeaderAndSidebar();
+        if (appState.remainingSec % 10 === 0) {
+          persistState();
         }
-        if (remSec <= 0) {
-          clearInterval(timerIntervalId);
-          finishExam(`timeout`);
+        if (appState.remainingSec <= 0) {
+          finalizeTest(`timeout`);
         }
-      };
-      tick();
-      timerIntervalId = setInterval(tick, 1000);
+      }, 1000);
     }
 
-    function registerViolation() {
-      if (appState.phase !== `quiz`) return;
+    function recordViolation(reason) {
+      if (appState.status !== `in_progress`) return;
       const now = Date.now();
       if (now - lastViolationTimestamp < 900) return;
       lastViolationTimestamp = now;
 
-      appState.violations += 1;
-      updateQuizIndicators();
+      const timeStr = new Date().toLocaleTimeString(`uk-UA`, { hour: `2-digit`, minute: `2-digit`, second: `2-digit` });
+      appState.violations.push({ reason: reason, time: timeStr });
 
-      if (appState.violations >= MAX_VIOLATIONS) {
-        finishExam(`violations`);
-      } else {
-        persistState();
-        const banner = document.getElementById(`violation-banner`);
-        if (banner) banner.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      const banner = document.getElementById(`violation-banner`);
+      if (banner) {
+        banner.classList.remove(`hidden`);
+        banner.innerHTML = `<strong>Увага! Зафіксовано порушення (${appState.violations.length} з ${MAX_VIOLATIONS}):</strong> ${escapeHtml(reason)}. При досягненні ${MAX_VIOLATIONS} порушень тест автоматично завершиться.`;
+      }
+      updateHeaderAndSidebar();
+      persistState();
+
+      if (appState.violations.length >= MAX_VIOLATIONS) {
+        finalizeTest(`violations`);
       }
     }
 
-    function attachAntiCheat() {
-      if (antiCheatAttached) return;
-      antiCheatAttached = true;
-
-      document.addEventListener(`contextmenu`, (e) => {
-        if (appState.phase === `quiz`) e.preventDefault();
-      });
-
-      [`copy`, `cut`, `paste`].forEach(evtName => {
-        document.addEventListener(evtName, (e) => {
-          if (appState.phase === `quiz`) e.preventDefault();
-        });
-      });
-
-      document.addEventListener(`selectstart`, (e) => {
-        if (appState.phase !== `quiz`) return;
-        const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : ``;
-        if (tag !== `input` && tag !== `textarea`) {
-          e.preventDefault();
+    function setupAntiCheatListeners() {
+      document.addEventListener(`visibilitychange`, function () {
+        if (appState.status === `in_progress` && document.hidden) {
+          recordViolation(`Перемикання вкладки або згортання вікна браузера`);
         }
       });
 
-      document.addEventListener(`keydown`, (e) => {
-        if (appState.phase !== `quiz`) return;
-        const key = (e.key || ``).toLowerCase();
-        const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : ``;
-        const inField = tag === `input` || tag === `textarea`;
-        if (e.key === `F12` || e.key === `PrintScreen`) {
-          e.preventDefault();
-        }
-        if ((e.ctrlKey || e.metaKey) && [`c`, `v`, `x`, `u`, `s`, `p`].includes(key)) {
-          e.preventDefault();
-        }
-        if ((e.ctrlKey || e.metaKey) && key === `a` && !inField) {
-          e.preventDefault();
+      window.addEventListener(`blur`, function () {
+        if (appState.status === `in_progress`) {
+          recordViolation(`Втрата фокусу вікна тесту`);
         }
       });
 
-      document.addEventListener(`visibilitychange`, () => {
-        if (appState.phase === `quiz` && document.hidden) {
-          registerViolation();
+      document.addEventListener(`copy`, function (e) {
+        if (appState.status === `in_progress`) {
+          const active = document.activeElement;
+          const isOwnInput = active && (active.tagName === `TEXTAREA` || active.tagName === `INPUT`);
+          if (!isOwnInput) {
+            e.preventDefault();
+            recordViolation(`Спроба копіювання тексту завдання`);
+          }
         }
       });
 
-      window.addEventListener(`blur`, () => {
-        if (appState.phase === `quiz`) {
-          registerViolation();
+      document.addEventListener(`cut`, function (e) {
+        if (appState.status === `in_progress`) {
+          const active = document.activeElement;
+          const isOwnInput = active && (active.tagName === `TEXTAREA` || active.tagName === `INPUT`);
+          if (!isOwnInput) {
+            e.preventDefault();
+            recordViolation(`Спроба вирізання тексту завдання`);
+          }
+        }
+      });
+
+      document.addEventListener(`contextmenu`, function (e) {
+        if (appState.status === `in_progress`) {
+          const target = e.target;
+          if (target && target.tagName !== `TEXTAREA` && target.tagName !== `INPUT`) {
+            e.preventDefault();
+          }
         }
       });
     }
 
-    function handleFinishClick(btn) {
-      if (!btn || appState.phase !== `quiz`) return;
-      const note = document.getElementById(`submit-status-note`);
-      const cancelBtn = document.getElementById(`btn-cancel-finish`);
+    function enterTestScreen() {
+      const intro = document.getElementById(`screen-intro`);
+      const test = document.getElementById(`screen-test`);
+      const results = document.getElementById(`screen-results`);
+      if (intro) intro.classList.add(`hidden`);
+      if (results) results.classList.add(`hidden`);
+      if (test) test.classList.remove(`hidden`);
 
-      if (btn.dataset.armed !== `true`) {
-        let unanswered = 0;
-        for (let i = 1; i <= 10; i++) {
-          if (!isQuestionAnswered(i)) unanswered++;
+      renderNavGrid();
+      renderAllQuestions();
+      updateHeaderAndSidebar();
+
+      if (appState.violations.length > 0) {
+        const lastV = appState.violations[appState.violations.length - 1];
+        const banner = document.getElementById(`violation-banner`);
+        if (banner) {
+          banner.classList.remove(`hidden`);
+          banner.innerHTML = `<strong>Увага! Зафіксовано порушення (${appState.violations.length} з ${MAX_VIOLATIONS}):</strong> ${escapeHtml(lastV.reason)}.`;
         }
-        btn.dataset.armed = `true`;
-        btn.textContent = `Підтвердити завершення тесту`;
-        if (cancelBtn) cancelBtn.classList.remove(`hidden`);
-        if (note) {
-          note.classList.remove(`hidden`);
-          note.classList.toggle(`inset--warning`, unanswered > 0);
-          note.textContent = unanswered > 0
-            ? `Увага: не заповнено завдань — ${unanswered} з 10. Натисніть «Підтвердити завершення тесту», щоб здати роботу, або поверніться до перевірки.`
-            : `Усі 10 завдань виконано. Натисніть «Підтвердити завершення тесту», щоб зафіксувати остаточну оцінку.`;
+      }
+
+      if (appState.remainingSec <= 0) {
+        finalizeTest(`timeout`);
+      } else {
+        startCountdownTimer();
+      }
+    }
+
+    async function handleStartTest() {
+      const lnInput = document.getElementById(`student-last-name`);
+      const fnInput = document.getElementById(`student-first-name`);
+      const gLn = document.getElementById(`group-last-name`);
+      const gFn = document.getElementById(`group-first-name`);
+      const errBox = document.getElementById(`intro-error`);
+
+      const lastName = lnInput ? lnInput.value.trim() : ``;
+      const firstName = fnInput ? fnInput.value.trim() : ``;
+
+      if (gLn) gLn.classList.remove(`has-error`);
+      if (gFn) gFn.classList.remove(`has-error`);
+      if (errBox) errBox.classList.add(`hidden`);
+
+      if (!lastName || !firstName) {
+        if (!lastName && gLn) gLn.classList.add(`has-error`);
+        if (!firstName && gFn) gFn.classList.add(`has-error`);
+        if (errBox) {
+          errBox.textContent = `Будь ласка, введіть обов’язкові поля: прізвище та ім’я учня перед початком тесту.`;
+          errBox.classList.remove(`hidden`);
         }
         return;
       }
 
-      finishExam(`submitted`);
-    }
-
-    function cancelFinishConfirmation() {
-      const btn = document.getElementById(`btn-finish-exam`);
-      const cancelBtn = document.getElementById(`btn-cancel-finish`);
-      const note = document.getElementById(`submit-status-note`);
-      if (btn) {
-        btn.dataset.armed = `false`;
-        btn.textContent = `Завершити тест і зафіксувати результат`;
-      }
-      if (cancelBtn) cancelBtn.classList.add(`hidden`);
-      if (note) note.classList.add(`hidden`);
-    }
-
-    async function finishExam(reason) {
-      if (appState.phase === `results`) return;
-      if (timerIntervalId) {
-        clearInterval(timerIntervalId);
-        timerIntervalId = null;
-      }
-
-      appState.phase = `results`;
-      appState.finishReason = reason;
-      appState.finishedAt = Date.now();
-      appState.evaluation = evaluateAllAnswers();
-
-      renderResultsScreen(true);
+      appState.status = `in_progress`;
+      appState.lastName = lastName;
+      appState.firstName = firstName;
+      appState.startedAtMs = Date.now();
+      appState.remainingSec = TOTAL_SECONDS;
+      appState.orders = createShuffledOrders();
       await persistState();
+      enterTestScreen();
     }
 
-    function renderResultsScreen(justFinished) {
-      showScreen(`screen-results`);
-      window.scrollTo({ top: 0, behavior: `auto` });
+    function armFinishTest() {
+      const initialRow = document.getElementById(`finish-initial-row`);
+      const confirmBox = document.getElementById(`finish-confirm-box`);
+      const note = document.getElementById(`finish-unanswered-note`);
 
-      const ev = appState.evaluation || evaluateAllAnswers();
-      appState.evaluation = ev;
-
-      const fullName = `${appState.lastName} ${appState.firstName}`.trim();
-      const subtitleEl = document.getElementById(`results-subtitle`);
-      if (subtitleEl) {
-        subtitleEl.textContent = `Учень / Учениця: ${fullName} · Повторне складання заблоковано (1 спроба).`;
+      const unanswered = [];
+      for (let i = 1; i <= 10; i++) {
+        if (!isQuestionAnswered(i)) unanswered.push(i);
       }
-
-      const reasonMap = {
-        submitted: `Здано учнем вручну`,
-        timeout: `Завершено автоматично (час вичерпано)`,
-        violations: `Зупинено автоматично через 2 порушення`
-      };
-
-      const gradeEl = document.getElementById(`res-grade-12`);
-      const exactEl = document.getElementById(`res-exact-points`);
-      const pctEl = document.getElementById(`res-percent`);
-      const reasonEl = document.getElementById(`res-finish-reason`);
-      const timeEl = document.getElementById(`res-time-spent`);
-      const violEl = document.getElementById(`res-violations-count`);
-
-      if (gradeEl) gradeEl.textContent = `${ev.grade12} / 12`;
-      if (exactEl) exactEl.textContent = `Точний бал: ${formatPoints(ev.exactScore)} з 12`;
-      if (pctEl) pctEl.textContent = `${ev.percent}%`;
-      if (reasonEl) reasonEl.textContent = reasonMap[appState.finishReason] || `Завершено`;
-
-      const spentSec = appState.startedAt && appState.finishedAt
-        ? Math.min(EXAM_DURATION_SEC, Math.max(0, Math.round((appState.finishedAt - appState.startedAt) / 1000)))
-        : 0;
-      if (timeEl) timeEl.textContent = formatClock(spentSec);
-      if (violEl) violEl.textContent = `Порушень: ${appState.violations} з ${MAX_VIOLATIONS}`;
-
-      // Honest submission/persistence status banner (without modals or student key input)
-      const statusBanner = document.getElementById(`submission-status-banner`);
-      const statusTitle = document.getElementById(`submission-status-title`);
-      const statusDetail = document.getElementById(`submission-status-detail`);
-      if (statusBanner && statusTitle && statusDetail) {
-        if (justFinished) {
-          statusBanner.className = `inset`;
-          statusTitle.textContent = `Фіксація та збереження результатів...`;
-          statusDetail.textContent = `Триває автоматичне збереження підсумкової відомості.`;
-          setTimeout(() => {
-            statusBanner.className = `inset inset--positive`;
-            statusTitle.textContent = `Результати автоматично зафіксовано та збережено!`;
-            statusDetail.textContent = `Зовнішні мережеві запити до сторонніх поштових API (Web3Forms) заблоковані політикою безпеки ізольованої пісочниці (CSP), тому результати збережено локально в системі та підготовлено для миттєвого експорту вчителю.`;
-          }, 450);
-        } else {
-          statusBanner.className = `inset inset--positive`;
-          statusTitle.textContent = `Результати вже зафіксовано (повторне проходження недоступне).`;
-          statusDetail.textContent = `Ви можете завантажити або скопіювати збережений звіт для передачі вчителю.`;
-        }
+      if (note) {
+        note.textContent = unanswered.length > 0
+          ? `Увага: залишилися без відповіді завдання № ${unanswered.join(`, `)}.`
+          : `Усі 10 завдань мають введені відповіді.`;
       }
-
-      // Render detailed breakdown
-      const breakdownEl = document.getElementById(`results-breakdown`);
-      if (!breakdownEl) return;
-
-      breakdownEl.innerHTML = ev.details.map(item => {
-        let statusClass = `review-status--bad`;
-        let statusText = `0 балів`;
-        if (item.earned >= item.max) {
-          statusClass = `review-status--ok`;
-          statusText = `Повністю вірно`;
-        } else if (item.earned > 0) {
-          statusClass = `review-status--partial`;
-          statusText = `Частково вірно`;
-        }
-
-        let extraTable = ``;
-        if (item.q6Rows) {
-          const rows = item.q6Rows.map(r => `
-            <tr>
-              <td>${escapeHtml(r.text)}</td>
-              <td>${escapeHtml(r.student)}</td>
-              <td>${escapeHtml(r.correct)}</td>
-              <td>${r.ok ? `Вірно` : `Помилка`}</td>
-            </tr>
-          `).join(``);
-          extraTable = `
-            <div class="table-wrap">
-              <table class="handbook-table">
-                <thead>
-                  <tr><th>Твердження</th><th>Ваша відповідь</th><th>Правильно</th><th>Статус</th></tr>
-                </thead>
-                <tbody>${rows}</tbody>
-              </table>
-            </div>
-          `;
-        }
-        if (item.q10Rows) {
-          const rows = item.q10Rows.map(r => `
-            <tr>
-              <td>${escapeHtml(r.name)}</td>
-              <td class="num-col">${escapeHtml(r.amountLabel)}</td>
-              <td>${escapeHtml(r.student)}</td>
-              <td>${escapeHtml(r.correct)}</td>
-              <td>${r.ok ? `Вірно` : `Помилка`}</td>
-            </tr>
-          `).join(``);
-          extraTable = `
-            <div class="table-wrap">
-              <table class="handbook-table">
-                <thead>
-                  <tr><th>Стаття витрат</th><th class="num-col">Сума</th><th>Ваша позначка</th><th>Правильно</th><th>Статус</th></tr>
-                </thead>
-                <tbody>${rows}</tbody>
-              </table>
-            </div>
-          `;
-        }
-
-        return `
-          <div class="review-card">
-            <div class="review-header">
-              <div style="display: flex; align-items: center; gap: var(--space-sm);">
-                <span class="step-badge">${item.num}</span>
-                <strong>Завдання ${item.num} — ${formatPoints(item.earned)} / ${formatPoints(item.max)} бали</strong>
-              </div>
-              <span class="review-status ${statusClass}">${statusText}</span>
-            </div>
-            <p style="margin: 0; color: var(--on-surface-variant);">${escapeHtml(item.prompt)}</p>
-            <div class="comparison-grid">
-              <div class="answer-box">
-                <div class="answer-box__label">Відповідь учня</div>
-                <div style="white-space: pre-line;">${escapeHtml(item.studentAnswer)}</div>
-              </div>
-              <div class="answer-box answer-box--correct">
-                <div class="answer-box__label">Правильний варіант / орієнтир</div>
-                <div style="white-space: pre-line;">${escapeHtml(item.correctAnswer)}</div>
-              </div>
-            </div>
-            ${item.note ? `<p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);"><em>${escapeHtml(item.note)}</em></p>` : ``}
-            ${extraTable}
-          </div>
-        `;
-      }).join(``);
+      if (initialRow) initialRow.classList.add(`hidden`);
+      if (confirmBox) confirmBox.classList.remove(`hidden`);
     }
 
-    function downloadReportFile() {
-      const report = buildTeacherReportText();
-      if (!report) return;
-      const safeName = `${appState.lastName || `Student`}_${appState.firstName || ``}`.replace(/\s+/g, `_`);
-      const filename = `Result_${safeName}_8klas.txt`;
-      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
-        window.notebookAppApi.triggerFileDownload({
-          content: report,
-          contentType: `text/plain`,
-          encoding: `UTF-8`,
-          filename
-        });
-      }
+    function cancelFinishTest() {
+      const initialRow = document.getElementById(`finish-initial-row`);
+      const confirmBox = document.getElementById(`finish-confirm-box`);
+      if (confirmBox) confirmBox.classList.add(`hidden`);
+      if (initialRow) initialRow.classList.remove(`hidden`);
     }
 
-    async function copyReportText(btn) {
-      const report = buildTeacherReportText();
-      const feedback = document.getElementById(`copy-feedback`);
-      if (!report) return;
-      try {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
-          await navigator.clipboard.writeText(report);
-        }
-        if (feedback) {
-          feedback.textContent = `Текст звіту скопійовано до буфера обміну.`;
-          feedback.classList.remove(`hidden`);
-        }
-        if (btn) btn.textContent = `Скопійовано`;
-      } catch (err) {
-        if (feedback) {
-          feedback.textContent = `Скопіюйте дані за допомогою кнопки завантаження звіту.`;
-          feedback.classList.remove(`hidden`);
-        }
-      }
+    function confirmAndFinishTest() {
+      finalizeTest(`submitted`);
     }
 
     async function initApp() {
-      try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && saved.phase) {
-            appState = saved;
-          }
-        }
-      } catch (err) {
-        // Start fresh if saved state cannot be read
-      }
+      setupAntiCheatListeners();
+      await loadPersistedState();
 
-      if (appState.phase === `results`) {
-        renderResultsScreen(false);
-      } else if (appState.phase === `quiz`) {
-        if (appState.endTime && Date.now() >= appState.endTime) {
-          await finishExam(`timeout`);
-        } else {
-          enterQuizMode();
-        }
+      if (appState.status === `finished`) {
+        renderResultsScreen();
+      } else if (appState.status === `in_progress`) {
+        enterTestScreen();
       } else {
-        showScreen(`screen-start`);
+        updateHeaderAndSidebar();
       }
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
