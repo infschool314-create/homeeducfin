@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="charter">
+  <title>Семестрова робота з підприємництва та фінансової грамотності — 8 клас</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Semantic */
+      --positive: #2d5a4a;
+      --positive-container: #e4efe9;
+      --warning: #8a6a35;
+      --warning-container: #f4ebd8;
+      --error-container: #f7e4e4;
+      --focus: #14213d;
+      --title-lede: #d4d9e4;
+      --title-kicker: #dfc79c;
+      --backdrop-scrim: rgba(20, 33, 61, 0.78);
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --focus-ring: 0 0 0 2px var(--background), 0 0 0 4px var(--focus);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Title Band (Charter #1 & #2) */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-thick);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .title-band-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--title-kicker);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .title-rule {
+      width: 100%;
+      height: 1px;
+      background-color: var(--outline);
+      margin: var(--space-md) 0;
+    }
+    .title-band .lede {
+      font-size: var(--body-size);
+      color: var(--title-lede);
+      margin: 0;
+      max-width: 72ch;
+    }
+
+    /* Page Grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .hidden { display: none !important; }
+
+    /* Card Grid & Figure Cards (Charter #3 & #4) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-left: var(--hairline);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .figure-note {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 500;
+      margin: var(--space-xs) 0 0 0;
+    }
+    .figure-note.positive { color: var(--positive); }
+    .figure-note.error { color: var(--error); }
+
+    /* Section Headings (Charter #5) */
+    .section-head {
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0 var(--space-sm) 0;
+      margin: 0 0 var(--space-md) 0;
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Intro Layout */
+    .intro-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .instructions-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .instructions-list li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: baseline;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .instructions-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .step-index {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+      min-width: 1.75rem;
+    }
+
+    /* Forms & Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .field-label {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .text-input, .text-area {
+      width: 100%;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      line-height: 1.5;
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .text-area {
+      min-height: 112px;
+      resize: vertical;
+    }
+    .text-input:focus-visible, .text-area:focus-visible {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+    .text-input.is-error, .text-area.is-error {
+      border-color: var(--error);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-surface);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+    }
+    .btn-subtle {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-subtle:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.1875rem 0.5rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background-color: transparent;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .tag.tag-positive {
+      border-color: var(--positive);
+      color: var(--positive);
+      background-color: var(--positive-container);
+    }
+    .tag.tag-warning {
+      border-color: var(--warning);
+      color: var(--warning);
+      background-color: var(--warning-container);
+    }
+    .tag.tag-error {
+      border-color: var(--error);
+      color: var(--error);
+      background-color: var(--error-container);
+    }
+
+    /* Inline alerts */
+    .notice {
+      padding: var(--space-md);
+      border-left: 3px solid var(--primary);
+      background-color: var(--surface-container-low);
+      border-top: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+    .notice.notice-error {
+      border-left-color: var(--error);
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+    .notice.notice-warning {
+      border-left-color: var(--warning);
+      background-color: var(--warning-container);
+      color: var(--on-surface);
+    }
+    .notice.notice-positive {
+      border-left-color: var(--positive);
+      background-color: var(--positive-container);
+      color: var(--on-surface);
+    }
+
+    /* Exam Workspace Layout */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .exam-questions {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .exam-protected {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .exam-protected input,
+    .exam-protected textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* Sidebar */
+    .exam-sidebar {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .nav-pill {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .nav-pill.is-answered {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .nav-pill:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Question Cards */
+    .question-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-left: var(--hairline);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .question-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+    .question-prompt {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .sub-prompt {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    /* Options (Radio & Checkbox) */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-row:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .option-row.is-selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .option-row input[type="radio"],
+    .option-row input[type="checkbox"] {
+      margin-top: 0.2rem;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--primary);
+      min-width: 1.25rem;
+    }
+    .option-text {
+      flex: 1;
+      line-height: 1.45;
+    }
+
+    /* Tables (Charter style: no vertical lines, high header, tabular nums) */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+    }
+    table.exam-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.exam-table thead th {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    table.exam-table thead th.center,
+    table.exam-table tbody td.center {
+      text-align: center;
+    }
+    table.exam-table thead th.num,
+    table.exam-table tbody td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    table.exam-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: middle;
+    }
+    table.exam-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.exam-table tbody tr:hover {
+      background-color: var(--background);
+    }
+    .matrix-radio-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .matrix-radio-label input[type="radio"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Scenario Block (Q9) */
+    .scenario-box {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+
+    /* Floating Live Timer Bar during test */
+    .live-hud {
+      position: fixed;
+      right: var(--space-lg);
+      bottom: var(--space-lg);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--leaf-underline);
+      font-variant-numeric: tabular-nums;
+    }
+    .hud-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .hud-label {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .hud-val {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .hud-val.is-danger {
+      color: var(--error);
+    }
+    .hud-divider {
+      width: 1px;
+      height: 28px;
+      background-color: var(--outline-variant);
+    }
+
+    /* Toast for blocked copy */
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: var(--space-lg);
+      transform: translateX(-50%);
+      z-index: 60;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      font-size: 0.875rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .toast-banner.is-visible {
+      opacity: 1;
+    }
+
+    /* Violation Modal Overlay */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: var(--backdrop-scrim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      background-color: var(--surface-container-low);
+      border-top: 4px solid var(--error);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-left: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .modal-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      color: var(--error);
+      margin: 0;
+    }
+
+    /* Review Section */
+    .review-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .review-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-left: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+    .review-box {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .review-box-title {
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .review-box p, .review-box ul {
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+    .review-box ul {
+      padding-left: 1.1rem;
+    }
+    .report-pre {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: monospace;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 360px;
+      overflow-y: auto;
+      margin: 0;
+    }
+    details.report-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+      padding: var(--space-xs) 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 880px) {
+      .intro-columns,
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+      .exam-sidebar {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .title-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .question-card, .review-card {
+        padding: var(--space-md);
+      }
+      .live-hud {
+        right: var(--space-sm);
+        left: var(--space-sm);
+        bottom: var(--space-sm);
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <p class="kicker">Підприємництво та фінансова грамотність · 8 клас</p>
+      <h1>Семестрова контрольна робота</h1>
+      <div class="title-rule"></div>
+      <p class="lede">Тематичне оцінювання за 12-бальною шкалою: сімейний бюджет, потреби та бажання, людський капітал, кредитні ризики й фінансове планування.</p>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- VIEW 1: INTRO & STUDENT REGISTRATION -->
+    <section id="view-intro">
+      <div class="card-grid" style="margin-bottom: var(--space-xl);">
+        <div class="figure-card">
+          <p class="figure-label">Шкала оцінювання</p>
+          <p class="figure-value">12 балів</p>
+          <p class="figure-note">10 різнорівневих завдань</p>
+        </div>
+        <div class="figure-card">
+          <p class="figure-label">Тривалість роботи</p>
+          <p class="figure-value">45 хвилин</p>
+          <p class="figure-note">Автоматична здача по таймеру</p>
+        </div>
+        <div class="figure-card">
+          <p class="figure-label">Кількість спроб</p>
+          <p class="figure-value">1 спроба</p>
+          <p class="figure-note">Повторне проходження закрито</p>
+        </div>
+        <div class="figure-card">
+          <p class="figure-label">Контроль доброчесності</p>
+          <p class="figure-value">Макс. 2</p>
+          <p class="figure-note">Перемикання вкладок блокує тест</p>
+        </div>
+      </div>
+
+      <div class="intro-columns">
+        <div>
+          <div class="section-head">
+            <h2>Інструкція до виконання</h2>
+          </div>
+          <ol class="instructions-list">
+            <li>
+              <span class="step-index">01</span>
+              <div><strong>Обов’язкова реєстрація:</strong> перед початком введіть своє прізвище та ім’я. Без заповнених даних доступ до завдань не відкривається.</div>
+            </li>
+            <li>
+              <span class="step-index">02</span>
+              <div><strong>Структура та бали:</strong> робота містить 10 завдань загальною вартістю 12 балів. Біля кожного завдання зазначено точну кількість балів (від 0,5 до 2 балів).</div>
+            </li>
+            <li>
+              <span class="step-index">03</span>
+              <div><strong>Часове обмеження:</strong> на виконання відведено рівно 45 хвилин. Після завершення часу відповіді автоматично зберігаються, оцінюються та формується звіт.</div>
+            </li>
+            <li>
+              <span class="step-index">04</span>
+              <div><strong>Правила доброчесності (античит):</strong> під час тесту заборонено копіювання тексту, відкриття контекстного меню, перехід на інші вкладки або згортання вікна. У разі фіксації <strong>2 порушень</strong> тестування автоматично припиняється, система підраховує поточний бал і формує звіт із журналом порушень.</div>
+            </li>
+            <li>
+              <span class="step-index">05</span>
+              <div><strong>Відкриті та розрахункові завдання:</strong> формулюйте відповіді чітко й по суті. Варіанти відповідей у тестових завданнях перемішуються випадковим чином.</div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="figure-card">
+          <div class="section-head" style="border-top: none; padding-top: 0;">
+            <h2>Реєстрація учня</h2>
+          </div>
+          <form id="start-form" novalidate>
+            <div class="field-group">
+              <label class="field-label" for="student-fullname">Прізвище та Ім’я</label>
+              <input class="text-input" id="student-fullname" name="studentFullname" type="text" autocomplete="name" required>
+            </div>
+            <div id="intro-error" class="notice notice-error hidden" role="alert" style="margin-bottom: var(--space-md);"></div>
+            <div class="btn-row">
+              <button type="submit" id="btn-start-exam" class="btn btn-primary" style="width: 100%;">
+                Розпочати семестрову роботу
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ACTIVE EXAM WORKSPACE -->
+    <section id="view-exam" class="hidden">
+      <div class="exam-layout">
+        <div class="exam-questions exam-protected" id="questions-container"></div>
+
+        <aside class="exam-sidebar">
+          <div class="figure-card">
+            <p class="figure-label">Учень</p>
+            <p class="figure-value" id="sidebar-student-name" style="font-size: var(--subhead-size);"></p>
+            <div class="title-rule" style="background-color: var(--outline-variant); margin: var(--space-sm) 0;"></div>
+            <p class="figure-label">Залишилось часу</p>
+            <p class="figure-value" id="sidebar-timer">45:00</p>
+            <p class="figure-note" id="sidebar-progress-text">Виконано: 0 з 10 завдань</p>
+          </div>
+
+          <div class="figure-card">
+            <p class="figure-label">Навігація по завданнях</p>
+            <div class="nav-grid" id="nav-grid"></div>
+          </div>
+
+          <div class="figure-card">
+            <p class="figure-label">Контроль фокуса</p>
+            <p class="figure-value" id="sidebar-violations">0 / 2</p>
+            <p class="figure-note" id="sidebar-violation-note">Порушень не зафіксовано</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="figure-card" style="margin-top: var(--space-xl);">
+        <div id="submit-confirm-panel" class="notice notice-warning hidden" style="margin-bottom: var(--space-md);"></div>
+        <div class="btn-row" style="justify-content: space-between;">
+          <span id="exam-bottom-status" style="color: var(--on-surface-variant); font-size: 0.9375rem;">Перевірте всі відповіді перед завершенням роботи.</span>
+          <div class="btn-row">
+            <button type="button" id="btn-cancel-submit" class="btn btn-subtle hidden">Повернутися до завдань</button>
+            <button type="button" id="btn-submit-exam" class="btn btn-primary">Завершити та здати роботу</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS, EMAIL REPORT & ANSWER REVIEW -->
+    <section id="view-results" class="hidden">
+      <div id="termination-banner" class="notice notice-error hidden" style="margin-bottom: var(--space-lg);"></div>
+      <div id="attempt-locked-banner" class="notice notice-warning" style="margin-bottom: var(--space-lg);">
+        Єдину спробу тестування використано. Нижче наведено ваш підсумковий результат, звіт для вчителя та детальний розбір усіх завдань.
+      </div>
+
+      <div class="card-grid" style="margin-bottom: var(--space-xl);">
+        <div class="figure-card">
+          <p class="figure-label">Учень</p>
+          <p class="figure-value" id="res-student-name" style="font-size: var(--subhead-size);"></p>
+          <p class="figure-note" id="res-completion-reason"></p>
+        </div>
+        <div class="figure-card">
+          <p class="figure-label">Набраний бал</p>
+          <p class="figure-value" id="res-raw-score">0,00 / 12,00</p>
+          <p class="figure-note positive" id="res-percent-note"></p>
+        </div>
+        <div class="figure-card">
+          <p class="figure-label">Оцінка (12-бальна)</p>
+          <p class="figure-value" id="res-grade">0 балів</p>
+          <p class="figure-note" id="res-time-spent"></p>
+        </div>
+        <div class="figure-card">
+          <p class="figure-label">Античит-журнал</p>
+          <p class="figure-value" id="res-violations-count">0 / 2</p>
+          <p class="figure-note" id="res-violations-summary"></p>
+        </div>
+      </div>
+
+      <!-- Email Transmission & Report Card -->
+      <div class="figure-card" style="margin-bottom: var(--space-xl);">
+        <div class="section-head" style="border-top: none; padding-top: 0;">
+          <h2>Передача результатів учителю</h2>
+        </div>
+        <p style="margin-top: 0;">
+          Звіт сформовано для адресата <strong id="report-recipient">K.a.r.i.n.o.4.k.a21@gmail.com</strong>
+          (ключ ідентифікації: <code id="report-key">d74c19a8-ad5d-445c-8428-9a4c29ccdaaa</code>).
+        </p>
+        <div id="email-status-notice" class="notice notice-positive" style="margin-bottom: var(--space-md);"></div>
+        <div class="btn-row" style="margin-bottom: var(--space-md);">
+          <a id="btn-mailto" class="btn btn-primary" href="mailto:K.a.r.i.n.o.4.k.a21@gmail.com">Надіслати поштовим клієнтом</a>
+          <button type="button" id="btn-download-report" class="btn btn-secondary">Завантажити звіт (.txt)</button>
+          <button type="button" id="btn-copy-report" class="btn btn-subtle">Скопіювати повний звіт</button>
+        </div>
+        <div id="copy-feedback" class="notice notice-positive hidden" style="margin-bottom: var(--space-md);"></div>
+
+        <details class="report-details">
+          <summary>Переглянути повний сформований звіт (дані учня, бали, відповіді, еталони та журнал порушень)</summary>
+          <pre id="report-preview" class="report-pre" style="margin-top: var(--space-sm);"></pre>
+        </details>
+      </div>
+
+      <!-- Violation Log Section -->
+      <div style="margin-bottom: var(--space-xl);">
+        <div class="section-head">
+          <h2>Журнал порушень</h2>
+        </div>
+        <div id="violations-log-container"></div>
+      </div>
+
+      <!-- Detailed Answer Review -->
+      <div>
+        <div class="section-head">
+          <h2>Детальний розбір відповідей</h2>
+        </div>
+        <div class="review-list" id="review-container"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Live HUD during active exam -->
+  <div id="live-hud" class="live-hud hidden" aria-live="polite">
+    <div class="hud-item">
+      <span class="hud-label">Таймер</span>
+      <span class="hud-val" id="hud-timer">45:00</span>
+    </div>
+    <div class="hud-divider"></div>
+    <div class="hud-item">
+      <span class="hud-label">Порушення</span>
+      <span class="hud-val" id="hud-violations">0 / 2</span>
+    </div>
+    <div class="hud-divider"></div>
+    <div class="hud-item">
+      <span class="hud-label">Відповіді</span>
+      <span class="hud-val" id="hud-answered">0 / 10</span>
+    </div>
+  </div>
+
+  <!-- Toast for anti-copy feedback -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- Violation #1 Warning Modal -->
+  <div id="violation-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="violation-modal-title">
+    <div class="modal-card">
+      <h3 id="violation-modal-title">Зафіксовано порушення (1 з 2)</h3>
+      <p id="violation-modal-desc" style="margin: 0;"></p>
+      <p style="margin: 0; font-weight: 600;">
+        Попередження: при повторному перемиканні вкладки або втраті фокуса вікна роботу буде негайно завершено з поточним результатом.
+      </p>
+      <div class="btn-row">
+        <button type="button" id="btn-dismiss-violation" class="btn btn-primary">Зрозуміло, продовжити роботу</button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    (function () {
+      'use strict';
+
+      var EXAM_DURATION_SEC = 45 * 60;
+      var MAX_VIOLATIONS = 2;
+      var TEACHER_EMAIL = `K.a.r.i.n.o.4.k.a21@gmail.com`;
+      var ACCESS_KEY = `d74c19a8-ad5d-445c-8428-9a4c29ccdaaa`;
+      var UKR_LETTERS = [`А`, `Б`, `В`, `Г`];
+
+      var QUESTIONS_DATA = [
+        {
+          id: `q1`,
+          num: 1,
+          points: 0.5,
+          type: `single`,
+          prompt: `Продовжте речення: Сімейний бюджет – це:`,
+          options: [
+            { id: `a`, text: `план доходів на рік`, correct: false },
+            { id: `b`, text: `сукупність всіх витрат сім’ї за період`, correct: false },
+            { id: `c`, text: `сукупність усіх доходів сім’ї`, correct: false },
+            { id: `d`, text: `сукупний план доходів та витрат сім’ї`, correct: true }
+          ],
+          correctText: `сукупний план доходів та витрат сім’ї`
+        },
+        {
+          id: `q2`,
+          num: 2,
+          points: 0.5,
+          type: `single`,
+          prompt: `Продовжте речення: Дефіцит бюджету – це ситуація, коли:`,
+          options: [
+            { id: `a`, text: `витрати перевищують доходи`, correct: true },
+            { id: `b`, text: `витрати менші за доходи`, correct: false },
+            { id: `c`, text: `доходи дорівнюють витратам`, correct: false },
+            { id: `d`, text: `відсутні витрати в бюджеті`, correct: false }
+          ],
+          correctText: `витрати перевищують доходи`
+        },
+        {
+          id: `q3`,
+          num: 3,
+          points: 0.5,
+          type: `single`,
+          prompt: `Позначте правильне визначення поняття «внутрішні ресурси».`,
+          options: [
+            { id: `a`, text: `корисні зв’язки, комунікації, інформаційний обмін, соціальні ролі`, correct: false },
+            { id: `b`, text: `потенціал особистості та її особливості`, correct: true },
+            { id: `c`, text: `знання, уміння, навички, родичі, зв’язки, хобі, улюблена робота`, correct: false },
+            { id: `d`, text: `джерела, запаси, гроші, передумови, час – усе те, що використовується для досягнення певної мети`, correct: false }
+          ],
+          correctText: `потенціал особистості та її особливості`
+        },
+        {
+          id: `q4`,
+          num: 4,
+          points: 0.5,
+          type: `single`,
+          prompt: `Оберіть взаємозалежність у рівні фінансової грамотності між жителями сіл та міст:`,
+          options: [
+            { id: `a`, text: `жителі сіл і міст мають низький рівень фінансової грамотності`, correct: false },
+            { id: `b`, text: `рівень фінансової грамотності жителів міст та сіл однаковий`, correct: false },
+            { id: `c`, text: `жителі міст мають вищий рівень фінансової грамотності`, correct: true },
+            { id: `d`, text: `жителі сіл мають вищий рівень фінансової грамотності`, correct: false }
+          ],
+          correctText: `жителі міст мають вищий рівень фінансової грамотності`
+        },
+        {
+          id: `q5`,
+          num: 5,
+          points: 1.5,
+          type: `multi`,
+          prompt: `Позначте галочкою всі приклади фінансово грамотної поведінки (5 правильних відповідей):`,
+          options: [
+            { id: `m1`, text: `жити за принципом «витрачати менше, ніж заробляєш»`, correct: true },
+            { id: `m2`, text: `регулярно відкладати частину доходу на заощадження та інвестиції`, correct: true },
+            { id: `m3`, text: `брати кредити для покупки предметів розкоші`, correct: false },
+            { id: `m4`, text: `порівнювати ціни та умови перед здійсненням великих покупок`, correct: true },
+            { id: `m5`, text: `вкладати всі свої заощадження в один вид інвестицій`, correct: false },
+            { id: `m6`, text: `диверсифікувати свої інвестиції для зменшення ризиків`, correct: true },
+            { id: `m7`, text: `ігнорувати важливість пенсійних накопичень`, correct: false },
+            { id: `m8`, text: `вчасно сплачувати всі рахунки та кредити`, correct: true },
+            { id: `m9`, text: `не читати умови договорів перед їх підписанням`, correct: false },
+            { id: `m10`, text: `регулярно грати в азартні ігри або лотереї, сподіваючись на легкий заробіток`, correct: false }
+          ]
+        },
+        {
+          id: `q6`,
+          num: 6,
+          points: 1.5,
+          type: `matrix`,
+          prompt: `Визначте, потребі чи бажанню відповідають ці судження. Зробіть позначку у відповідному стовпчику.`,
+          columns: [
+            { id: `need`, label: `Потреба` },
+            { id: `want`, label: `Бажання` }
+          ],
+          rows: [
+            { id: `r1`, text: `Замовити доставку їжі з ресторану`, correct: `want` },
+            { id: `r2`, text: `Оплатити проїзд у громадському транспорті`, correct: `need` },
+            { id: `r3`, text: `Купити абонемент у тренажерний зал`, correct: `want` },
+            { id: `r4`, text: `Придбати ліки за рецептом лікаря`, correct: `need` },
+            { id: `r5`, text: `Поїхати у відпустку на екзотичний острів`, correct: `want` },
+            { id: `r6`, text: `Купити продукти харчування на тиждень`, correct: `need` },
+            { id: `r7`, text: `Придбати новий смартфон останньої моделі`, correct: `want` },
+            { id: `r8`, text: `Оплатити рахунок за комунальні послуги`, correct: `need` },
+            { id: `r9`, text: `Відвідати концерт улюбленого виконавця`, correct: `want` },
+            { id: `r10`, text: `Купити теплий одяг на зиму`, correct: `need` }
+          ]
+        },
+        {
+          id: `q7`,
+          num: 7,
+          points: 1.5,
+          type: `combo_q7`,
+          prompt: `Позначте правильне визначення поняття «людський капітал».`,
+          options: [
+            {
+              id: `hc1`,
+              text: `усі таланти та здібності, уміння та знання, здоров’я, навички, у які люди вкладають кошти та які можуть бути з користю застосовані роботодавцем і за які людина має право вимагати оплату`,
+              correct: true
+            },
+            { id: `hc2`, text: `вкладення людини в нерухомість`, correct: false },
+            { id: `hc3`, text: `будівлі, обладнання, споруди, які людина використовує у своїй перетворювальній діяльності`, correct: false },
+            { id: `hc4`, text: `фізичні здібності та можливості людини, даровані природою та розвинені тренуваннями`, correct: false }
+          ],
+          openPrompt: `Запишіть 2–3 приклади свого власного капіталу, який ви плануєте розвивати.`,
+          correctText: `усі таланти та здібності, уміння та знання, здоров’я, навички, у які люди вкладають кошти та які можуть бути з користю застосовані роботодавцем і за які людина має право вимагати оплату; 2–3 конкретні приклади власних знань, умінь, навичок чи здоров’я (наприклад: вивчення іноземних мов, цифрові/ІТ-навички, фінансова грамотність, комунікабельність, зміцнення здоров’я).`
+        },
+        {
+          id: `q8`,
+          num: 8,
+          points: 1.5,
+          type: `open_q8`,
+          prompt: `Напишіть, які основні кроки можна здійснити, щоб перейти від фінансової залежності до фінансової незалежності.`,
+          correctText: `Ведення обліку й планування бюджету (витрачати менше, ніж заробляєш); розвиток людського капіталу та збільшення доходів; погашення та уникнення зайвих боргів/кредитів; формування фінансової подушки безпеки (регулярні заощадження 10%+ доходу); диверсифіковане інвестування для створення пасивного доходу.`
+        },
+        {
+          id: `q9`,
+          num: 9,
+          points: 2.0,
+          type: `open_q9`,
+          prompt: `Прочитайте уявну ситуацію та напишіть коротко, до яких негативних наслідків вона може призвести та які стратегії ви пропонуєте, щоб уникнути їх.`,
+          scenario: `Андрій, студент університету, вирішив купити новий ноутбук за 20 000 грн для навчання. Він не має заощаджень, тому бере кредит у банку на цю суму під 25 % річних на 12 місяців. Андрій підробляє у вільний від навчання час і заробляє 6000 грн на місяць. Його щомісячні витрати на проживання та харчування становлять 5000 грн.`,
+          correctText: `Негативні наслідки: вільний залишок Андрія становить лише 1 000 грн/міс (6 000 − 5 000), тоді як щомісячний платіж за кредитом на 20 000 грн під 25% річних на 12 місяців складає близько 1 900–2 083 грн/міс. Виникає щомісячний дефіцит бюджету, ризик прострочення платежів, нарахування штрафів і пені, зіпсована кредитна історія та «боргова яма». Стратегії: накопичити кошти перед покупкою; придбати дешевший або вживаний ноутбук; збільшити дохід (підробіток, стипендія) чи оптимізувати поточні витрати; скористатися безвідсотковою розстрочкою на довший термін або комп’ютерними класами університету.`
+        },
+        {
+          id: `q10`,
+          num: 10,
+          points: 2.0,
+          type: `q10_calc`,
+          prompt: `Уявіть, що витрати сім’ї Ткаченко складаються з таких статей:`,
+          subPrompt: `Визначте, яка сума щомісячних витрат у сім’ї? Який мінімальний дохід має бути у сім’ї Ткаченко на місяць, щоб при цих витратах ще відкладати 10 % суми доходу? Позначте в таблиці регулярні та нерегулярні витрати.`,
+          rows: [
+            { id: `t1`, name: `Комунальні платежі`, amount: `3 500 грн`, correct: `regular` },
+            { id: `t2`, name: `Продукти харчування`, amount: `8 000 грн`, correct: `regular` },
+            { id: `t3`, name: `Побутова хімія`, amount: `1 500 грн`, correct: `regular` },
+            { id: `t4`, name: `Одяг і взуття`, amount: `12 000 грн`, correct: `irregular` },
+            { id: `t5`, name: `Плата кредиту на покупку пральної машини`, amount: `9 000 грн`, correct: `regular` },
+            { id: `t6`, name: `Освіта (гуртки)`, amount: `2 000 грн`, correct: `regular` },
+            { id: `t7`, name: `Пальне для автомобіля`, amount: `8 000 грн`, correct: `regular` },
+            { id: `t8`, name: `Накопичення на літній відпочинок`, amount: `4 000 грн`, correct: `regular` },
+            { id: `t9`, name: `Ліки`, amount: `1 200 грн`, correct: `irregular` },
+            { id: `t10`, name: `Інші платежі`, amount: `2 800 грн`, correct: `irregular` }
+          ],
+          correctText: `Регулярні витрати (36 000 грн): комунальні платежі, продукти харчування, побутова хімія, плата кредиту, освіта, пальне, накопичення на відпочинок. Нерегулярні витрати (16 000 грн): одяг і взуття, ліки, інші платежі. Загальна сума витрат: 52 000 грн. Допустимі варіанти розрахунку мінімального доходу: 1) Основний (10% від нового доходу): 52 000 / 0,9 = 57 777,78 грн; 2) 10% від поточних витрат (5 200 грн): 52 000 + 5 200 = 57 200,00 грн; 3) Збільшення поточних накопичень на 10% (+3 600 грн): 52 000 + 3 600 = 55 600,00 грн.`
+        }
+      ];
+
+      var appState = {
+        status: `not_started`,
+        studentName: ``,
+        startedAt: null,
+        endedAt: null,
+        completionReason: ``,
+        shuffles: {},
+        answers: {
+          q1: null,
+          q2: null,
+          q3: null,
+          q4: null,
+          q5: [],
+          q6: {},
+          q7_mc: null,
+          q7_open: ``,
+          q8: ``,
+          q9: ``,
+          q10_rows: {},
+          q10_total: ``,
+          q10_income: ``
+        },
+        violations: [],
+        results: null
+      };
+
+      var timerInterval = null;
+      var lastViolationTimestamp = 0;
+      var toastTimer = null;
+      var submitArmed = false;
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function formatPoints(val) {
+        return Number(val).toFixed(2).replace(`.`, `,`);
+      }
+
+      function formatPointsShort(val) {
+        var rounded = Math.round(val * 100) / 100;
+        return String(rounded).replace(`.`, `,`);
+      }
+
+      function formatTimeMMSS(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return String(m).padStart(2, `0`) + `:` + String(r).padStart(2, `0`);
+      }
+
+      function formatDateTime(ts) {
+        if (!ts) return `—`;
+        try {
+          return new Date(ts).toLocaleString(`uk-UA`, {
+            year: `numeric`,
+            month: `2-digit`,
+            day: `2-digit`,
+            hour: `2-digit`,
+            minute: `2-digit`,
+            second: `2-digit`
+          });
+        } catch (e) {
+          return String(ts);
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || ``)
+          .replace(/&/g, `&amp;`)
+          .replace(/</g, `&lt;`)
+          .replace(/>/g, `&gt;`)
+          .replace(/"/g, `&quot;`)
+          .replace(/'/g, `&#39;`);
+      }
+
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function buildInitialShuffles() {
+        var map = {};
+        QUESTIONS_DATA.forEach(function (q) {
+          if (q.options) {
+            map[q.id] = shuffleArray(q.options.map(function (o) { return o.id; }));
+          }
+        });
+        return map;
+      }
+
+      function getOrderedOptions(q) {
+        var order = appState.shuffles && appState.shuffles[q.id];
+        if (!Array.isArray(order) || order.length !== q.options.length) {
+          return q.options;
+        }
+        var byId = {};
+        q.options.forEach(function (o) { byId[o.id] = o; });
+        return order.map(function (id) { return byId[id]; }).filter(Boolean);
+      }
+
+      async function persistState() {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          try {
+            await window.notebookAppApi.setAppState(appState);
+          } catch (e) {
+            // Keep running safely if host rejects transient write
+          }
+        }
+      }
+
+      function showToast(message) {
+        var el = $(`toast-banner`);
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add(`is-visible`);
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove(`is-visible`);
+        }, 2600);
+      }
+
+      function getRemainingSeconds() {
+        if (!appState.startedAt) return EXAM_DURATION_SEC;
+        var elapsed = Math.floor((Date.now() - appState.startedAt) / 1000);
+        return Math.max(0, EXAM_DURATION_SEC - elapsed);
+      }
+
+      function isQuestionAnswered(q) {
+        var a = appState.answers;
+        if (q.type === `single`) return Boolean(a[q.id]);
+        if (q.type === `multi`) return Array.isArray(a.q5) && a.q5.length > 0;
+        if (q.type === `matrix`) return Object.keys(a.q6 || {}).length === q.rows.length;
+        if (q.type === `combo_q7`) return Boolean(a.q7_mc) && String(a.q7_open || ``).trim().length > 0;
+        if (q.type === `open_q8`) return String(a.q8 || ``).trim().length > 0;
+        if (q.type === `open_q9`) return String(a.q9 || ``).trim().length > 0;
+        if (q.type === `q10_calc`) {
+          return Object.keys(a.q10_rows || {}).length === q.rows.length &&
+            (String(a.q10_total || ``).trim().length > 0 || String(a.q10_income || ``).trim().length > 0);
+        }
+        return false;
+      }
+
+      function updateProgressUI() {
+        var answeredCount = 0;
+        QUESTIONS_DATA.forEach(function (q) {
+          var done = isQuestionAnswered(q);
+          if (done) answeredCount++;
+          var pill = $(`nav-pill-` + q.num);
+          if (pill) {
+            pill.classList.toggle(`is-answered`, done);
+          }
+        });
+        var progText = $(`sidebar-progress-text`);
+        if (progText) progText.textContent = `Виконано: ` + answeredCount + ` з ` + QUESTIONS_DATA.length + ` завдань`;
+        var hudAns = $(`hud-answered`);
+        if (hudAns) hudAns.textContent = answeredCount + ` / ` + QUESTIONS_DATA.length;
+
+        var m5 = $(`q5-counter`);
+        if (m5) {
+          var cnt = Array.isArray(appState.answers.q5) ? appState.answers.q5.length : 0;
+          m5.textContent = `Позначено варіантів: ` + cnt + ` (потрібно 5)`;
+        }
+      }
+
+      function updateViolationUI() {
+        var count = appState.violations.length;
+        var text = count + ` / ` + MAX_VIOLATIONS;
+        var sideV = $(`sidebar-violations`);
+        var hudV = $(`hud-violations`);
+        var noteV = $(`sidebar-violation-note`);
+        if (sideV) sideV.textContent = text;
+        if (hudV) {
+          hudV.textContent = text;
+          hudV.classList.toggle(`is-danger`, count > 0);
+        }
+        if (noteV) {
+          noteV.textContent = count === 0 ? `Порушень не зафіксовано` : `Увага: зафіксовано ` + count + ` порушення`;
+          noteV.classList.toggle(`error`, count > 0);
+        }
+      }
+
+      function renderNavGrid() {
+        var grid = $(`nav-grid`);
+        if (!grid) return;
+        grid.innerHTML = QUESTIONS_DATA.map(function (q) {
+          return `<button type="button" class="nav-pill" id="nav-pill-${q.num}" onclick="scrollToQuestion(${q.num})">${q.num}</button>`;
+        }).join(``);
+      }
+
+      function renderExamQuestions() {
+        var container = $(`questions-container`);
+        if (!container) return;
+
+        var html = QUESTIONS_DATA.map(function (q) {
+          var headerHtml = `
+            <div class="question-header">
+              <span class="question-num">Завдання ${String(q.num).padStart(2, `0`)}</span>
+              <span class="tag">${formatPointsShort(q.points)} ${q.points === 1 ? `бал` : (q.points >= 2 ? `бали` : `бала`)}</span>
+            </div>
+          `;
+
+          if (q.type === `single`) {
+            var opts = getOrderedOptions(q);
+            var selectedId = appState.answers[q.id];
+            var optsHtml = opts.map(function (opt, idx) {
+              var checked = selectedId === opt.id;
+              return `
+                <label class="option-row ${checked ? `is-selected` : ``}">
+                  <input type="radio" name="${q.id}" value="${opt.id}" ${checked ? `checked` : ``} onchange="handleSingleChange('${q.id}', '${opt.id}')">
+                  <span class="option-letter">${UKR_LETTERS[idx]}</span>
+                  <span class="option-text">${escapeHtml(opt.text)}</span>
+                </label>
+              `;
+            }).join(``);
+            return `
+              <article class="question-card" id="q-card-${q.num}">
+                ${headerHtml}
+                <p class="question-prompt">${escapeHtml(q.prompt)}</p>
+                <div class="options-list">${optsHtml}</div>
+              </article>
+            `;
+          }
+
+          if (q.type === `multi`) {
+            var mOpts = getOrderedOptions(q);
+            var selectedArr = Array.isArray(appState.answers.q5) ? appState.answers.q5 : [];
+            var mOptsHtml = mOpts.map(function (opt) {
+              var checked = selectedArr.indexOf(opt.id) !== -1;
+              return `
+                <label class="option-row ${checked ? `is-selected` : ``}">
+                  <input type="checkbox" value="${opt.id}" ${checked ? `checked` : ``} onchange="handleMultiChange('${opt.id}', this.checked)">
+                  <span class="option-text">${escapeHtml(opt.text)}</span>
+                </label>
+              `;
+            }).join(``);
+            return `
+              <article class="question-card" id="q-card-${q.num}">
+                ${headerHtml}
+                <p class="question-prompt">${escapeHtml(q.prompt)}</p>
+                <p id="q5-counter" style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant); font-weight: 500;"></p>
+                <div class="options-list">${mOptsHtml}</div>
+              </article>
+            `;
+          }
+
+          if (q.type === `matrix`) {
+            var savedMatrix = appState.answers.q6 || {};
+            var rowsHtml = q.rows.map(function (row) {
+              var val = savedMatrix[row.id] || ``;
+              return `
+                <tr>
+                  <td>${escapeHtml(row.text)}</td>
+                  <td class="center">
+                    <label class="matrix-radio-label" aria-label="${escapeHtml(row.text)} — Потреба">
+                      <input type="radio" name="q6_${row.id}" value="need" ${val === `need` ? `checked` : ``} onchange="handleMatrixChange('${row.id}', 'need')">
+                    </label>
+                  </td>
+                  <td class="center">
+                    <label class="matrix-radio-label" aria-label="${escapeHtml(row.text)} — Бажання">
+                      <input type="radio" name="q6_${row.id}" value="want" ${val === `want` ? `checked` : ``} onchange="handleMatrixChange('${row.id}', 'want')">
+                    </label>
+                  </td>
+                </tr>
+              `;
+            }).join(``);
+            return `
+              <article class="question-card" id="q-card-${q.num}">
+                ${headerHtml}
+                <p class="question-prompt">${escapeHtml(q.prompt)}</p>
+                <div class="table-wrap">
+                  <table class="exam-table">
+                    <thead>
+                      <tr>
+                        <th>Дія</th>
+                        <th class="center">Потреба</th>
+                        <th class="center">Бажання</th>
+                      </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                  </table>
+                </div>
+              </article>
+            `;
+          }
+
+          if (q.type === `combo_q7`) {
+            var hcOpts = getOrderedOptions(q);
+            var hcVal = appState.answers.q7_mc;
+            var hcHtml = hcOpts.map(function (opt) {
+              var checked = hcVal === opt.id;
+              return `
+                <label class="option-row ${checked ? `is-selected` : ``}">
+                  <input type="radio" name="q7_mc" value="${opt.id}" ${checked ? `checked` : ``} onchange="handleQ7McChange('${opt.id}')">
+                  <span class="option-text">${escapeHtml(opt.text)}</span>
+                </label>
+              `;
+            }).join(``);
+            return `
+              <article class="question-card" id="q-card-${q.num}">
+                ${headerHtml}
+                <p class="question-prompt">${escapeHtml(q.prompt)}</p>
+                <div class="options-list">${hcHtml}</div>
+                <div class="field-group" style="margin-top: var(--space-sm); margin-bottom: 0;">
+                  <label class="field-label" for="q7-open-input">${escapeHtml(q.openPrompt)}</label>
+                  <textarea class="text-area" id="q7-open-input" rows="4" oninput="handleOpenChange('q7_open', this.value)">${escapeHtml(appState.answers.q7_open)}</textarea>
+                </div>
+              </article>
+            `;
+          }
+
+          if (q.type === `open_q8`) {
+            return `
+              <article class="question-card" id="q-card-${q.num}">
+                ${headerHtml}
+                <p class="question-prompt">${escapeHtml(q.prompt)}</p>
+                <div class="field-group" style="margin-bottom: 0;">
+                  <label class="field-label" for="q8-open-input">Ваша відповідь:</label>
+                  <textarea class="text-area" id="q8-open-input" rows="5" oninput="handleOpenChange('q8', this.value)">${escapeHtml(appState.answers.q8)}</textarea>
+                </div>
+              </article>
+            `;
+          }
+
+          if (q.type === `open_q9`) {
+            return `
+              <article class="question-card" id="q-card-${q.num}">
+                ${headerHtml}
+                <p class="question-prompt">${escapeHtml(q.prompt)}</p>
+                <div class="scenario-box">${escapeHtml(q.scenario)}</div>
+                <div class="field-group" style="margin-bottom: 0;">
+                  <label class="field-label" for="q9-open-input">Ваша відповідь:</label>
+                  <textarea class="text-area" id="q9-open-input" rows="6" oninput="handleOpenChange('q9', this.value)">${escapeHtml(appState.answers.q9)}</textarea>
+                </div>
+              </article>
+            `;
+          }
+
+          if (q.type === `q10_calc`) {
+            var savedRows = appState.answers.q10_rows || {};
+            var tRowsHtml = q.rows.map(function (row) {
+              var val = savedRows[row.id] || ``;
+              return `
+                <tr>
+                  <td>${escapeHtml(row.name)}</td>
+                  <td class="num">${escapeHtml(row.amount)}</td>
+                  <td class="center">
+                    <label class="matrix-radio-label" aria-label="${escapeHtml(row.name)} — Регулярні витрати">
+                      <input type="radio" name="q10_${row.id}" value="regular" ${val === `regular` ? `checked` : ``} onchange="handleQ10RowChange('${row.id}', 'regular')">
+                    </label>
+                  </td>
+                  <td class="center">
+                    <label class="matrix-radio-label" aria-label="${escapeHtml(row.name)} — Нерегулярні витрати">
+                      <input type="radio" name="q10_${row.id}" value="irregular" ${val === `irregular` ? `checked` : ``} onchange="handleQ10RowChange('${row.id}', 'irregular')">
+                    </label>
+                  </td>
+                </tr>
+              `;
+            }).join(``);
+            return `
+              <article class="question-card" id="q-card-${q.num}">
+                ${headerHtml}
+                <p class="question-prompt">${escapeHtml(q.prompt)}</p>
+                <div class="table-wrap">
+                  <table class="exam-table">
+                    <thead>
+                      <tr>
+                        <th>Статті витрат</th>
+                        <th class="num">Сума витрат</th>
+                        <th class="center">Регулярні витрати</th>
+                        <th class="center">Нерегулярні витрати</th>
+                      </tr>
+                    </thead>
+                    <tbody>${tRowsHtml}</tbody>
+                  </table>
+                </div>
+                <p class="sub-prompt">${escapeHtml(q.subPrompt)}</p>
+                <div class="field-group">
+                  <label class="field-label" for="q10-total-input">Сума щомісячних витрат сім’ї (грн):</label>
+                  <input class="text-input" id="q10-total-input" type="text" value="${escapeHtml(appState.answers.q10_total)}" oninput="handleOpenChange('q10_total', this.value)">
+                </div>
+                <div class="field-group" style="margin-bottom: 0;">
+                  <label class="field-label" for="q10-income-input">Мінімальний місячний дохід сім’ї та розрахунок:</label>
+                  <textarea class="text-area" id="q10-income-input" rows="5" oninput="handleOpenChange('q10_income', this.value)">${escapeHtml(appState.answers.q10_income)}</textarea>
+                </div>
+              </article>
+            `;
+          }
+
+          return ``;
+        }).join(``);
+
+        container.innerHTML = html;
+        renderNavGrid();
+        updateProgressUI();
+        updateViolationUI();
+      }
+
+      /* Global hoisted-compatible handlers on window for inline attributes */
+      window.scrollToQuestion = function (num) {
+        var el = $(`q-card-` + num);
+        if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      };
+
+      window.handleSingleChange = function (qId, optId) {
+        appState.answers[qId] = optId;
+        var card = $(`q-card-` + qId.replace(`q`, ``));
+        if (card) {
+          var rows = card.querySelectorAll(`.option-row`);
+          rows.forEach(function (r) {
+            var inp = r.querySelector(`input`);
+            r.classList.toggle(`is-selected`, Boolean(inp && inp.checked));
+          });
+        }
+        resetSubmitConfirm();
+        updateProgressUI();
+        persistState();
+      };
+
+      window.handleMultiChange = function (optId, isChecked) {
+        if (!Array.isArray(appState.answers.q5)) appState.answers.q5 = [];
+        var idx = appState.answers.q5.indexOf(optId);
+        if (isChecked && idx === -1) appState.answers.q5.push(optId);
+        if (!isChecked && idx !== -1) appState.answers.q5.splice(idx, 1);
+
+        var card = $(`q-card-5`);
+        if (card) {
+          var rows = card.querySelectorAll(`.option-row`);
+          rows.forEach(function (r) {
+            var inp = r.querySelector(`input`);
+            r.classList.toggle(`is-selected`, Boolean(inp && inp.checked));
+          });
+        }
+        resetSubmitConfirm();
+        updateProgressUI();
+        persistState();
+      };
+
+      window.handleMatrixChange = function (rowId, val) {
+        if (!appState.answers.q6) appState.answers.q6 = {};
+        appState.answers.q6[rowId] = val;
+        resetSubmitConfirm();
+        updateProgressUI();
+        persistState();
+      };
+
+      window.handleQ7McChange = function (optId) {
+        appState.answers.q7_mc = optId;
+        var card = $(`q-card-7`);
+        if (card) {
+          var rows = card.querySelectorAll(`.option-row`);
+          rows.forEach(function (r) {
+            var inp = r.querySelector(`input`);
+            r.classList.toggle(`is-selected`, Boolean(inp && inp.checked));
+          });
+        }
+        resetSubmitConfirm();
+        updateProgressUI();
+        persistState();
+      };
+
+      window.handleQ10RowChange = function (rowId, val) {
+        if (!appState.answers.q10_rows) appState.answers.q10_rows = {};
+        appState.answers.q10_rows[rowId] = val;
+        resetSubmitConfirm();
+        updateProgressUI();
+        persistState();
+      };
+
+      window.handleOpenChange = function (fieldKey, val) {
+        appState.answers[fieldKey] = val;
+        resetSubmitConfirm();
+        updateProgressUI();
+        persistState();
+      };
+
+      function resetSubmitConfirm() {
+        submitArmed = false;
+        var panel = $(`submit-confirm-panel`);
+        var btnCancel = $(`btn-cancel-submit`);
+        var btnSubmit = $(`btn-submit-exam`);
+        if (panel) panel.classList.add(`hidden`);
+        if (btnCancel) btnCancel.classList.add(`hidden`);
+        if (btnSubmit) btnSubmit.textContent = `Завершити та здати роботу`;
+      }
+
+      /* Intelligent Ukrainian Open-Answer & Calculation Evaluators */
+      function normalizeText(str) {
+        return String(str || ``)
+          .toLowerCase()
+          .replace(/['’`ʼ]/g, `'`)
+          .replace(/\s+/g, ` `)
+          .trim();
+      }
+
+      function isMeaningfulText(norm) {
+        if (!norm || norm.length < 12) return false;
+        var words = norm.split(/\s+/).filter(function (w) { return w.length >= 2; });
+        if (words.length < 2) return false;
+        var junkPatterns = [
+          /^не\s*знаю/,
+          /^нічого/,
+          /^без\s*відповід/,
+          /^(.)\1{4,}/
+        ];
+        for (var i = 0; i < junkPatterns.length; i++) {
+          if (junkPatterns[i].test(norm)) return false;
+        }
+        return true;
+      }
+
+      function countMatchedGroups(norm, groups) {
+        var count = 0;
+        groups.forEach(function (rxList) {
+          var matched = rxList.some(function (rx) { return rx.test(norm); });
+          if (matched) count++;
+        });
+        return count;
+      }
+
+      function evaluateQ7Open(rawText) {
+        var norm = normalizeText(rawText);
+        if (!isMeaningfulText(norm)) {
+          return { score: 0, note: `Відповідь відсутня або недостатньо змістовна.` };
+        }
+        var hcGroups = [
+          [/знанн/, /освіт/, /навчан/, /університет/, /курс/, /вивчен/, /читан/, /математик/, /історі/, /фінанс/],
+          [/мов/, /англійськ/, /іноземн/, /переклад/],
+          [/програмуван/, /комп'ютер/, /цифров/, /технолог/, /дизайн/, /it\b/, /іт\b/, /інформат/],
+          [/навич/, /умін/, /вмін/, /досвід/, /практик/, /майстерн/, /ремесл/, /профес/, /кваліфікац/],
+          [/здоров/, /спорт/, /фітнес/, /витривал/, /фізичн/, /режим/, /харчуван/],
+          [/комунікац/, /спілкуван/, /лідерств/, /команд/, /презентац/, /оратор/, /переговор/, /критичн/, /тайм/, /організован/, /дисциплін/],
+          [/талант/, /здібност/, /креатив/, /творч/, /музик/, /малюван/, /підприєм/, /бізнес/, /саморозвит/, /хобі/]
+        ];
+        var matchedThemes = countMatchedGroups(norm, hcGroups);
+        var segments = rawText.split(/[,;\n•\-]+|\b(?:та|і|й|або|1\.|2\.|3\.)\b/i)
+          .map(function (s) { return s.trim(); })
+          .filter(function (s) { return s.length >= 4; });
+
+        if ((matchedThemes >= 2 && segments.length >= 2) || (matchedThemes >= 1 && segments.length >= 3 && norm.length >= 35)) {
+          return { score: 0.75, note: `Наведено 2–3 релевантні приклади власного людського капіталу.` };
+        }
+        if (matchedThemes >= 1 || (segments.length >= 2 && norm.length >= 22)) {
+          return { score: 0.4, note: `Наведено лише частковий або один приклад власного капіталу.` };
+        }
+        return { score: 0.15, note: `Відповідь не містить чітких прикладів складових людського капіталу.` };
+      }
+
+      function evaluateQ8(rawText) {
+        var norm = normalizeText(rawText);
+        if (!isMeaningfulText(norm)) {
+          return { score: 0, note: `Відповідь відсутня або недостатньо змістовна.` };
+        }
+        var pillars = [
+          [/бюджет/, /облік/, /плануван/, /витрат/, /економ/, /менше.*заробл/, /контрол/],
+          [/дохід/, /зароб/, /підроб/, /робот/, /кар'єр/, /бізнес/, /підприєм/, /освіт/, /навич/, /капітал/, /джерел/],
+          [/борг/, /кредит/, /позик/, /без\s*борг/],
+          [/заощадж/, /відклад/, /подушк/, /резерв/, /накопич/, /депозит/, /10\s*%/, /відсоток/],
+          [/інвест/, /пасивн/, /диверсифік/, /актив/, /акці/, /облігац/, /нерухом/, /прибут/],
+          [/фінансов.*грамот/, /ціл/, /мет/, /дисциплін/]
+        ];
+        var matched = countMatchedGroups(norm, pillars);
+        if (matched >= 4 || (matched >= 3 && norm.length >= 90)) {
+          return { score: 1.5, note: `Розкрито комплексні кроки переходу до фінансової незалежності (` + matched + ` ключові напрями).` };
+        }
+        if (matched === 3) {
+          return { score: 1.2, note: `Зазначено 3 ключові кроки до фінансової незалежності.` };
+        }
+        if (matched === 2) {
+          return { score: 0.9, note: `Зазначено 2 базові кроки; варто додати планування заощаджень та інвестування.` };
+        }
+        if (matched === 1) {
+          return { score: 0.5, note: `Розкрито лише один аспект переходу до фінансової незалежності.` };
+        }
+        return { score: 0.2, note: `Надано загальне формулювання без конкретних фінансових кроків.` };
+      }
+
+      function evaluateQ9(rawText) {
+        var norm = normalizeText(rawText);
+        if (!isMeaningfulText(norm)) {
+          return { score: 0, note: `Аналіз ситуації відсутній або недостатньо змістовний.` };
+        }
+        var consequenceGroups = [
+          [/дефіцит/, /не\s*вистач/, /нестач/, /бракува/, /не\s*зможе/, /перевищ/, /1000/, /1\s*000/, /1900/, /2000/, /2083/],
+          [/борг/, /простроч/, /штраф/, /пен/, /відсотк/, /переплат/, /кредитн.*істор/, /банкрут/, /заборгова/],
+          [/стрес/, /відмов/, /здоров/, /навча/, /ризик/, /тягар/, /списан/, /конфіск/]
+        ];
+        var strategyGroups = [
+          [/накопич/, /заощад/, /відклад/, /зібрат/, /чекат/, /відкласт.*покуп/],
+          [/дешев/, /б\/в/, /вживан/, /бюджетн/, /простіш/, /альтернатив/, /університет/, /бібліотек/],
+          [/дохід/, /підроб/, /зароб/, /стипенд/, /зменшит.*витрат/, /скоротит/, /економ/, /бюджет/],
+          [/розстроч/, /0\s*%/, /довш.*термін/, /менш.*відсот/, /безвідсот/, /позич.*родин/, /позич.*батьк/]
+        ];
+
+        var cCount = countMatchedGroups(norm, consequenceGroups);
+        var sCount = countMatchedGroups(norm, strategyGroups);
+
+        var cScore = cCount >= 2 ? 1.0 : (cCount === 1 ? 0.6 : 0);
+        var sScore = sCount >= 2 ? 1.0 : (sCount === 1 ? 0.6 : 0);
+
+        // Boost if math surplus vs payment is explicitly compared
+        if ((/1000|1\s*000/.test(norm) && (/190|208|25000|5000|платіж/.test(norm))) && cScore > 0) {
+          cScore = 1.0;
+        }
+
+        var total = Math.round((cScore + sScore) * 100) / 100;
+        if (total === 0 && norm.length >= 25) total = 0.25;
+
+        var notes = [];
+        notes.push(cScore >= 1 ? `Наслідки розкрито повно.` : (cScore > 0 ? `Наслідки вказано частково.` : `Негативні наслідки не описано.`));
+        notes.push(sScore >= 1 ? `Стратегії уникнення обґрунтовані.` : (sScore > 0 ? `Стратегії вказано частково.` : `Стратегії уникнення не запропоновано.`));
+        return { score: total, note: notes.join(` `) };
+      }
+
+      function extractNumbers(text) {
+        var cleaned = String(text || ``)
+          .replace(/(\d)[\s\u00A0]+(\d)/g, `$1$2`)
+          .replace(/(\d)[\s\u00A0]+(\d)/g, `$1$2`)
+          .replace(/(\d),(\d)/g, `$1.$2`);
+        var matches = cleaned.match(/\d+(?:\.\d+)?/g);
+        if (!matches) return [];
+        return matches.map(function (m) { return parseFloat(m); }).filter(function (n) { return !isNaN(n); });
+      }
+
+      function compactFormulaText(text) {
+        return String(text || ``)
+          .toLowerCase()
+          .replace(/(\d)[\s\u00A0]+(\d)/g, `$1$2`)
+          .replace(/(\d)[\s\u00A0]+(\d)/g, `$1$2`)
+          .replace(/,/g, `.`)
+          .replace(/:/g, `/`)
+          .replace(/\s+/g, ``);
+      }
+
+      function evaluateQ10(q) {
+        var ans = appState.answers;
+        var rowMap = ans.q10_rows || {};
+        var correctRows = 0;
+        q.rows.forEach(function (r) {
+          if (rowMap[r.id] === r.correct) correctRows++;
+        });
+        var tableScore = Math.round((correctRows / q.rows.length) * 0.5 * 100) / 100;
+
+        var totalText = String(ans.q10_total || ``);
+        var incomeText = String(ans.q10_income || ``);
+        var totalNums = extractNumbers(totalText);
+        var incomeNums = extractNumbers(incomeText);
+        var allNums = totalNums.concat(incomeNums);
+        var compactAll = compactFormulaText(totalText + ` ` + incomeText);
+
+        // Monthly expenses sum (0.5 pts): 52000
+        var has52000 = totalNums.some(function (n) { return Math.abs(n - 52000) <= 1; }) ||
+          incomeNums.some(function (n) { return Math.abs(n - 52000) <= 1; });
+        var has36000 = allNums.some(function (n) { return Math.abs(n - 36000) <= 1; });
+        var expensesScore = has52000 ? 0.5 : (has36000 ? 0.25 : 0);
+
+        // Required income (1.0 pt): accept ALL 3 valid variants (57777.78 / 57200 / 55600) + formulas
+        var matchVar1Num = allNums.some(function (n) { return Math.abs(n - 57777.78) <= 1.2; });
+        var matchVar2Num = allNums.some(function (n) { return Math.abs(n - 57200) <= 1.0; });
+        var matchVar3Num = allNums.some(function (n) { return Math.abs(n - 55600) <= 1.0; });
+
+        var matchVar1Formula = /52000\/0\.9|52000\*100\/90|52000\*10\/9|52000\/90\*100/.test(compactAll);
+        var matchVar2Formula = /52000\+5200|52000\*1\.1|52000\+0\.1\*52000|52000\+10%\*52000/.test(compactAll);
+        var matchVar3Formula = /52000\+3600|52000\+0\.1\*36000|52000\+10%\*36000/.test(compactAll);
+
+        var incomeScore = 0;
+        var matchedVariantNote = ``;
+        if (matchVar1Num || matchVar1Formula) {
+          incomeScore = 1.0;
+          matchedVariantNote = `Зараховано за основним варіантом (52 000 / 0,9 = 57 777,78 грн).`;
+        } else if (matchVar2Num || matchVar2Formula) {
+          incomeScore = 1.0;
+          matchedVariantNote = `Зараховано за допустимим варіантом 2 (52 000 + 5 200 = 57 200,00 грн).`;
+        } else if (matchVar3Num || matchVar3Formula) {
+          incomeScore = 1.0;
+          matchedVariantNote = `Зараховано за допустимим варіантом 3 (52 000 + 3 600 = 55 600,00 грн).`;
+        } else {
+          var partialStep = allNums.some(function (n) { return Math.abs(n - 5200) <= 0.5 || Math.abs(n - 3600) <= 0.5; }) ||
+            /0\.9|10%|0\.1/.test(compactAll);
+          if (partialStep && (totalText.trim() || incomeText.trim())) {
+            incomeScore = 0.4;
+            matchedVariantNote = `Виконано проміжні обчислення (10%), але кінцевий дохід не збігається з жодним із допустимих варіантів.`;
+          } else {
+            matchedVariantNote = `Необхідний місячний дохід не обчислено або обчислено помилково.`;
+          }
+        }
+
+        var totalQ10 = Math.round((tableScore + expensesScore + incomeScore) * 100) / 100;
+        var note = `Класифікація витрат: ` + correctRows + `/10 (` + formatPoints(tableScore) + ` б.). ` +
+          `Сума витрат: ` + (has52000 ? `вірно — 52 000 грн` : (has36000 ? `вказано лише регулярні (36 000 грн)` : `невірно/відсутня`)) + `. ` +
+          matchedVariantNote;
+
+        return {
+          score: totalQ10,
+          note: note,
+          correctRows: correctRows
+        };
+      }
+
+      function evaluateAllQuestions() {
+        var items = [];
+        var totalScore = 0;
+
+        QUESTIONS_DATA.forEach(function (q) {
+          var earned = 0;
+          var studentDisplay = ``;
+          var correctDisplay = q.correctText || ``;
+          var comment = ``;
+
+          if (q.type === `single`) {
+            var chosenId = appState.answers[q.id];
+            var chosenObj = q.options.find(function (o) { return o.id === chosenId; });
+            studentDisplay = chosenObj ? chosenObj.text : `Відповідь не надано`;
+            if (chosenObj && chosenObj.correct) {
+              earned = q.points;
+              comment = `Правильна відповідь.`;
+            } else {
+              earned = 0;
+              comment = chosenObj ? `Обрано помилковий варіант.` : `Завдання пропущено.`;
+            }
+          } else if (q.type === `multi`) {
+            var chosenArr = Array.isArray(appState.answers.q5) ? appState.answers.q5 : [];
+            var chosenTexts = [];
+            var rightCount = 0;
+            var wrongCount = 0;
+            q.options.forEach(function (o) {
+              if (chosenArr.indexOf(o.id) !== -1) {
+                chosenTexts.push(o.text);
+                if (o.correct) rightCount++;
+                else wrongCount++;
+              }
+            });
+            earned = Math.max(0, Math.round((rightCount - wrongCount) * 0.3 * 100) / 100);
+            studentDisplay = chosenTexts.length ? chosenTexts.join(`; `) : `Варіанти не позначено`;
+            correctDisplay = q.options.filter(function (o) { return o.correct; }).map(function (o) { return o.text; }).join(`; `);
+            comment = `Вірних позначок: ` + rightCount + ` з 5` + (wrongCount > 0 ? `, помилкових: ` + wrongCount : ``) + `.`;
+          } else if (q.type === `matrix`) {
+            var mAns = appState.answers.q6 || {};
+            var mCorrect = 0;
+            var mList = [];
+            var cList = [];
+            q.rows.forEach(function (r) {
+              var sv = mAns[r.id];
+              var svLabel = sv === `need` ? `Потреба` : (sv === `want` ? `Бажання` : `—`);
+              var cvLabel = r.correct === `need` ? `Потреба` : `Бажання`;
+              if (sv === r.correct) mCorrect++;
+              mList.push(r.text + `: ` + svLabel);
+              cList.push(r.text + `: ` + cvLabel);
+            });
+            earned = Math.round((mCorrect / q.rows.length) * q.points * 100) / 100;
+            studentDisplay = mList.join(` | `);
+            correctDisplay = cList.join(` | `);
+            comment = `Правильно визначено ` + mCorrect + ` з ` + q.rows.length + ` суджень.`;
+          } else if (q.type === `combo_q7`) {
+            var hcChosen = q.options.find(function (o) { return o.id === appState.answers.q7_mc; });
+            var mcScore = (hcChosen && hcChosen.correct) ? 0.75 : 0;
+            var openEval = evaluateQ7Open(appState.answers.q7_open);
+            earned = Math.round((mcScore + openEval.score) * 100) / 100;
+            studentDisplay = `Визначення: ` + (hcChosen ? hcChosen.text : `не обрано`) + ` | Власні приклади: ` + (String(appState.answers.q7_open || ``).trim() || `не надано`);
+            comment = (mcScore > 0 ? `Визначення вірне (0,75 б.). ` : `Визначення невірне/пропущене (0 б.). `) + openEval.note;
+          } else if (q.type === `open_q8`) {
+            var ev8 = evaluateQ8(appState.answers.q8);
+            earned = ev8.score;
+            studentDisplay = String(appState.answers.q8 || ``).trim() || `Відповідь не надано`;
+            comment = ev8.note;
+          } else if (q.type === `open_q9`) {
+            var ev9 = evaluateQ9(appState.answers.q9);
+            earned = ev9.score;
+            studentDisplay = String(appState.answers.q9 || ``).trim() || `Відповідь не надано`;
+            comment = ev9.note;
+          } else if (q.type === `q10_calc`) {
+            var ev10 = evaluateQ10(q);
+            earned = ev10.score;
+            var rMap = appState.answers.q10_rows || {};
+            var rSummary = q.rows.map(function (r) {
+              var v = rMap[r.id];
+              return r.name + `: ` + (v === `regular` ? `Регулярні` : (v === `irregular` ? `Нерегулярні` : `—`));
+            }).join(`; `);
+            studentDisplay = `Таблиця: ` + rSummary +
+              ` | Сума витрат: ` + (String(appState.answers.q10_total || ``).trim() || `—`) +
+              ` | Розрахунок доходу: ` + (String(appState.answers.q10_income || ``).trim() || `—`);
+            comment = ev10.note;
+          }
+
+          totalScore += earned;
+          items.push({
+            num: q.num,
+            prompt: q.prompt,
+            maxPoints: q.points,
+            earnedPoints: earned,
+            studentAnswer: studentDisplay,
+            correctAnswer: correctDisplay,
+            comment: comment
+          });
+        });
+
+        totalScore = Math.min(12, Math.round(totalScore * 100) / 100);
+        return {
+          totalScore: totalScore,
+          schoolGrade: Math.round(totalScore),
+          items: items
+        };
+      }
+
+      function buildFullReportText() {
+        var res = appState.results;
+        if (!res) return ``;
+        var lines = [];
+        lines.push(`=== ЗВІТ ПРО ПРОХОДЖЕННЯ СЕМЕСТРОВОЇ РОБОТИ ===`);
+        lines.push(`Предмет: Підприємництво та фінансова грамотність (8 клас)`);
+        lines.push(`Отримувач: ` + TEACHER_EMAIL);
+        lines.push(`Ключ передачі: ` + ACCESS_KEY);
+        lines.push(``);
+        lines.push(`--- ДАНІ УЧНЯ ТА ПІДСУМОК ---`);
+        lines.push(`Учень: ` + appState.studentName);
+        lines.push(`Початок: ` + formatDateTime(appState.startedAt));
+        lines.push(`Завершення: ` + formatDateTime(appState.endedAt));
+        lines.push(`Статус завершення: ` + appState.completionReason);
+        lines.push(`Набраний бал: ` + formatPoints(res.totalScore) + ` / 12,00`);
+        lines.push(`Оцінка за 12-бальною шкалою: ` + res.schoolGrade);
+        lines.push(`Зафіксовані порушення: ` + appState.violations.length + ` / ` + MAX_VIOLATIONS);
+        lines.push(``);
+        lines.push(`--- ЖУРНАЛ ПОРУШЕНЬ ---`);
+        if (appState.violations.length === 0) {
+          lines.push(`Порушень академічної доброчесності не зафіксовано.`);
+        } else {
+          appState.violations.forEach(function (v, idx) {
+            lines.push((idx + 1) + `. [` + formatDateTime(v.time) + `] ` + v.reason);
+          });
+        }
+        lines.push(``);
+        lines.push(`--- ВІДПОВІДІ УЧНЯ ТА ЕТАЛОНИ ---`);
+        res.items.forEach(function (it) {
+          lines.push(`Завдання ` + it.num + ` (` + formatPoints(it.earnedPoints) + ` / ` + formatPoints(it.maxPoints) + ` б.): ` + it.prompt);
+          lines.push(`  Відповідь учня: ` + it.studentAnswer);
+          lines.push(`  Правильна відповідь: ` + it.correctAnswer);
+          lines.push(`  Коментар перевірки: ` + it.comment);
+        });
+        return lines.join(`\n`);
+      }
+
+      function buildCompactMailtoHref() {
+        var res = appState.results;
+        if (!res) return `mailto:` + TEACHER_EMAIL;
+        var subject = `Семестрова робота (8 кл.) — ` + appState.studentName + ` — ` + formatPoints(res.totalScore) + `/12`;
+        var bodyLines = [
+          `Ключ: ` + ACCESS_KEY,
+          `Учень: ` + appState.studentName,
+          `Бал: ` + formatPoints(res.totalScore) + ` / 12,00 (Оцінка: ` + res.schoolGrade + `)`,
+          `Статус: ` + appState.completionReason,
+          `Порушення: ` + appState.violations.length + ` / ` + MAX_VIOLATIONS
+        ];
+        if (appState.violations.length > 0) {
+          bodyLines.push(`Журнал порушень: ` + appState.violations.map(function (v, i) {
+            return (i + 1) + `) ` + formatDateTime(v.time) + ` — ` + v.reason;
+          }).join(`; `));
+        }
+        bodyLines.push(``);
+        res.items.forEach(function (it) {
+          var ansShort = it.studentAnswer.length > 120 ? it.studentAnswer.slice(0, 117) + `...` : it.studentAnswer;
+          bodyLines.push(`№` + it.num + ` [` + formatPoints(it.earnedPoints) + `/` + formatPoints(it.maxPoints) + `]: ` + ansShort);
+        });
+        return `mailto:` + encodeURIComponent(TEACHER_EMAIL) +
+          `?subject=` + encodeURIComponent(subject) +
+          `&body=` + encodeURIComponent(bodyLines.join(`\n`));
+      }
+
+      async function finalizeExam(status, reasonText) {
+        if (appState.status === `submitted` || appState.status === `terminated`) return;
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        var modal = $(`violation-modal`);
+        if (modal) modal.classList.add(`hidden`);
+
+        appState.status = status;
+        appState.endedAt = Date.now();
+        appState.completionReason = reasonText;
+        appState.results = evaluateAllQuestions();
+
+        await persistState();
+        renderCurrentView();
+      }
+
+      function renderResultsView() {
+        var res = appState.results;
+        if (!res) return;
+
+        var termBanner = $(`termination-banner`);
+        if (termBanner) {
+          if (appState.status === `terminated`) {
+            termBanner.textContent = `Роботу примусово завершено системою контролю доброчесності: зафіксовано 2 порушення фокуса вікна.`;
+            termBanner.classList.remove(`hidden`);
+          } else {
+            termBanner.classList.add(`hidden`);
+          }
+        }
+
+        var nameEl = $(`res-student-name`);
+        if (nameEl) nameEl.textContent = appState.studentName;
+
+        var reasonEl = $(`res-completion-reason`);
+        if (reasonEl) reasonEl.textContent = appState.completionReason;
+
+        var rawEl = $(`res-raw-score`);
+        if (rawEl) rawEl.textContent = formatPoints(res.totalScore) + ` / 12,00`;
+
+        var pct = Math.round((res.totalScore / 12) * 100);
+        var pctEl = $(`res-percent-note`);
+        if (pctEl) pctEl.textContent = `Успішність: ` + pct + `%`;
+
+        var gradeEl = $(`res-grade`);
+        if (gradeEl) gradeEl.textContent = res.schoolGrade + ` балів`;
+
+        var spentSec = (appState.endedAt && appState.startedAt)
+          ? Math.min(EXAM_DURATION_SEC, Math.max(0, Math.round((appState.endedAt - appState.startedAt) / 1000)))
+          : 0;
+        var timeEl = $(`res-time-spent`);
+        if (timeEl) timeEl.textContent = `Витрачено часу: ` + formatTimeMMSS(spentSec);
+
+        var vCountEl = $(`res-violations-count`);
+        if (vCountEl) vCountEl.textContent = appState.violations.length + ` / ` + MAX_VIOLATIONS;
+
+        var vSumEl = $(`res-violations-summary`);
+        if (vSumEl) {
+          vSumEl.textContent = appState.violations.length === 0
+            ? `Порушень не виявлено`
+            : `Див. журнал нижче`;
+          vSumEl.classList.toggle(`error`, appState.violations.length > 0);
+        }
+
+        var emailNotice = $(`email-status-notice`);
+        if (emailNotice) {
+          emailNotice.textContent = `Повний пакет результатів (дані учня, оцінка, відповіді, еталони та журнал порушень) підготовлено до передачі на ` +
+            TEACHER_EMAIL + ` з ключем ` + ACCESS_KEY +
+            `. У середовищі ізольованого перегляду зовнішні мережеві запити обмежені політикою безпеки, тому скористайтеся миттєвим надсиланням через поштовий клієнт, завантаженням файлу або копіюванням звіту.`;
+        }
+
+        var mailBtn = $(`btn-mailto`);
+        if (mailBtn) mailBtn.setAttribute(`href`, buildCompactMailtoHref());
+
+        var reportPre = $(`report-preview`);
+        if (reportPre) reportPre.textContent = buildFullReportText();
+
+        var vLogCont = $(`violations-log-container`);
+        if (vLogCont) {
+          if (appState.violations.length === 0) {
+            vLogCont.innerHTML = `<div class="notice notice-positive">Порушень академічної доброчесності (перемикання вкладок, втрата фокуса чи спроби копіювання) не зафіксовано.</div>`;
+          } else {
+            var vRows = appState.violations.map(function (v, idx) {
+              return `
+                <tr>
+                  <td class="num">${idx + 1}</td>
+                  <td>${escapeHtml(formatDateTime(v.time))}</td>
+                  <td>${escapeHtml(v.reason)}</td>
+                </tr>
+              `;
+            }).join(``);
+            vLogCont.innerHTML = `
+              <div class="table-wrap">
+                <table class="exam-table">
+                  <thead>
+                    <tr>
+                      <th class="num" style="width: 56px;">№</th>
+                      <th>Час фіксації</th>
+                      <th>Подія</th>
+                    </tr>
+                  </thead>
+                  <tbody>${vRows}</tbody>
+                </table>
+              </div>
+            `;
+          }
+        }
+
+        var revCont = $(`review-container`);
+        if (revCont) {
+          revCont.innerHTML = res.items.map(function (it) {
+            var badgeClass = `tag-error`;
+            var badgeText = `Не зараховано`;
+            if (it.earnedPoints >= it.maxPoints - 0.01) {
+              badgeClass = `tag-positive`;
+              badgeText = `Повністю вірно`;
+            } else if (it.earnedPoints > 0) {
+              badgeClass = `tag-warning`;
+              badgeText = `Частково вірно`;
+            }
+            return `
+              <article class="review-card">
+                <div class="question-header">
+                  <span class="question-num">Завдання ${String(it.num).padStart(2, `0`)}</span>
+                  <div class="btn-row">
+                    <span class="tag ${badgeClass}">${badgeText}</span>
+                    <span class="tag">${formatPoints(it.earnedPoints)} / ${formatPoints(it.maxPoints)} б.</span>
+                  </div>
+                </div>
+                <p class="question-prompt">${escapeHtml(it.prompt)}</p>
+                <div class="review-grid">
+                  <div class="review-box">
+                    <p class="review-box-title">Ваша відповідь</p>
+                    <p>${escapeHtml(it.studentAnswer)}</p>
+                  </div>
+                  <div class="review-box">
+                    <p class="review-box-title">Правильна відповідь / Критерій</p>
+                    <p>${escapeHtml(it.correctAnswer)}</p>
+                  </div>
+                </div>
+                <p style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+                  <strong>Оцінювання:</strong> ${escapeHtml(it.comment)}
+                </p>
+              </article>
+            `;
+          }).join(``);
+        }
+      }
+
+      function tickTimer() {
+        if (appState.status !== `in_progress`) return;
+        var rem = getRemainingSeconds();
+        var formatted = formatTimeMMSS(rem);
+        var sideT = $(`sidebar-timer`);
+        var hudT = $(`hud-timer`);
+        if (sideT) sideT.textContent = formatted;
+        if (hudT) {
+          hudT.textContent = formatted;
+          hudT.classList.toggle(`is-danger`, rem <= 300);
+        }
+        if (rem <= 0) {
+          finalizeExam(`submitted`, `Час (45 хвилин) вичерпано — автоматичне завершення`);
+        }
+      }
+
+      function startTimerLoop() {
+        if (timerInterval) clearInterval(timerInterval);
+        tickTimer();
+        timerInterval = setInterval(tickTimer, 1000);
+      }
+
+      function renderCurrentView() {
+        var vIntro = $(`view-intro`);
+        var vExam = $(`view-exam`);
+        var vResults = $(`view-results`);
+        var hud = $(`live-hud`);
+
+        if (vIntro) vIntro.classList.toggle(`hidden`, appState.status !== `not_started`);
+        if (vExam) vExam.classList.toggle(`hidden`, appState.status !== `in_progress`);
+        if (vResults) vResults.classList.toggle(`hidden`, appState.status !== `submitted` && appState.status !== `terminated`);
+        if (hud) hud.classList.toggle(`hidden`, appState.status !== `in_progress`);
+
+        if (appState.status === `in_progress`) {
+          var sName = $(`sidebar-student-name`);
+          if (sName) sName.textContent = appState.studentName;
+          renderExamQuestions();
+          startTimerLoop();
+        } else if (appState.status === `submitted` || appState.status === `terminated`) {
+          renderResultsView();
+        }
+      }
+
+      /* Anti-Cheat Monitoring */
+      async function registerViolation(reason) {
+        if (appState.status !== `in_progress`) return;
+        var now = Date.now();
+        if (now - lastViolationTimestamp < 1200) return;
+        lastViolationTimestamp = now;
+
+        appState.violations.push({
+          time: now,
+          reason: reason
+        });
+        updateViolationUI();
+        await persistState();
+
+        if (appState.violations.length >= MAX_VIOLATIONS) {
+          await finalizeExam(`terminated`, `Примусово завершено: зафіксовано 2 порушення (перемикання вкладок / втрата фокуса)`);
+        } else {
+          var desc = $(`violation-modal-desc`);
+          if (desc) desc.textContent = `Причина: ` + reason + ` (` + formatDateTime(now) + `).`;
+          var modal = $(`violation-modal`);
+          if (modal) modal.classList.remove(`hidden`);
+        }
+      }
+
+      function setupAntiCheatListeners() {
+        document.addEventListener(`visibilitychange`, function () {
+          if (appState.status === `in_progress` && document.hidden) {
+            registerViolation(`Перемикання вкладки або згортання вікна браузера`);
+          }
+        });
+
+        window.addEventListener(`blur`, function () {
+          if (appState.status === `in_progress`) {
+            registerViolation(`Втрата фокуса активного вікна тестування`);
+          }
+        });
+
+        document.addEventListener(`copy`, function (e) {
+          if (appState.status === `in_progress`) {
+            var active = document.activeElement;
+            var isInput = active && (active.tagName === `INPUT` || active.tagName === `TEXTAREA`);
+            if (!isInput) {
+              e.preventDefault();
+              showToast(`Копіювання тексту під час тестування заборонено.`);
+            }
+          }
+        });
+
+        document.addEventListener(`cut`, function (e) {
+          if (appState.status === `in_progress`) {
+            var active = document.activeElement;
+            var isInput = active && (active.tagName === `INPUT` || active.tagName === `TEXTAREA`);
+            if (!isInput) {
+              e.preventDefault();
+              showToast(`Вирізання тексту під час тестування заборонено.`);
+            }
+          }
+        });
+
+        document.addEventListener(`contextmenu`, function (e) {
+          if (appState.status === `in_progress`) {
+            var target = e.target;
+            var isInput = target && (target.tagName === `INPUT` || target.tagName === `TEXTAREA`);
+            if (!isInput) {
+              e.preventDefault();
+              showToast(`Контекстне меню під час тестування вимкнено.`);
+            }
+          }
+        });
+
+        document.addEventListener(`keydown`, function (e) {
+          if (appState.status !== `in_progress`) return;
+          var active = document.activeElement;
+          var isInput = active && (active.tagName === `INPUT` || active.tagName === `TEXTAREA`);
+          var ctrl = e.ctrlKey || e.metaKey;
+          var key = (e.key || ``).toLowerCase();
+
+          if (ctrl && !isInput && (key === `c` || key === `x` || key === `a` || key === `u` || key === `s`)) {
+            e.preventDefault();
+            showToast(`Гарячі клавіші копіювання/збереження заблоковано.`);
+          }
+          if (e.key === `F12` || (ctrl && e.shiftKey && (key === `i` || key === `j` || key === `c`))) {
+            e.preventDefault();
+            showToast(`Інструменти розробника заблоковано під час тесту.`);
+          }
+        });
+      }
+
+      function setupUIListeners() {
+        var startForm = $(`start-form`);
+        if (startForm) {
+          startForm.addEventListener(`submit`, async function (e) {
+            e.preventDefault();
+            if (appState.status !== `not_started`) return;
+
+            var nameInput = $(`student-fullname`);
+            var errEl = $(`intro-error`);
+            var rawName = nameInput ? nameInput.value.trim().replace(/\s+/g, ` `) : ``;
+            var parts = rawName.split(` `).filter(Boolean);
+
+            if (parts.length < 2 || rawName.length < 4) {
+              if (nameInput) nameInput.classList.add(`is-error`);
+              if (errEl) {
+                errEl.textContent = `Будь ласка, введіть повністю Прізвище та Ім’я (щонайменше два слова).`;
+                errEl.classList.remove(`hidden`);
+              }
+              return;
+            }
+
+            if (nameInput) nameInput.classList.remove(`is-error`);
+            if (errEl) errEl.classList.add(`hidden`);
+
+            appState.status = `in_progress`;
+            appState.studentName = rawName;
+            appState.startedAt = Date.now();
+            appState.shuffles = buildInitialShuffles();
+            await persistState();
+            renderCurrentView();
+            window.scrollTo({ top: 0, behavior: `smooth` });
+          });
+        }
+
+        var btnSubmit = $(`btn-submit-exam`);
+        var btnCancelSubmit = $(`btn-cancel-submit`);
+        if (btnSubmit) {
+          btnSubmit.addEventListener(`click`, async function () {
+            if (appState.status !== `in_progress`) return;
+            var unanswered = [];
+            QUESTIONS_DATA.forEach(function (q) {
+              if (!isQuestionAnswered(q)) unanswered.push(q.num);
+            });
+
+            if (unanswered.length > 0 && !submitArmed) {
+              submitArmed = true;
+              var panel = $(`submit-confirm-panel`);
+              if (panel) {
+                panel.textContent = `У вас залишилися незаповнені або неповні завдання (№ ` + unanswered.join(`, `) + `). Натисніть «Підтвердити здачу», щоб завершити роботу зараз, або поверніться до перевірки.`;
+                panel.classList.remove(`hidden`);
+              }
+              if (btnCancelSubmit) btnCancelSubmit.classList.remove(`hidden`);
+              btnSubmit.textContent = `Підтвердити здачу`;
+              return;
+            }
+
+            await finalizeExam(`submitted`, `Успішно завершено та здано учнем`);
+            window.scrollTo({ top: 0, behavior: `smooth` });
+          });
+        }
+
+        if (btnCancelSubmit) {
+          btnCancelSubmit.addEventListener(`click`, function () {
+            resetSubmitConfirm();
+          });
+        }
+
+        var btnDismissV = $(`btn-dismiss-violation`);
+        if (btnDismissV) {
+          btnDismissV.addEventListener(`click`, function () {
+            var modal = $(`violation-modal`);
+            if (modal) modal.classList.add(`hidden`);
+          });
+        }
+
+        var btnDownload = $(`btn-download-report`);
+        if (btnDownload) {
+          btnDownload.addEventListener(`click`, function () {
+            var txt = buildFullReportText();
+            var safeName = (appState.studentName || `Student`).replace(/[^a-zA-Zа-яА-ЯіІїЇєЄґҐ0-9_-]+/g, `_`);
+            var fileName = `Zvit_8klas_` + safeName + `.txt`;
+            if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+              window.notebookAppApi.triggerFileDownload({
+                content: txt,
+                contentType: `text/plain`,
+                encoding: `UTF-8`,
+                filename: fileName
+              });
+            }
+          });
+        }
+
+        var btnCopy = $(`btn-copy-report`);
+        if (btnCopy) {
+          btnCopy.addEventListener(`click`, async function () {
+            var txt = buildFullReportText();
+            var fb = $(`copy-feedback`);
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(txt);
+              } else {
+                var ta = document.createElement(`textarea`);
+                ta.value = txt;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand(`copy`);
+                document.body.removeChild(ta);
+              }
+              if (fb) {
+                fb.textContent = `Повний звіт скопійовано в буфер обміну.`;
+                fb.classList.remove(`hidden`);
+              }
+            } catch (e) {
+              if (fb) {
+                fb.textContent = `Не вдалося скопіювати автоматично — розгорніть текст звіту нижче та скопіюйте вручну.`;
+                fb.classList.remove(`hidden`);
+              }
+            }
+          });
+        }
+      }
+
+      async function initApp() {
+        setupUIListeners();
+        setupAntiCheatListeners();
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          try {
+            var savedState = await window.notebookAppApi.getAppState();
+            if (savedState && savedState.status) {
+              appState = savedState;
+              if (appState.status === `in_progress` && getRemainingSeconds() <= 0) {
+                appState.status = `submitted`;
+                appState.endedAt = appState.startedAt + EXAM_DURATION_SEC * 1000;
+                appState.completionReason = `Час (45 хвилин) вичерпано — автоматичне завершення`;
+                appState.results = evaluateAllQuestions();
+                await persistState();
+              }
+            }
+          } catch (e) {
+            // Fresh start on empty/unreadable state
+          }
+        }
+
+        renderCurrentView();
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+
+      initApp();
+    })();
+  </script>
+</body>
+</html>
